@@ -1,0 +1,10 @@
+.next/
+node_modules/
+coverage/
+playwright-report/
+test-results/
+.git-worktree/
+docs/references/
+docs/phase-0/
+docs/reports/PHASE_0_CREATIVE_DIRECTION_EXPERIENCE_ARCHITECTURE_REPORT.md
+docs/phase-1/evidence/

@@ -26,6 +26,7 @@ blob-report/
 .cache/
 .eslintcache
 *.tsbuildinfo
+.git-worktree/
 
 # Runtime and package-manager logs
 *.log
