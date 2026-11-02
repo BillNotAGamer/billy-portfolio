@@ -24,6 +24,7 @@ export function HomePage({
         </div>
 
         <div className="hero__field" aria-hidden="true">
+          <span className="hero-field__index">MM / FIELD 01</span>
           <span className="hero-node hero-node--a">UX</span>
           <span className="hero-node hero-node--b">SYS</span>
           <span className="hero-node hero-node--c">DATA</span>
@@ -31,6 +32,9 @@ export function HomePage({
           <i className="hero-line hero-line--a" />
           <i className="hero-line hero-line--b" />
           <i className="hero-line hero-line--c" />
+          <i className="hero-line hero-line--d" />
+          <span className="hero-pulse hero-pulse--a" />
+          <span className="hero-pulse hero-pulse--b" />
           <span className="hero-axis">INTERFACE ↔ OPERATION</span>
         </div>
 

@@ -20,6 +20,25 @@ function ProjectPlate({
       ? "Conceptual system plate — illustrative, not a product screen."
       : "Minh họa hệ thống khái niệm — không phải màn hình sản phẩm.";
 
+  const labels =
+    locale === "en"
+      ? {
+          freight: ["Job", "Shipping", "Charge", "Role"],
+          hospitality: ["Brand", "Menu", "Reserve", "Operations"],
+          portal: ["Request", "API response", "Localized status"],
+          record: "Record path",
+          guest: "Guest",
+          staff: "Staff",
+        }
+      : {
+          freight: ["Hồ sơ", "Vận chuyển", "Chi phí", "Vai trò"],
+          hospitality: ["Thương hiệu", "Thực đơn", "Đặt bàn", "Vận hành"],
+          portal: ["Yêu cầu", "Phản hồi API", "Trạng thái đã dịch"],
+          record: "Luồng bản ghi",
+          guest: "Khách",
+          staff: "Nhân viên",
+        };
+
   return (
     <figure
       className={`project-plate project-plate--${project.slug}`}
@@ -27,30 +46,42 @@ function ProjectPlate({
     >
       <div className="project-plate__art" aria-hidden="true">
         {project.slug === "freight-operations" ? (
-          <>
-            <span>JOB</span>
-            <i />
-            <span>SHIP</span>
-            <i />
-            <span>CHARGE</span>
-            <i />
-            <span>ROLE</span>
-          </>
+          <div className="freight-ledger">
+            <span className="plate-running-label">{labels.record}</span>
+            {labels.freight.map((label, index) => (
+              <span className="freight-ledger__record" key={label}>
+                <b>{String(index + 1).padStart(2, "0")}</b>
+                <em>{label}</em>
+                <i />
+              </span>
+            ))}
+          </div>
         ) : null}
         {project.slug === "hospitality-platform" ? (
-          <>
-            <span>BRAND</span>
-            <span>MENU</span>
-            <span>RESERVE</span>
-            <span>OPS</span>
-          </>
+          <div className="hospitality-diptych">
+            <span className="hospitality-diptych__brand">
+              {labels.hospitality[0]}
+            </span>
+            <span className="hospitality-diptych__menu">
+              {labels.hospitality[1]}
+            </span>
+            <span className="hospitality-diptych__reservation">
+              <b>{labels.guest}</b>
+              <em>{labels.hospitality[2]}</em>
+              <i>19:30</i>
+            </span>
+            <span className="hospitality-diptych__ops">
+              <b>{labels.staff}</b>
+              <em>{labels.hospitality[3]}</em>
+            </span>
+          </div>
         ) : null}
         {project.slug === "logistics-client-portal" ? (
           <>
             <strong>EN</strong>
             <i>↔</i>
             <strong>VI</strong>
-            <span>QUOTE / TRACK / AUTH</span>
+            <span>REST / {labels.portal[1]}</span>
           </>
         ) : null}
       </div>

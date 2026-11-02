@@ -13,6 +13,10 @@
   --font-sans: "Be Vietnam Pro", Arial, sans-serif;
   --page-gutter: clamp(1rem, 3.6vw, 4.75rem);
   --max-width: 1920px;
+  --motion-interface: 180ms;
+  --motion-editorial: 520ms;
+  --motion-narrative: 820ms;
+  --ease-method: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 * {
@@ -2062,6 +2066,641 @@ h3 {
   }
   .hero__identity h1 {
     font-size: min(12vw, 14.5rem);
+  }
+}
+
+/* Phase 1.1 signature experience: System Folio */
+.hero-field__index {
+  position: absolute;
+  top: 4%;
+  left: 11%;
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.hero-line--d {
+  top: 24%;
+  left: 27%;
+  width: 57%;
+  opacity: 0.38;
+  transform: rotate(0deg);
+}
+
+.hero-pulse {
+  position: absolute;
+  z-index: 3;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--vermilion);
+  box-shadow: 0 0 0 0 rgba(181, 47, 32, 0.28);
+}
+
+.hero-pulse--a {
+  top: 23.25%;
+  left: 54%;
+}
+
+.hero-pulse--b {
+  right: 15.5%;
+  bottom: 28%;
+}
+
+.proof-folio {
+  position: relative;
+  border: 1px solid rgba(243, 239, 228, 0.34);
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0 49.95%,
+      rgba(243, 239, 228, 0.06) 50%,
+      transparent 50.05%
+    ),
+    #151411;
+  isolation: isolate;
+}
+
+.proof-folio::before,
+.proof-folio::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgba(243, 239, 228, 0.14);
+  pointer-events: none;
+}
+
+.proof-folio::before {
+  inset: 0.45rem -0.45rem -0.45rem 0.45rem;
+}
+
+.proof-folio::after {
+  inset: 0.9rem -0.9rem -0.9rem 0.9rem;
+  opacity: 0.45;
+}
+
+.proof-folio__header {
+  display: flex;
+  min-height: 5.4rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  border-bottom: 1px solid rgba(243, 239, 228, 0.28);
+  padding: 1rem 1.25rem;
+}
+
+.proof-folio__header p {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.proof-folio__code {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #ff7762;
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+.proof-folio__active {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  text-align: right;
+}
+
+.proof-folio__active span {
+  color: rgba(243, 239, 228, 0.58);
+  font-family: var(--font-serif);
+  font-size: 1rem;
+}
+
+.proof-folio__active strong {
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.proof-folio__relation {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid rgba(243, 239, 228, 0.28);
+}
+
+.proof-folio__relation span {
+  min-width: 0;
+  border-right: 1px solid rgba(243, 239, 228, 0.16);
+  padding: 0.55rem 0.75rem;
+  color: rgba(243, 239, 228, 0.6);
+  font-size: 0.57rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.proof-folio__relation span:last-child {
+  border-right: 0;
+}
+
+.proof-folio .proof-composition {
+  gap: 0;
+  padding: 0;
+}
+
+.proof-folio .mode-arguments {
+  position: relative;
+  gap: 0;
+  border-right: 1px solid rgba(243, 239, 228, 0.28);
+  background: transparent;
+}
+
+.proof-folio .mode-argument {
+  position: relative;
+  min-height: 15rem;
+  border-right: 1px solid rgba(243, 239, 228, 0.14);
+  border-bottom: 1px solid rgba(243, 239, 228, 0.2);
+  padding: 2.25rem 1.45rem 1.45rem;
+  transform: translateY(0);
+  transition:
+    min-height var(--motion-editorial) var(--ease-method),
+    transform var(--motion-editorial) var(--ease-method);
+}
+
+.proof-folio .mode-argument[data-active="true"] {
+  min-height: 22rem;
+  border-color: transparent;
+  transform: translateY(0);
+}
+
+.mode-argument__folio-index {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.85rem;
+  color: #a9a59b;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  opacity: 1;
+}
+
+.mode-argument[data-active="true"] .mode-argument__folio-index {
+  color: var(--ink-soft);
+}
+
+.proof-folio .spatial-panel {
+  padding: 1.25rem;
+}
+
+.proof-folio .spatial-field {
+  min-height: 34rem;
+  background:
+    radial-gradient(circle at 55% 48%, rgba(36, 79, 192, 0.1), transparent 34%),
+    #1a1915;
+}
+
+.proof-folio .spatial-field svg {
+  transition:
+    transform var(--motion-narrative) var(--ease-method),
+    color var(--motion-interface) ease;
+}
+
+.proof-experience[data-mode="experience"] .spatial-field svg {
+  transform: translate3d(-0.5rem, 0.4rem, 0) scale(0.98);
+}
+
+.proof-experience[data-mode="system"] .spatial-field svg {
+  transform: translate3d(0.4rem, -0.3rem, 0) scale(1.025);
+}
+
+.proof-experience[data-mode="evidence"] .spatial-field svg {
+  transform: translate3d(0, 0, 0) scale(0.965);
+}
+
+.spatial-field__readout {
+  position: absolute;
+  z-index: 4;
+  top: 1rem;
+  right: 1rem;
+  left: 1rem;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(243, 239, 228, 0.2);
+  padding-bottom: 0.5rem;
+  color: rgba(243, 239, 228, 0.65);
+  font-size: 0.52rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.proof-folio .layer-controls,
+.proof-folio .layer-detail {
+  margin-right: 0;
+  margin-left: 0;
+}
+
+.project-plate__art {
+  min-height: 11.5rem;
+  overflow: hidden;
+}
+
+.project-plate figcaption {
+  max-width: 42rem;
+}
+
+.freight-ledger {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, 1fr);
+  align-self: stretch;
+  color: var(--cobalt);
+}
+
+.project-plate--freight-operations .plate-running-label {
+  grid-column: 1 / -1;
+  width: auto;
+  aspect-ratio: auto;
+  place-items: initial;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  padding: 0.5rem 0;
+  font-size: 0.55rem;
+}
+
+.project-plate--freight-operations .freight-ledger__record {
+  position: relative;
+  display: grid;
+  width: auto;
+  min-width: 0;
+  aspect-ratio: auto;
+  align-content: space-between;
+  place-items: initial;
+  border: 0;
+  border-right: 1px solid rgba(36, 79, 192, 0.35);
+  padding: 0.75rem;
+  transition: background var(--motion-interface) ease;
+}
+
+.project-plate--freight-operations .freight-ledger__record:last-child {
+  border-right: 0;
+}
+
+.freight-ledger__record b {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.freight-ledger__record em {
+  font-size: 0.56rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.project-plate--freight-operations .freight-ledger__record i {
+  width: 100%;
+  margin-top: 1rem;
+  transform: scaleX(0.45);
+  transform-origin: left;
+  transition: transform var(--motion-editorial) var(--ease-method);
+}
+
+.project-entry:hover .freight-ledger__record i,
+.project-entry:focus-within .freight-ledger__record i {
+  transform: scaleX(1);
+}
+
+.project-plate--hospitality-platform .project-plate__art {
+  display: block;
+  padding: 0;
+  background: #8d291f;
+}
+
+.hospitality-diptych {
+  display: grid;
+  min-height: 11.5rem;
+  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.project-plate--hospitality-platform .hospitality-diptych > span {
+  display: flex;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  background: #f0dccb;
+  color: #6f1f18;
+}
+
+.project-plate--hospitality-platform .hospitality-diptych__brand {
+  grid-row: 1 / -1;
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 3vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  text-transform: none;
+}
+
+.project-plate--hospitality-platform .hospitality-diptych__menu {
+  background: #6f1f18;
+  color: #f3efe4;
+}
+
+.project-plate--hospitality-platform .hospitality-diptych__reservation,
+.project-plate--hospitality-platform .hospitality-diptych__ops {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  justify-content: stretch;
+  gap: 0.25rem 0.5rem;
+  padding: 0.65rem;
+  text-align: left;
+}
+
+.hospitality-diptych b,
+.hospitality-diptych em,
+.hospitality-diptych i {
+  font-size: 0.5rem;
+  font-style: normal;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hospitality-diptych em {
+  grid-column: 1 / -1;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.project-plate--logistics-client-portal .project-plate__art {
+  position: relative;
+  min-height: 12rem;
+  grid-template-columns: auto 1fr auto;
+  padding: 1rem 0;
+}
+
+.project-plate--logistics-client-portal .project-plate__art::before,
+.project-plate--logistics-client-portal .project-plate__art::after {
+  content: "";
+  position: absolute;
+  top: 4.1rem;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: rgba(36, 79, 192, 0.35);
+  transform: scaleX(0.72);
+  transition: transform var(--motion-editorial) var(--ease-method);
+}
+
+.project-plate--logistics-client-portal .project-plate__art::after {
+  top: auto;
+  bottom: 3.4rem;
+  transform: scaleX(0.45);
+}
+
+.project-entry:hover
+  .project-plate--logistics-client-portal
+  .project-plate__art::before,
+.project-entry:hover
+  .project-plate--logistics-client-portal
+  .project-plate__art::after,
+.project-entry:focus-within
+  .project-plate--logistics-client-portal
+  .project-plate__art::before,
+.project-entry:focus-within
+  .project-plate--logistics-client-portal
+  .project-plate__art::after {
+  transform: scaleX(1);
+}
+
+.trace-signal {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.trace-signal span {
+  position: relative;
+  min-height: 2.35rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 0.5rem;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  transition:
+    background var(--motion-interface) ease,
+    color var(--motion-interface) ease;
+}
+
+.trace-signal span:last-child {
+  border-right: 0;
+}
+
+.trace-signal span[data-passed="true"] {
+  background: var(--paper);
+  color: var(--cobalt);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__field {
+    animation: hero-field-assemble var(--motion-narrative) var(--ease-method)
+      both;
+  }
+
+  .hero-line {
+    animation: hero-line-draw var(--motion-editorial) var(--ease-method) 160ms
+      both;
+  }
+
+  .hero-pulse {
+    animation: hero-pulse-once 700ms ease 520ms 2;
+  }
+}
+
+@keyframes hero-field-assemble {
+  from {
+    transform: translate3d(1.5rem, 0.75rem, 0) rotate(-4deg);
+    clip-path: polygon(9% 0, 72% 10%, 68% 82%, 0 70%);
+  }
+  to {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+    clip-path: polygon(9% 0, 100% 13%, 91% 100%, 0 88%);
+  }
+}
+
+@keyframes hero-line-draw {
+  from {
+    transform: rotate(var(--line-angle, 0deg)) scaleX(0);
+  }
+}
+
+.hero-line--a {
+  --line-angle: 34deg;
+}
+
+.hero-line--b {
+  --line-angle: 35deg;
+}
+
+.hero-line--c {
+  --line-angle: 135deg;
+}
+
+@keyframes hero-pulse-once {
+  50% {
+    box-shadow: 0 0 0 0.7rem rgba(181, 47, 32, 0);
+  }
+}
+
+@media (max-width: 1023px) {
+  .proof-folio .proof-composition {
+    grid-template-columns: 1fr;
+  }
+
+  .proof-folio .mode-arguments {
+    border-right: 0;
+    border-bottom: 1px solid rgba(243, 239, 228, 0.28);
+  }
+
+  .proof-folio .spatial-field {
+    min-height: 31rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-field__index {
+    top: 3%;
+    left: 12%;
+  }
+
+  .hero-pulse {
+    width: 0.4rem;
+    height: 0.4rem;
+  }
+
+  .proof-folio::before,
+  .proof-folio::after {
+    display: none;
+  }
+
+  .proof-folio__header {
+    min-height: 4.5rem;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.85rem;
+  }
+
+  .proof-folio__header > *,
+  .proof-folio__active {
+    min-width: 0;
+  }
+
+  .proof-folio__active strong {
+    overflow-wrap: anywhere;
+  }
+
+  .proof-folio__header p {
+    font-size: 0.58rem;
+  }
+
+  .proof-folio__active {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .proof-folio__relation {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .proof-folio__relation span:nth-child(2) {
+    border-right: 0;
+  }
+
+  .proof-folio__relation span:nth-child(-n + 2) {
+    border-bottom: 1px solid rgba(243, 239, 228, 0.16);
+  }
+
+  .proof-folio .mode-arguments {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .proof-folio .mode-argument {
+    min-height: 11.5rem;
+    padding: 1.9rem 1rem 1rem;
+  }
+
+  .proof-folio .mode-argument[data-active="true"] {
+    min-height: 18rem;
+  }
+
+  .proof-folio .spatial-panel {
+    padding: 0.75rem;
+  }
+
+  .proof-folio .spatial-field {
+    min-height: 24rem;
+  }
+
+  .spatial-field__readout {
+    top: 0.7rem;
+    right: 0.7rem;
+    left: 0.7rem;
+  }
+
+  .project-plate__art,
+  .hospitality-diptych {
+    min-height: 9.5rem;
+  }
+
+  .freight-ledger__record b {
+    font-size: 1.25rem;
+  }
+
+  .project-plate--freight-operations .freight-ledger__record {
+    padding: 0.5rem 0.35rem;
+  }
+
+  .project-plate--freight-operations span.freight-ledger__record:last-child {
+    display: grid;
+    width: auto;
+  }
+
+  .project-plate--freight-operations .freight-ledger__record i {
+    display: block;
+  }
+
+  .project-plate--hospitality-platform .hospitality-diptych__brand {
+    font-size: 1.5rem;
+  }
+
+  .project-entry--03::after {
+    display: none;
+  }
+
+  .project-entry {
+    grid-template-columns: 3rem minmax(0, 1fr);
+  }
+
+  .project-entry__heading,
+  .project-entry__summary,
+  .project-plate,
+  .project-entry__scope,
+  .project-entry__link {
+    min-width: 0;
+  }
+
+  .trace-signal span {
+    min-height: 2rem;
+    padding: 0.4rem;
   }
 }
 
