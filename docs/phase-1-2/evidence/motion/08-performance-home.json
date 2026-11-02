@@ -1,0 +1,25 @@
+{
+  "conditions": "Chrome stable, localhost next start, 1440x1000, unthrottled",
+  "baselinePhase11": {
+    "javascriptKB": 140,
+    "cssKB": 13,
+    "fontKB": 94,
+    "resourceKB": 265,
+    "lcpMs": 164,
+    "cls": 0.002536
+  },
+  "phase12": {
+    "route": "/en",
+    "ttfbMs": 4,
+    "domContentLoadedMs": 23,
+    "loadMs": 184,
+    "lcpMs": 156,
+    "cls": 0.002536,
+    "javascriptKB": 140,
+    "cssKB": 16,
+    "fontKB": 94,
+    "resourceKB": 268,
+    "resourceCount": 23
+  },
+  "fieldMeasurement": false
+}

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { FreightCaseStudy } from "@/components/projects/freight-case-study";
-import { ProjectShell } from "@/components/projects/project-shell";
+import { CaseStudyExperience } from "@/components/projects/case-study-experience";
+import { getCaseStudy } from "@/content/case-studies";
 import {
   getContent,
   getProject,
@@ -40,6 +40,10 @@ export default async function ProjectPage({ params }: PageProps) {
   const project = getProject(locale, slug);
   if (!project) notFound();
   const content = getContent(locale);
+  const projects = getProjects(locale);
+  const projectIndex = projects.findIndex((item) => item.slug === project.slug);
+  const relatedProject = projects[(projectIndex + 1) % projects.length];
+  const study = getCaseStudy(locale, project.slug);
   const alternateLocale = locale === "en" ? "vi" : "en";
 
   return (
@@ -50,15 +54,13 @@ export default async function ProjectPage({ params }: PageProps) {
         alternatePath={`/${alternateLocale}/work/${slug}`}
       />
       <main id="main-content" className="case-study">
-        {project.slug === "freight-operations" ? (
-          <FreightCaseStudy
-            locale={locale}
-            project={project}
-            content={content}
-          />
-        ) : (
-          <ProjectShell locale={locale} project={project} content={content} />
-        )}
+        <CaseStudyExperience
+          locale={locale}
+          project={project}
+          relatedProject={relatedProject}
+          content={content}
+          study={study}
+        />
       </main>
       <SiteFooter locale={locale} content={content} />
     </div>

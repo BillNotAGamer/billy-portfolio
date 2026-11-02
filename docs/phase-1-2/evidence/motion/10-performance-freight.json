@@ -1,0 +1,18 @@
+{
+  "conditions": "Chrome stable, localhost next start, 1440x1000, unthrottled; local lab measurement only",
+  "fieldMeasurement": false,
+  "interactionToTwoFramesMs": 121,
+  "route": "/en/work/freight-operations",
+  "ttfbMs": 6,
+  "loadMs": 194,
+  "lcpMs": 148,
+  "cls": 0.050328,
+  "longTaskCount": 0,
+  "longestTaskMs": 0,
+  "javascriptKB": 145,
+  "cssKB": 16,
+  "fontKB": 94,
+  "resourceKB": 273,
+  "resourceCount": 24,
+  "runningAnimationsAfterSettle": 0
+}
