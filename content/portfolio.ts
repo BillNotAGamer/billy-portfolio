@@ -264,7 +264,7 @@ const content: Record<Locale, PortfolioContent> = {
       eyebrow: "Selected work / 01—03",
       title: "Systems shown through the decisions that hold them together.",
       intro:
-        "Three source-grounded projects across logistics and hospitality. Client identities remain withheld pending publication approval.",
+        "Three source-grounded projects across logistics and hospitality, presented under publication-safe aliases.",
       viewProject: "Read the system",
       allWork: "View work index",
     },
@@ -432,7 +432,7 @@ const content: Record<Locale, PortfolioContent> = {
       eyebrow: "Dự án chọn lọc / 01—03",
       title: "Hệ thống được kể qua những quyết định gắn kết chúng.",
       intro:
-        "Ba dự án có nguồn nội dung trong lĩnh vực logistics và hospitality. Danh tính khách hàng được ẩn trong lúc chờ duyệt công bố.",
+        "Ba dự án có nguồn nội dung trong lĩnh vực logistics và hospitality, được trình bày bằng tên đại diện an toàn để công bố.",
       viewProject: "Đọc câu chuyện hệ thống",
       allWork: "Xem danh mục dự án",
     },

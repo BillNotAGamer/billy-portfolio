@@ -33,7 +33,7 @@ export function WorkflowTrace({
         ))}
       </div>
 
-      <div className="trace-detail" aria-live="polite">
+      <div key={activeStep} className="trace-detail" aria-live="polite">
         <p className="eyebrow">{caseStudy.steps[activeStep].label}</p>
         <p className="trace-counter">
           {String(activeStep + 1).padStart(2, "0")} /{" "}

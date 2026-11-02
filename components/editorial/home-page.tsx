@@ -45,7 +45,6 @@ export function HomePage({
             </a>
           </div>
         </div>
-        <p className="hero__proposal">{content.hero.proposal}</p>
       </section>
 
       <section className="selected-work" id="work" aria-labelledby="work-title">
@@ -111,7 +110,6 @@ export function HomePage({
             LinkedIn ↗
           </a>
         </div>
-        <p className="contact-source">{content.contact.sourceNote}</p>
       </section>
     </>
   );

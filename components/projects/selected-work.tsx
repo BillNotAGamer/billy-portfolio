@@ -8,6 +8,57 @@ type SelectedWorkProps = {
   compact?: boolean;
 };
 
+function ProjectPlate({
+  locale,
+  project,
+}: {
+  locale: Locale;
+  project: Project;
+}) {
+  const caption =
+    locale === "en"
+      ? "Conceptual system plate — illustrative, not a product screen."
+      : "Minh họa hệ thống khái niệm — không phải màn hình sản phẩm.";
+
+  return (
+    <figure
+      className={`project-plate project-plate--${project.slug}`}
+      aria-label={caption}
+    >
+      <div className="project-plate__art" aria-hidden="true">
+        {project.slug === "freight-operations" ? (
+          <>
+            <span>JOB</span>
+            <i />
+            <span>SHIP</span>
+            <i />
+            <span>CHARGE</span>
+            <i />
+            <span>ROLE</span>
+          </>
+        ) : null}
+        {project.slug === "hospitality-platform" ? (
+          <>
+            <span>BRAND</span>
+            <span>MENU</span>
+            <span>RESERVE</span>
+            <span>OPS</span>
+          </>
+        ) : null}
+        {project.slug === "logistics-client-portal" ? (
+          <>
+            <strong>EN</strong>
+            <i>↔</i>
+            <strong>VI</strong>
+            <span>QUOTE / TRACK / AUTH</span>
+          </>
+        ) : null}
+      </div>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
 export function SelectedWork({
   locale,
   projects,
@@ -33,6 +84,7 @@ export function SelectedWork({
             <h3>{project.title}</h3>
           </div>
           <p className="project-entry__summary">{project.summary}</p>
+          {!compact ? <ProjectPlate locale={locale} project={project} /> : null}
           <div className="project-entry__scope">
             <p>{project.scope}</p>
             <ul aria-label={locale === "en" ? "Technologies" : "Công nghệ"}>

@@ -85,7 +85,11 @@ export function FreightCaseStudy({
         className="system-statement"
         aria-labelledby="system-statement-title"
       >
-        <p className="eyebrow">System proposition / editorial interpretation</p>
+        <p className="eyebrow">
+          {locale === "en"
+            ? "System proposition / conceptual model"
+            : "Đề xuất hệ thống / mô hình khái niệm"}
+        </p>
         <h2 id="system-statement-title">{copy.systemTitle}</h2>
         <p>{copy.systemBody}</p>
         <div

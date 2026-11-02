@@ -1,6 +1,35 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+async function waitForVisualSettle(page: Page, selector: string) {
+  await page.evaluate(async () => document.fonts.ready);
+  await page.locator(selector).evaluate(async (element) => {
+    await Promise.all(
+      element
+        .getAnimations({ subtree: true })
+        .map((animation) => animation.finished.catch(() => undefined)),
+    );
+  });
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      }),
+  );
+}
+
+async function expectNoSeriousAxeViolations(page: Page, context: string) {
+  const result = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(
+    result.violations.filter(
+      ({ impact }) => impact === "critical" || impact === "serious",
+    ),
+    `${context}: ${result.violations.map(({ id }) => id).join(", ")}`,
+  ).toEqual([]);
+}
+
 async function expectNoHorizontalOverflow(page: Page) {
   const dimensions = await page.evaluate(() => ({
     scrollWidth: document.documentElement.scrollWidth,
@@ -87,6 +116,37 @@ test("Proof Mode recomposes all three states with keyboard-operable radios", asy
   await expect(proof).toHaveAttribute("data-mode", "evidence");
 });
 
+test("every settled Proof Mode remains legible, complete, and layout-stable", async ({
+  page,
+}) => {
+  await page.goto("/en");
+  const proof = page.locator(".proof-experience");
+  const composition = page.locator(".proof-composition");
+  const heights: number[] = [];
+
+  for (const mode of ["Experience", "System", "Evidence"]) {
+    const control = page.getByRole("radio", { name: mode });
+    await control.check();
+    await expect(control).toBeChecked();
+    await waitForVisualSettle(page, ".proof-experience");
+    await expect(proof).toHaveAttribute("data-mode", mode.toLowerCase());
+    await expect(
+      page.locator('.mode-argument[data-active="true"]'),
+    ).toHaveCount(1);
+    const headings = page.locator(".mode-argument h3");
+    await expect(headings).toHaveCount(3);
+    for (let index = 0; index < 3; index += 1) {
+      await expect(headings.nth(index)).toBeVisible();
+    }
+    const box = await composition.boundingBox();
+    expect(box).not.toBeNull();
+    heights.push(box?.height ?? 0);
+    await expectNoSeriousAxeViolations(page, `Proof Mode: ${mode}`);
+  }
+
+  expect(Math.max(...heights) - Math.min(...heights)).toBeLessThanOrEqual(2);
+});
+
 test("Spatial Proof Field works without hover", async ({ page }) => {
   await page.goto("/en");
   const proof = page.locator(".proof-experience");
@@ -116,6 +176,40 @@ test("Workflow Trace exposes selectable stages", async ({ page }) => {
   ).toBeVisible();
 });
 
+test("all Workflow Trace stages support keyboard, contrast, and mobile flow", async ({
+  page,
+}) => {
+  await page.goto("/en/work/freight-operations");
+  const trace = page.locator(".workflow-trace");
+  const controls = trace.getByRole("button");
+  await expect(controls).toHaveCount(5);
+
+  for (let index = 0; index < 5; index += 1) {
+    const control = controls.nth(index);
+    await control.focus();
+    await page.keyboard.press("Enter");
+    await expect(control).toHaveAttribute("aria-pressed", "true");
+    await expect(trace).toHaveAttribute("data-step", String(index + 1));
+    await waitForVisualSettle(page, ".workflow-trace");
+  }
+
+  await expectNoSeriousAxeViolations(page, "Workflow Trace stage 5");
+  const railProgress = await page.locator(".trace-rail").evaluate((rail) => {
+    const railWidth = rail.getBoundingClientRect().width;
+    const progressWidth = Number.parseFloat(
+      getComputedStyle(rail, "::after").width,
+    );
+    return progressWidth / railWidth;
+  });
+  expect(railProgress).toBeGreaterThanOrEqual(0.99);
+  await page.setViewportSize({ width: 375, height: 812 });
+  await expectNoHorizontalOverflow(page);
+  await expect(controls.nth(4)).toBeVisible();
+  await expect(page.locator(".trace-detail")).toContainText(
+    "Reporting readiness",
+  );
+});
+
 test("reduced motion removes authored transition duration", async ({
   page,
 }) => {
@@ -128,6 +222,31 @@ test("reduced motion removes authored transition duration", async ({
       Number.parseFloat(getComputedStyle(element).transitionDuration),
     );
   expect(duration).toBeLessThanOrEqual(0.01);
+});
+
+test("reduced motion preserves Proof and Workflow state semantics", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en");
+  const system = page.getByRole("radio", { name: "System" });
+  await system.check();
+  await expect(system).toBeChecked();
+  await expect(page.locator(".proof-experience")).toHaveAttribute(
+    "data-mode",
+    "system",
+  );
+  await expect(
+    page.locator('.mode-argument[data-active="true"] h3'),
+  ).toHaveText("Logic behind every visible state.");
+
+  await page.goto("/en/work/freight-operations");
+  const finalStage = page.getByRole("button", { name: /Reporting readiness/ });
+  await finalStage.click();
+  await expect(finalStage).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".trace-detail h3")).toHaveText(
+    "Reporting readiness",
+  );
 });
 
 test("essential identity, work, and case content remains without JavaScript", async ({
@@ -165,6 +284,50 @@ for (const width of [320, 375, 768, 1024, 1440, 1920]) {
     await page.goto("/vi");
     await expectNoHorizontalOverflow(page);
   });
+
+  test(`hero diagram caption stays inside and clear at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: width < 768 ? 900 : 1000 });
+    for (const locale of ["en", "vi"]) {
+      await page.goto(`/${locale}`);
+      const geometry = await page.locator(".hero__field").evaluate((field) => {
+        const coordinates = (box: DOMRect) => ({
+          top: box.top,
+          right: box.right,
+          bottom: box.bottom,
+          left: box.left,
+        });
+        const rect = (selector: string) => {
+          const box = field.querySelector(selector)!.getBoundingClientRect();
+          return {
+            top: box.top,
+            right: box.right,
+            bottom: box.bottom,
+            left: box.left,
+          };
+        };
+        return {
+          field: coordinates(field.getBoundingClientRect()),
+          caption: rect(".hero-axis"),
+          trust: rect(".hero-node--d"),
+        };
+      });
+      const overlapsTrust = !(
+        geometry.caption.right <= geometry.trust.left ||
+        geometry.caption.left >= geometry.trust.right ||
+        geometry.caption.bottom <= geometry.trust.top ||
+        geometry.caption.top >= geometry.trust.bottom
+      );
+      expect(overlapsTrust, `${locale} caption overlaps Trust`).toBe(false);
+      expect(geometry.caption.left).toBeGreaterThanOrEqual(
+        geometry.field.left - 1,
+      );
+      expect(geometry.caption.right).toBeLessThanOrEqual(
+        geometry.field.right + 1,
+      );
+    }
+  });
 }
 
 test("core pages have no serious automated accessibility violations", async ({
@@ -177,15 +340,7 @@ test("core pages have no serious automated accessibility violations", async ({
     "/en/work/freight-operations",
   ]) {
     await page.goto(route);
-    const result = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-      .analyze();
-    expect(
-      result.violations.filter(
-        ({ impact }) => impact === "critical" || impact === "serious",
-      ),
-      `${route}: ${result.violations.map(({ id }) => id).join(", ")}`,
-    ).toEqual([]);
+    await expectNoSeriousAxeViolations(page, route);
   }
 });
 

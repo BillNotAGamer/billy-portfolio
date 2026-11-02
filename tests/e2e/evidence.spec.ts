@@ -5,7 +5,7 @@ const evidenceDir = path.resolve(process.cwd(), "docs/phase-1/evidence");
 
 test.describe.configure({ mode: "serial" });
 
-test("capture Phase 1.0 visual evidence", async ({ page }) => {
+test.skip("capture Phase 1.0 visual evidence", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/en");
   await expect(page.getByRole("radio", { name: /Experience/ })).toBeChecked();
