@@ -1,0 +1,650 @@
+[
+  {
+    "mode": "Experience",
+    "targetMs": 0,
+    "actualMs": 122,
+    "paint": {
+      "selectedMode": "Experience",
+      "dataMode": "experience",
+      "text": "Human surfaceClarity at the point of action.Flows are shaped around what a person needs to understand, decide, and complete—without exposing the complexity underneath.",
+      "headingText": "Clarity at the point of action.",
+      "bodyText": "Flows are shaped around what a person needs to understand, decide, and complete—without exposing the complexity underneath.",
+      "active": {
+        "display": "block",
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)",
+        "background": "rgb(243, 239, 228)",
+        "clipPath": "none",
+        "overflow": "visible",
+        "transform": "none",
+        "width": 468.265625,
+        "height": 304,
+        "contrast": 16.03258359631213
+      },
+      "heading": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "body": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "inactiveLabels": [
+        {
+          "text": "02System",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "text": "03Evidence",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ],
+      "animations": []
+    }
+  },
+  {
+    "mode": "Experience",
+    "targetMs": 100,
+    "actualMs": 123,
+    "paint": {
+      "selectedMode": "Experience",
+      "dataMode": "experience",
+      "text": "Human surfaceClarity at the point of action.Flows are shaped around what a person needs to understand, decide, and complete—without exposing the complexity underneath.",
+      "headingText": "Clarity at the point of action.",
+      "bodyText": "Flows are shaped around what a person needs to understand, decide, and complete—without exposing the complexity underneath.",
+      "active": {
+        "display": "block",
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)",
+        "background": "rgb(243, 239, 228)",
+        "clipPath": "none",
+        "overflow": "visible",
+        "transform": "none",
+        "width": 468.265625,
+        "height": 304,
+        "contrast": 16.03258359631213
+      },
+      "heading": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "body": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "inactiveLabels": [
+        {
+          "text": "02System",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "text": "03Evidence",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ],
+      "animations": []
+    }
+  },
+  {
+    "mode": "Experience",
+    "targetMs": 500,
+    "actualMs": 514,
+    "paint": {
+      "selectedMode": "Experience",
+      "dataMode": "experience",
+      "text": "Human surfaceClarity at the point of action.Flows are shaped around what a person needs to understand, decide, and complete—without exposing the complexity underneath.",
+      "headingText": "Clarity at the point of action.",
+      "bodyText": "Flows are shaped around what a person needs to understand, decide, and complete—without exposing the complexity underneath.",
+      "active": {
+        "display": "block",
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)",
+        "background": "rgb(243, 239, 228)",
+        "clipPath": "none",
+        "overflow": "visible",
+        "transform": "none",
+        "width": 468.265625,
+        "height": 304,
+        "contrast": 16.03258359631213
+      },
+      "heading": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "body": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "inactiveLabels": [
+        {
+          "text": "02System",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "text": "03Evidence",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ],
+      "animations": []
+    }
+  },
+  {
+    "mode": "Experience",
+    "targetMs": 1000,
+    "actualMs": 1013,
+    "paint": {
+      "selectedMode": "Experience",
+      "dataMode": "experience",
+      "text": "Human surfaceClarity at the point of action.Flows are shaped around what a person needs to understand, decide, and complete—without exposing the complexity underneath.",
+      "headingText": "Clarity at the point of action.",
+      "bodyText": "Flows are shaped around what a person needs to understand, decide, and complete—without exposing the complexity underneath.",
+      "active": {
+        "display": "block",
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)",
+        "background": "rgb(243, 239, 228)",
+        "clipPath": "none",
+        "overflow": "visible",
+        "transform": "none",
+        "width": 468.265625,
+        "height": 304,
+        "contrast": 16.03258359631213
+      },
+      "heading": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "body": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "inactiveLabels": [
+        {
+          "text": "02System",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "text": "03Evidence",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ],
+      "animations": []
+    }
+  },
+  {
+    "mode": "System",
+    "targetMs": 0,
+    "actualMs": 53,
+    "paint": {
+      "selectedMode": "System",
+      "dataMode": "system",
+      "text": "Operational structureLogic behind every visible state.Roles, relational data, validation, and workflow rules turn isolated screens into a maintainable product system.",
+      "headingText": "Logic behind every visible state.",
+      "bodyText": "Roles, relational data, validation, and workflow rules turn isolated screens into a maintainable product system.",
+      "active": {
+        "display": "block",
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)",
+        "background": "rgb(243, 239, 228)",
+        "clipPath": "none",
+        "overflow": "visible",
+        "transform": "none",
+        "width": 468.265625,
+        "height": 304,
+        "contrast": 16.03258359631213
+      },
+      "heading": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "body": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "inactiveLabels": [
+        {
+          "text": "01Experience",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "text": "03Evidence",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ],
+      "animations": []
+    }
+  },
+  {
+    "mode": "System",
+    "targetMs": 100,
+    "actualMs": 114,
+    "paint": {
+      "selectedMode": "System",
+      "dataMode": "system",
+      "text": "Operational structureLogic behind every visible state.Roles, relational data, validation, and workflow rules turn isolated screens into a maintainable product system.",
+      "headingText": "Logic behind every visible state.",
+      "bodyText": "Roles, relational data, validation, and workflow rules turn isolated screens into a maintainable product system.",
+      "active": {
+        "display": "block",
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)",
+        "background": "rgb(243, 239, 228)",
+        "clipPath": "none",
+        "overflow": "visible",
+        "transform": "none",
+        "width": 468.265625,
+        "height": 304,
+        "contrast": 16.03258359631213
+      },
+      "heading": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "body": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "inactiveLabels": [
+        {
+          "text": "01Experience",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "text": "03Evidence",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ],
+      "animations": []
+    }
+  },
+  {
+    "mode": "System",
+    "targetMs": 500,
+    "actualMs": 513,
+    "paint": {
+      "selectedMode": "System",
+      "dataMode": "system",
+      "text": "Operational structureLogic behind every visible state.Roles, relational data, validation, and workflow rules turn isolated screens into a maintainable product system.",
+      "headingText": "Logic behind every visible state.",
+      "bodyText": "Roles, relational data, validation, and workflow rules turn isolated screens into a maintainable product system.",
+      "active": {
+        "display": "block",
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)",
+        "background": "rgb(243, 239, 228)",
+        "clipPath": "none",
+        "overflow": "visible",
+        "transform": "none",
+        "width": 468.265625,
+        "height": 304,
+        "contrast": 16.03258359631213
+      },
+      "heading": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "body": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "inactiveLabels": [
+        {
+          "text": "01Experience",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "text": "03Evidence",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ],
+      "animations": []
+    }
+  },
+  {
+    "mode": "System",
+    "targetMs": 1000,
+    "actualMs": 1021,
+    "paint": {
+      "selectedMode": "System",
+      "dataMode": "system",
+      "text": "Operational structureLogic behind every visible state.Roles, relational data, validation, and workflow rules turn isolated screens into a maintainable product system.",
+      "headingText": "Logic behind every visible state.",
+      "bodyText": "Roles, relational data, validation, and workflow rules turn isolated screens into a maintainable product system.",
+      "active": {
+        "display": "block",
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)",
+        "background": "rgb(243, 239, 228)",
+        "clipPath": "none",
+        "overflow": "visible",
+        "transform": "none",
+        "width": 468.265625,
+        "height": 304,
+        "contrast": 16.03258359631213
+      },
+      "heading": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "body": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "inactiveLabels": [
+        {
+          "text": "01Experience",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "text": "03Evidence",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ],
+      "animations": []
+    }
+  },
+  {
+    "mode": "Evidence",
+    "targetMs": 0,
+    "actualMs": 61,
+    "paint": {
+      "selectedMode": "Evidence",
+      "dataMode": "evidence",
+      "text": "Trust boundaryClaims carry their provenance.Documented responsibilities stay distinct from illustration, editorial framing, and content awaiting publication approval.",
+      "headingText": "Claims carry their provenance.",
+      "bodyText": "Documented responsibilities stay distinct from illustration, editorial framing, and content awaiting publication approval.",
+      "active": {
+        "display": "block",
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)",
+        "background": "rgb(243, 239, 228)",
+        "clipPath": "none",
+        "overflow": "visible",
+        "transform": "none",
+        "width": 468.265625,
+        "height": 304,
+        "contrast": 16.03258359631213
+      },
+      "heading": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "body": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "inactiveLabels": [
+        {
+          "text": "01Experience",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "text": "02System",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ],
+      "animations": []
+    }
+  },
+  {
+    "mode": "Evidence",
+    "targetMs": 100,
+    "actualMs": 119,
+    "paint": {
+      "selectedMode": "Evidence",
+      "dataMode": "evidence",
+      "text": "Trust boundaryClaims carry their provenance.Documented responsibilities stay distinct from illustration, editorial framing, and content awaiting publication approval.",
+      "headingText": "Claims carry their provenance.",
+      "bodyText": "Documented responsibilities stay distinct from illustration, editorial framing, and content awaiting publication approval.",
+      "active": {
+        "display": "block",
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)",
+        "background": "rgb(243, 239, 228)",
+        "clipPath": "none",
+        "overflow": "visible",
+        "transform": "none",
+        "width": 468.265625,
+        "height": 304,
+        "contrast": 16.03258359631213
+      },
+      "heading": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "body": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "inactiveLabels": [
+        {
+          "text": "01Experience",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "text": "02System",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ],
+      "animations": []
+    }
+  },
+  {
+    "mode": "Evidence",
+    "targetMs": 500,
+    "actualMs": 514,
+    "paint": {
+      "selectedMode": "Evidence",
+      "dataMode": "evidence",
+      "text": "Trust boundaryClaims carry their provenance.Documented responsibilities stay distinct from illustration, editorial framing, and content awaiting publication approval.",
+      "headingText": "Claims carry their provenance.",
+      "bodyText": "Documented responsibilities stay distinct from illustration, editorial framing, and content awaiting publication approval.",
+      "active": {
+        "display": "block",
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)",
+        "background": "rgb(243, 239, 228)",
+        "clipPath": "none",
+        "overflow": "visible",
+        "transform": "none",
+        "width": 468.265625,
+        "height": 304,
+        "contrast": 16.03258359631213
+      },
+      "heading": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "body": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "inactiveLabels": [
+        {
+          "text": "01Experience",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "text": "02System",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ],
+      "animations": []
+    }
+  },
+  {
+    "mode": "Evidence",
+    "targetMs": 1000,
+    "actualMs": 1017,
+    "paint": {
+      "selectedMode": "Evidence",
+      "dataMode": "evidence",
+      "text": "Trust boundaryClaims carry their provenance.Documented responsibilities stay distinct from illustration, editorial framing, and content awaiting publication approval.",
+      "headingText": "Claims carry their provenance.",
+      "bodyText": "Documented responsibilities stay distinct from illustration, editorial framing, and content awaiting publication approval.",
+      "active": {
+        "display": "block",
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)",
+        "background": "rgb(243, 239, 228)",
+        "clipPath": "none",
+        "overflow": "visible",
+        "transform": "none",
+        "width": 468.265625,
+        "height": 304,
+        "contrast": 16.03258359631213
+      },
+      "heading": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "body": {
+        "opacity": "1",
+        "visibility": "visible",
+        "color": "rgb(21, 20, 17)"
+      },
+      "inactiveLabels": [
+        {
+          "text": "01Experience",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        },
+        {
+          "text": "02System",
+          "color": "rgb(243, 239, 228)",
+          "background": "rgb(21, 20, 17)",
+          "contrast": 16.03258359631213,
+          "visibility": "visible",
+          "opacity": "1"
+        }
+      ],
+      "animations": []
+    }
+  }
+]
