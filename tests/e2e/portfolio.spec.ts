@@ -48,13 +48,13 @@ test("English and Vietnamese homepages establish identity", async ({
     page.getByRole("heading", { level: 1, name: "Billy Tran" }),
   ).toBeVisible();
   await expect(
-    page.getByText("Interfaces with operational depth."),
+    page.getByText("Distinctive interfaces. Dependable systems."),
   ).toBeVisible();
 
   await page.getByRole("link", { name: "VI" }).first().click();
   await expect(page).toHaveURL(/\/vi$/);
   await expect(
-    page.getByText("Giao diện tinh tế. Vận hành có chiều sâu."),
+    page.getByText("Giao diện có bản sắc. Hệ thống đáng tin cậy."),
   ).toBeVisible();
 });
 
@@ -78,7 +78,7 @@ test("primary work navigation and all case-study deep links work", async ({
   await page.getByRole("link", { name: "Work", exact: true }).click();
   await expect(page).toHaveURL(/\/en\/work$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Products",
+    "Three systems",
   );
 
   const routes = [

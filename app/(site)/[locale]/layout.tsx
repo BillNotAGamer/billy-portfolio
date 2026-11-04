@@ -1,13 +1,8 @@
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
+import { beVietnamPro, newsreader } from "@/app/fonts";
 import { isLocale, locales } from "@/content/portfolio";
 import "@/app/globals.css";
-import "@fontsource/newsreader/latin-400.css";
-import "@fontsource/newsreader/vietnamese-400.css";
-import "@fontsource/be-vietnam-pro/latin-400.css";
-import "@fontsource/be-vietnam-pro/vietnamese-400.css";
-import "@fontsource/be-vietnam-pro/latin-600.css";
-import "@fontsource/be-vietnam-pro/vietnamese-600.css";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -24,7 +19,11 @@ export default async function LocaleLayout({
   if (!isLocale(locale)) notFound();
 
   return (
-    <html lang={locale} data-scroll-behavior="smooth">
+    <html
+      lang={locale}
+      className={`${newsreader.variable} ${beVietnamPro.variable}`}
+      data-scroll-behavior="smooth"
+    >
       <body>{children}</body>
     </html>
   );

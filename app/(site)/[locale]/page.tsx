@@ -13,7 +13,11 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const { meta } = getContent(locale);
-  return { title: meta.title, description: meta.description };
+  return {
+    title: meta.title,
+    description: meta.description,
+    robots: { index: false, follow: true },
+  };
 }
 
 export default async function LocaleHome({ params }: PageProps) {

@@ -6,6 +6,7 @@ import { EvidenceFrame } from "@/components/projects/evidence-frame";
 import type { CaseStudyRecord } from "@/content/case-studies";
 import type { Locale, PortfolioContent, Project } from "@/content/portfolio";
 import { publicContact } from "@/content/portfolio";
+import { getPublicEvidenceById } from "@/content/project-evidence";
 
 type CaseStudyExperienceProps = {
   locale: Locale;
@@ -22,6 +23,8 @@ export function CaseStudyExperience({
   content,
   study,
 }: CaseStudyExperienceProps) {
+  const evidence = getPublicEvidenceById(study.evidenceId, locale);
+
   return (
     <article className={`phase12-case phase12-case--${project.slug}`}>
       <header className="case12-cover">
@@ -140,7 +143,11 @@ export function CaseStudyExperience({
           aria-labelledby="workflow-title"
         >
           <header>
-            <p className="eyebrow">Workflow trace / representative model</p>
+            <p className="eyebrow">
+              {locale === "en"
+                ? "Workflow trace / representative model"
+                : "Dấu vết workflow / mô hình đại diện"}
+            </p>
             <h2 id="workflow-title">{content.caseStudy.workflowTitle}</h2>
             <p>{content.caseStudy.workflowIntro}</p>
           </header>
@@ -158,7 +165,9 @@ export function CaseStudyExperience({
           <h2 id="evidence-title">{study.outcomes.title}</h2>
           <p>{study.outcomes.qualifier}</p>
         </header>
-        <EvidenceFrame evidence={study.evidence} />
+        {evidence ? (
+          <EvidenceFrame evidence={evidence} locale={locale} />
+        ) : null}
         <ul className="case12-outcomes">
           {study.outcomes.items.map((item) => (
             <li key={item}>{item}</li>
@@ -170,8 +179,8 @@ export function CaseStudyExperience({
         <span>{content.caseStudy.documented}</span>
         <p>
           {locale === "en"
-            ? "Project identity, media, exact operating rules, and production details remain publication-controlled. This page uses the approved public alias and clearly identified conceptual material."
-            : "Danh tính dự án, media, quy tắc vận hành chính xác và chi tiết production vẫn được kiểm soát khi công bố. Trang này dùng alias công khai đã chọn và nội dung khái niệm được nhận diện rõ."}
+            ? "The client name and product media remain private. The diagrams use a public alias to explain supported relationships without reproducing production data."
+            : "Tên khách hàng và media sản phẩm vẫn được giữ riêng tư. Các sơ đồ dùng alias công khai để giải thích những mối quan hệ có cơ sở mà không tái hiện dữ liệu production."}
         </p>
       </aside>
 

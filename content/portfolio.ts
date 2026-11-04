@@ -254,17 +254,17 @@ const content: Record<Locale, PortfolioContent> = {
     hero: {
       eyebrow: "Independent Developer / Technical Consultant",
       title: "Billy Tran",
-      statement: "Interfaces with operational depth.",
-      body: "I design and engineer digital systems where interface clarity and operational logic work as one.",
+      statement: "Distinctive interfaces. Dependable systems.",
+      body: "I design and build digital products that pair expressive interfaces with the workflows, data, and business rules behind them.",
       viewWork: "Explore selected work",
       contact: "Start a conversation",
-      proposal: "Positioning copy · editorial proposal",
+      proposal: "Creative frontend · business systems",
     },
     work: {
       eyebrow: "Selected work / 01—03",
       title: "Systems shown through the decisions that hold them together.",
       intro:
-        "Three source-grounded projects across logistics and hospitality, presented under publication-safe aliases.",
+        "Three projects across logistics and hospitality show how I turn operational constraints into clear product experiences.",
       viewProject: "Read the system",
       allWork: "View work index",
     },
@@ -291,7 +291,7 @@ const content: Record<Locale, PortfolioContent> = {
           label: "Evidence",
           kicker: "Trust boundary",
           title: "Claims carry their provenance.",
-          body: "Documented responsibilities stay distinct from illustration, editorial framing, and content awaiting publication approval.",
+          body: "Each claim stays connected to what can be shown, while conceptual diagrams remain clearly separate from real product evidence.",
         },
       },
       fieldLabel: "Inspect a system layer",
@@ -340,17 +340,17 @@ const content: Record<Locale, PortfolioContent> = {
         {
           number: "04",
           title: "Keep proof attached",
-          body: "Separate documented work from proposal, illustration, and claims still awaiting review.",
+          body: "Separate demonstrated work from illustration and claims that still need approval.",
         },
       ],
     },
     contact: {
       eyebrow: "Open channel / direct",
-      title: "Have a complex workflow that needs a clear digital shape?",
-      body: "I’m interested in product work where interface craft and operational thinking need to arrive together.",
+      title:
+        "Planning a product where clarity and operational depth both matter?",
+      body: "I work with clients and teams on creative web experiences, workflow-heavy products, and the engineering decisions that make them dependable.",
       email: "Email Billy",
-      sourceNote:
-        "Contact links are source-documented; current public positioning remains an editorial proposal.",
+      sourceNote: "Direct contact by email, GitHub, or LinkedIn.",
     },
     footer: {
       note: "Designed and engineered as a bilingual editorial system.",
@@ -358,16 +358,16 @@ const content: Record<Locale, PortfolioContent> = {
     },
     workIndex: {
       eyebrow: "Work index / selected systems",
-      title: "Products, workflows, and the evidence between them.",
+      title: "Three systems. Three different kinds of product judgment.",
       intro:
-        "A focused record of three documented project sources. Names and client imagery remain publication-controlled.",
+        "Explore the interface, workflow, and engineering choices behind selected logistics and hospitality work.",
     },
     caseStudy: {
       back: "Back to work",
-      documented: "Source-documented scope",
+      documented: "About this case study",
       approvalPending: "Client identity and media approval pending",
       challenge: "Operational challenge",
-      responsibility: "Documented responsibility",
+      responsibility: "Scope of contribution",
       technology: "Technology context",
       workflowTitle: "A workflow, traced through consequence.",
       workflowIntro:
@@ -403,7 +403,7 @@ const content: Record<Locale, PortfolioContent> = {
       ],
       nextTitle: "Need a system that makes operational responsibility visible?",
       nextBody:
-        "This prototype demonstrates the kind of product and engineering conversation I can help lead.",
+        "I can help shape the interface, workflow, and technical foundation as one product conversation.",
       contact: "Discuss a similar project",
     },
   },
@@ -422,17 +422,17 @@ const content: Record<Locale, PortfolioContent> = {
     hero: {
       eyebrow: "Lập trình viên độc lập / Tư vấn kỹ thuật",
       title: "Billy Tran",
-      statement: "Giao diện tinh tế. Vận hành có chiều sâu.",
-      body: "Tôi thiết kế và xây dựng những hệ thống số nơi sự rõ ràng của giao diện và logic vận hành hoạt động như một thể thống nhất.",
+      statement: "Giao diện có bản sắc. Hệ thống đáng tin cậy.",
+      body: "Tôi thiết kế và xây dựng sản phẩm số kết hợp giao diện giàu biểu đạt với workflow, dữ liệu và quy tắc kinh doanh phía sau.",
       viewWork: "Khám phá dự án chọn lọc",
       contact: "Bắt đầu trao đổi",
-      proposal: "Thông điệp định vị · đề xuất biên tập",
+      proposal: "Creative frontend · hệ thống doanh nghiệp",
     },
     work: {
       eyebrow: "Dự án chọn lọc / 01—03",
       title: "Hệ thống được kể qua những quyết định gắn kết chúng.",
       intro:
-        "Ba dự án có nguồn nội dung trong lĩnh vực logistics và hospitality, được trình bày bằng tên đại diện an toàn để công bố.",
+        "Ba dự án logistics và hospitality cho thấy cách tôi chuyển ràng buộc vận hành thành trải nghiệm sản phẩm rõ ràng.",
       viewProject: "Đọc câu chuyện hệ thống",
       allWork: "Xem danh mục dự án",
     },
@@ -459,7 +459,7 @@ const content: Record<Locale, PortfolioContent> = {
           label: "Bằng chứng",
           kicker: "Ranh giới tin cậy",
           title: "Mỗi nhận định đều gắn với nguồn gốc.",
-          body: "Trách nhiệm đã được ghi nhận luôn tách biệt với minh họa, định hướng biên tập và nội dung đang chờ duyệt công bố.",
+          body: "Mỗi nhận định luôn gắn với điều có thể chứng minh, còn sơ đồ khái niệm được tách rõ khỏi bằng chứng sản phẩm thật.",
         },
       },
       fieldLabel: "Khám phá một lớp hệ thống",
@@ -507,17 +507,17 @@ const content: Record<Locale, PortfolioContent> = {
         {
           number: "04",
           title: "Giữ bằng chứng đi cùng",
-          body: "Tách công việc đã ghi nhận khỏi đề xuất, minh họa và nhận định đang chờ duyệt.",
+          body: "Tách năng lực đã thể hiện khỏi minh họa và nhận định vẫn cần phê duyệt.",
         },
       ],
     },
     contact: {
       eyebrow: "Kênh mở / trực tiếp",
-      title: "Bạn có một workflow phức tạp cần hình hài số rõ ràng?",
-      body: "Tôi quan tâm tới những sản phẩm nơi chất lượng giao diện và tư duy vận hành cần xuất hiện cùng nhau.",
+      title:
+        "Bạn đang xây một sản phẩm cần cả độ rõ ràng lẫn chiều sâu vận hành?",
+      body: "Tôi đồng hành cùng khách hàng và đội ngũ trong trải nghiệm web sáng tạo, sản phẩm nhiều workflow và những quyết định kỹ thuật giúp hệ thống vận hành đáng tin cậy.",
       email: "Gửi email cho Billy",
-      sourceNote:
-        "Các liên kết liên hệ có trong tài liệu nguồn; định vị công khai hiện tại vẫn là đề xuất biên tập.",
+      sourceNote: "Liên hệ trực tiếp qua email, GitHub hoặc LinkedIn.",
     },
     footer: {
       note: "Được thiết kế và xây dựng như một hệ biên tập song ngữ.",
@@ -525,16 +525,16 @@ const content: Record<Locale, PortfolioContent> = {
     },
     workIndex: {
       eyebrow: "Danh mục dự án / hệ thống chọn lọc",
-      title: "Sản phẩm, workflow và bằng chứng kết nối chúng.",
+      title: "Ba hệ thống. Ba cách đưa ra quyết định sản phẩm.",
       intro:
-        "Hồ sơ tập trung của ba nguồn dự án đã được ghi nhận. Tên và hình ảnh khách hàng vẫn thuộc phạm vi kiểm soát công bố.",
+        "Khám phá giao diện, workflow và lựa chọn kỹ thuật phía sau các dự án logistics và hospitality chọn lọc.",
     },
     caseStudy: {
       back: "Quay lại dự án",
-      documented: "Phạm vi có trong tài liệu nguồn",
+      documented: "Về case study này",
       approvalPending: "Đang chờ duyệt danh tính và media khách hàng",
       challenge: "Thách thức vận hành",
-      responsibility: "Trách nhiệm đã ghi nhận",
+      responsibility: "Phạm vi đóng góp",
       technology: "Bối cảnh công nghệ",
       workflowTitle: "Một workflow được lần theo từng hệ quả.",
       workflowIntro:
@@ -570,7 +570,7 @@ const content: Record<Locale, PortfolioContent> = {
       ],
       nextTitle: "Bạn cần một hệ thống làm rõ trách nhiệm vận hành?",
       nextBody:
-        "Prototype này thể hiện kiểu đối thoại sản phẩm và kỹ thuật mà tôi có thể cùng dẫn dắt.",
+        "Tôi có thể cùng định hình giao diện, workflow và nền tảng kỹ thuật trong một cuộc trao đổi sản phẩm thống nhất.",
       contact: "Trao đổi về dự án tương tự",
     },
   },

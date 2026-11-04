@@ -1,0 +1,10 @@
+{
+  "reducedMotion": {
+    "plane": "1e-05s",
+    "path": "1e-05s",
+    "argument": "1e-05s",
+    "selected": "evidence"
+  },
+  "semanticEquivalence": true,
+  "essentialContentLoss": false
+}

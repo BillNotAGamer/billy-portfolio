@@ -16,6 +16,7 @@ export async function generateMetadata({
   return {
     title: `${content.nav.work} — Billy Tran`,
     description: content.workIndex.intro,
+    robots: { index: false, follow: true },
   };
 }
 

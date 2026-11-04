@@ -176,8 +176,11 @@ test("conceptual diagrams keep visible prose equivalents and labels", async ({
     "not a production architecture diagram",
   );
   await expect(page.locator(".layer-detail")).toBeVisible();
-  await expect(page.locator(".project-plate figcaption")).toHaveCount(3);
-  for (const caption of await page.locator(".project-plate figcaption").all()) {
-    await expect(caption).toContainText("not a product screen");
-  }
+  const captions = page.locator(".project-plate figcaption");
+  await expect(captions).toHaveCount(3);
+  await expect(captions).toHaveText([
+    "Conceptual map of a freight record path.",
+    "Conceptual study of the guest-to-staff relationship.",
+    "Fictionalized study of a bilingual request and response.",
+  ]);
 });

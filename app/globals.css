@@ -9,8 +9,8 @@
   --cobalt: #244fc0;
   --evidence: #266047;
   --rule: rgba(21, 20, 17, 0.24);
-  --font-serif: "Newsreader", Georgia, serif;
-  --font-sans: "Be Vietnam Pro", Arial, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-be-vietnam-pro), Arial, sans-serif;
   --page-gutter: clamp(1rem, 3.6vw, 4.75rem);
   --max-width: 1920px;
   --motion-interface: 180ms;
@@ -2751,6 +2751,7 @@ h3 {
 .case12-cover {
   position: relative;
   display: grid;
+  overflow: hidden;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 1rem;
   min-height: calc(100svh - 5.25rem);
@@ -2874,7 +2875,18 @@ h3 {
   gap: 1rem;
   border-bottom: 1px solid var(--ink);
   background: rgba(243, 239, 228, 0.94);
+  backdrop-filter: blur(12px);
   backdrop-filter: blur(10px);
+}
+
+.case12-nav a {
+  min-height: 3rem;
+}
+
+.case12-spread,
+.case12-interaction,
+.case12-evidence {
+  scroll-margin-top: 4.5rem;
 }
 
 .case12-nav > span {
@@ -3535,6 +3547,20 @@ h3 {
   color: var(--case-accent);
 }
 
+.evidence-frame__media {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+}
+
+.evidence-frame__media img,
+.evidence-frame__media video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .evidence-frame__plate::before,
 .evidence-frame__plate::after {
   content: "";
@@ -3601,6 +3627,34 @@ h3 {
 
 .evidence-frame figcaption p {
   margin: 0;
+}
+
+.evidence-frame figcaption small {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--ink-soft);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.evidence-frame__transcript {
+  border-bottom: 1px solid var(--ink);
+  padding: 0.9rem 0;
+  font-size: 0.75rem;
+}
+
+.evidence-frame__transcript summary {
+  min-height: 2.75rem;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.evidence-frame__transcript p {
+  max-width: 60ch;
+  margin: 0.75rem 0 0;
 }
 
 .case12-outcomes {

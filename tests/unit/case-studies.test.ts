@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getCaseStudy } from "../../content/case-studies";
 import { getProjects, locales } from "../../content/portfolio";
+import { getPublicEvidenceById } from "../../content/project-evidence";
 
 describe("Phase 1.2 case-study content contract", () => {
   it.each(locales)(
@@ -15,7 +16,8 @@ describe("Phase 1.2 case-study content contract", () => {
         expect(study.responsibility.points.length).toBeGreaterThanOrEqual(3);
         expect(study.system.decisions.length).toBeGreaterThanOrEqual(3);
         expect(study.outcomes.items.length).toBeGreaterThanOrEqual(3);
-        expect(study.evidence.caption.length).toBeGreaterThan(80);
+        const evidence = getPublicEvidenceById(study.evidenceId, locale);
+        expect(evidence?.copy.caption.length).toBeGreaterThan(80);
       }
     },
   );
@@ -23,13 +25,16 @@ describe("Phase 1.2 case-study content contract", () => {
   it("keeps all public evidence explicitly bounded and publication-safe", () => {
     for (const locale of locales) {
       for (const project of getProjects(locale)) {
-        const evidence = getCaseStudy(locale, project.slug).evidence;
+        const study = getCaseStudy(locale, project.slug);
+        const evidence = getPublicEvidenceById(study.evidenceId, locale);
 
-        expect(evidence.permission).toBe("publication-safe-concept");
-        expect(["editorial-illustration", "sanitized-demonstration"]).toContain(
-          evidence.category,
+        expect(evidence?.publication).toBe("conceptual");
+        expect(evidence?.classification).toBe(
+          "conceptual-editorial-illustration",
         );
-        expect(evidence.caption.toLowerCase()).toMatch(/not|không/);
+        expect(evidence?.copy.caption.toLowerCase()).toMatch(
+          /\b(no|not)\b|không/,
+        );
       }
     }
   });

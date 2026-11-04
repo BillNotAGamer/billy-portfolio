@@ -1,20 +1,5 @@
 import type { Locale, Project } from "@/content/portfolio";
-
-export type EvidenceCategory =
-  | "owner-validated-diagram"
-  | "editorial-illustration"
-  | "sanitized-demonstration";
-
-export type EvidenceRecord = {
-  category: EvidenceCategory;
-  publicLabel: string;
-  title: string;
-  caption: string;
-  alt: string;
-  source: string;
-  permission: "internal-planning" | "publication-safe-concept";
-  redaction: "not-applicable" | "fictionalized";
-};
+import type { EvidenceAssetId } from "@/content/project-evidence";
 
 export type CaseStudyRecord = {
   slug: Project["slug"];
@@ -53,7 +38,7 @@ export type CaseStudyRecord = {
     qualifier: string;
     items: string[];
   };
-  evidence: EvidenceRecord;
+  evidenceId: EvidenceAssetId;
   relatedLabel: string;
   relatedAction: string;
   interaction:
@@ -97,7 +82,7 @@ const records: Record<Locale, Record<Project["slug"], CaseStudyRecord>> = {
         runningLabel: "Case file 01 / Operational systems",
         proposition: "Operational complexity, made inspectable.",
         introduction:
-          "A source-grounded account of how records, financial visibility, and role-aware workflows were shaped into one maintainable freight workspace.",
+          "A freight workspace shaped around accountable records, financial visibility, and role-aware workflows.",
       },
       navigation: [
         { id: "context", label: "Context" },
@@ -117,10 +102,10 @@ const records: Record<Locale, Record<Project["slug"], CaseStudyRecord>> = {
         ],
       },
       responsibility: {
-        eyebrow: "02 / Documented contribution",
+        eyebrow: "02 / Contribution",
         title:
           "A full-stack structure across interface, backend, and relational data.",
-        body: "The supplied content audit documents responsibility for the application structure, relational schema, type-safe data flows, role-aware views, and translation of manual freight work into maintainable web workflows.",
+        body: "My contribution covered the application structure, relational schema, type-safe data flows, role-aware views, and the translation of manual freight work into maintainable web workflows.",
         points: [
           "Next.js and TypeScript application structure",
           "PostgreSQL with Drizzle ORM",
@@ -157,34 +142,24 @@ const records: Record<Locale, Record<Project["slug"], CaseStudyRecord>> = {
         ],
       },
       outcomes: {
-        eyebrow: "05 / Qualified value",
-        title: "A maintainable foundation for clearer operational ownership.",
+        eyebrow: "05 / What this demonstrates",
+        title: "Operational responsibility, made maintainable.",
         qualifier:
-          "Qualitative outcomes documented by the supplied audit; no independent metrics or production-scale claims are presented.",
+          "The case demonstrates engineering capability and design intent; production metrics are not available for publication.",
         items: [
-          "More structured coordination with less spreadsheet-only dependency.",
-          "Clearer visibility boundaries for margin-sensitive information.",
-          "A record model that can support later reporting and export needs.",
+          "A model for moving coordination beyond disconnected spreadsheets.",
+          "Role-based boundaries for margin-sensitive information.",
+          "A relational foundation for reporting and export workflows.",
         ],
       },
-      evidence: {
-        category: "editorial-illustration",
-        publicLabel: "Conceptual operational plate",
-        title: "Action → workflow → record → trust",
-        caption:
-          "An authored explanation based on documented responsibilities and technology context. It is not a production screenshot, database schema, or verified event trace.",
-        alt: "Layered conceptual diagram connecting a freight task to workflow rules, relational records, role visibility, and evidence boundaries.",
-        source: "Content audit §§6.1 and 15.4; Phase 0 evidence register §6.A",
-        permission: "publication-safe-concept",
-        redaction: "not-applicable",
-      },
+      evidenceId: "freight-operational-plate",
       relatedLabel: "Continue the folio",
       relatedAction: "View the hospitality platform",
       interaction: {
         kind: "cross-section",
         title: "The operational cross-section",
         intro:
-          "Inspect the same documented workflow through Experience, System, and Evidence. Each lens changes emphasis; none changes the underlying facts.",
+          "Inspect one freight workflow through Experience, System, and Evidence. Each lens changes the emphasis while keeping the same operating relationships in view.",
         controlLabel: "Choose a cross-section lens",
         modes: [
           {
@@ -208,7 +183,7 @@ const records: Record<Locale, Record<Project["slug"], CaseStudyRecord>> = {
             label: "Evidence",
             kicker: "Trust boundary",
             title: "Role and source limits remain attached.",
-            body: "The audit supports the described responsibilities and stack. Exact production rules, records, scale, and measured outcomes remain undisclosed or unverified.",
+            body: "The project record supports the responsibilities and technology shown here. Exact production rules, records, scale, and measured outcomes remain private or unavailable.",
             annotation:
               "What is documented stays separate from what is illustrated.",
           },
@@ -220,7 +195,7 @@ const records: Record<Locale, Record<Project["slug"], CaseStudyRecord>> = {
           { label: "Trust", detail: "Roles and evidence" },
         ],
         disclaimer:
-          "Conceptual model. The sequence and geometry explain documented relationships; they do not reproduce a confidential production architecture.",
+          "Conceptual model of supported relationships—not a literal production architecture or event trace.",
       },
     },
     "hospitality-platform": {
@@ -249,10 +224,10 @@ const records: Record<Locale, Record<Project["slug"], CaseStudyRecord>> = {
         ],
       },
       responsibility: {
-        eyebrow: "02 / Documented contribution",
+        eyebrow: "02 / Contribution",
         title:
           "Public experience and operational MVC workflows, designed as one platform.",
-        body: "The supplied audit documents backend services and MVC workflows across public and admin areas, relational models, and administrative flows for bookings, branches, menus, and content.",
+        body: "My contribution covered backend services and MVC workflows across public and administrative areas, relational models, and management flows for bookings, branches, menus, and content.",
         points: [
           "ASP.NET Core MVC and C#",
           "PostgreSQL with Entity Framework Core",
@@ -290,27 +265,17 @@ const records: Record<Locale, Record<Project["slug"], CaseStudyRecord>> = {
         ],
       },
       outcomes: {
-        eyebrow: "05 / Qualified value",
-        title: "A stronger digital channel with less operational friction.",
+        eyebrow: "05 / What this demonstrates",
+        title: "A guest experience built with operations in mind.",
         qualifier:
-          "Qualitative source language only. No conversion, booking-volume, or efficiency metric is claimed.",
+          "The case demonstrates a joined-up product approach; conversion, booking-volume, and efficiency metrics are not available.",
         items: [
-          "A clearer digital reservation path for guests.",
-          "Manageable content, menu, media, and branch workflows for staff.",
-          "One platform connecting brand communication with daily operations.",
+          "A legible reservation path from guest intent to system response.",
+          "Structured content, menu, media, and branch workflows for staff.",
+          "A shared platform architecture for brand communication and daily operations.",
         ],
       },
-      evidence: {
-        category: "editorial-illustration",
-        publicLabel: "Conceptual reservation study",
-        title: "Intent → availability → operating outcome",
-        caption:
-          "A fictionalized state study derived from source-documented reservation concepts. It is not a production screen or an exact booking algorithm.",
-        alt: "Conceptual hospitality diagram linking a guest booking request to branch availability rules and a staff-facing outcome.",
-        source: "Content audit §§6.2 and 15.4; Phase 0 evidence register §6.B",
-        permission: "publication-safe-concept",
-        redaction: "fictionalized",
-      },
+      evidenceId: "hospitality-reservation-study",
       relatedLabel: "Continue the folio",
       relatedAction: "View the bilingual client portal",
       interaction: {
@@ -318,7 +283,7 @@ const records: Record<Locale, Record<Project["slug"], CaseStudyRecord>> = {
         visual: "hospitality",
         title: "Reservation, as an operating conversation",
         intro:
-          "Move through a conceptual three-part model. The example explains a relationship, not the exact rules or timing of a live system.",
+          "Follow a three-part model from guest intent to an operating response. It explains the relationship without reproducing a live booking rule set.",
         controlLabel: "Inspect reservation stages",
         steps: [
           {
@@ -330,7 +295,7 @@ const records: Record<Locale, Record<Project["slug"], CaseStudyRecord>> = {
           {
             label: "Business rule",
             title: "Availability and blockout conditions are evaluated.",
-            body: "The conceptual rule layer represents branch-specific availability, holiday, and blockout concerns documented by the source.",
+            body: "The rule layer represents branch-specific availability, holiday, and blockout concerns within the project scope.",
             signal: "RULE / BRANCH",
           },
           {
@@ -341,7 +306,7 @@ const records: Record<Locale, Record<Project["slug"], CaseStudyRecord>> = {
           },
         ],
         disclaimer:
-          "Conceptual and fictionalized. No customer, branch, schedule, or production reservation record is shown.",
+          "Fictionalized relationship model; no real customer, branch, schedule, or reservation record is shown.",
       },
     },
     "logistics-client-portal": {
@@ -371,10 +336,10 @@ const records: Record<Locale, Record<Project["slug"], CaseStudyRecord>> = {
         ],
       },
       responsibility: {
-        eyebrow: "02 / Documented contribution",
+        eyebrow: "02 / Contribution",
         title:
           "Localization, API client behavior, and session-aware flows in a lightweight frontend.",
-        body: "The source audit documents client-side localization and UI flows, REST integration, JWT-based session handling, and clean multilingual routing for the portal structure.",
+        body: "My contribution focused on client-side localization and UI flows, REST integration, JWT-based session handling, and clear multilingual routing.",
         points: [
           "HTML5, CSS3, and vanilla JavaScript",
           "JSON dictionary localization",
@@ -410,27 +375,17 @@ const records: Record<Locale, Record<Project["slug"], CaseStudyRecord>> = {
         ],
       },
       outcomes: {
-        eyebrow: "05 / Qualified value",
-        title: "Useful self-service delivered with a practical stack.",
+        eyebrow: "05 / What this demonstrates",
+        title: "Focused self-service, proportionate architecture.",
         qualifier:
-          "The source describes qualitative value. Support reduction, usage, security, and performance are not independently measured here.",
+          "The case demonstrates frontend and integration decisions; support, usage, security, and performance outcomes are not independently measured.",
         items: [
-          "Direct bilingual access to tracking and quotation-related flows.",
-          "Clearer visibility into logistics status through self-service UI.",
-          "A lightweight implementation matched to the portal's responsibilities.",
+          "Parallel English and Vietnamese tracking and quotation journeys.",
+          "Legible request, authentication, and response states.",
+          "A lightweight implementation matched to a bounded portal scope.",
         ],
       },
-      evidence: {
-        category: "sanitized-demonstration",
-        publicLabel: "Fictionalized localization study",
-        title: "Request → API boundary → localized state",
-        caption:
-          "A sanitized conceptual demonstration of documented frontend responsibilities. Labels and states are fictional and are not a production payload or customer record.",
-        alt: "Conceptual bilingual portal flow showing a user request, interface state, REST API boundary, and English or Vietnamese output.",
-        source: "Content audit §§6.3 and 15.4; Phase 0 evidence register §6.C",
-        permission: "publication-safe-concept",
-        redaction: "fictionalized",
-      },
+      evidenceId: "portal-localization-study",
       relatedLabel: "Return to the flagship",
       relatedAction: "View the freight operations system",
       interaction: {
@@ -438,7 +393,7 @@ const records: Record<Locale, Record<Project["slug"], CaseStudyRecord>> = {
         visual: "portal",
         title: "A request crossing language boundaries",
         intro:
-          "Inspect how one conceptual request becomes interface feedback, an API interaction, and a localized result.",
+          "Follow one fictionalized request through interface feedback, an API boundary, and a localized result.",
         controlLabel: "Inspect request stages",
         steps: [
           {
@@ -468,7 +423,7 @@ const records: Record<Locale, Record<Project["slug"], CaseStudyRecord>> = {
           },
         ],
         disclaimer:
-          "Sanitized fictional demonstration. No real shipment, quote, token, endpoint, or customer information is displayed.",
+          "Fictionalized and sanitized; no real shipment, quote, token, endpoint, or customer information is displayed.",
       },
     },
   },
@@ -482,7 +437,7 @@ records.vi = {
       runningLabel: "Hồ sơ 01 / Hệ thống vận hành",
       proposition: "Làm cho độ phức tạp vận hành trở nên dễ quan sát.",
       introduction:
-        "Câu chuyện dựa trên nguồn tài liệu về cách hồ sơ, quyền hiển thị tài chính và workflow theo vai trò được tổ chức trong một không gian freight dễ bảo trì.",
+        "Không gian freight được tổ chức quanh hồ sơ có trách nhiệm, quyền hiển thị tài chính và workflow theo vai trò.",
     },
     navigation: [
       { id: "context", label: "Bối cảnh" },
@@ -501,10 +456,10 @@ records.vi = {
       ],
     },
     responsibility: {
-      eyebrow: "02 / Đóng góp đã ghi nhận",
+      eyebrow: "02 / Phạm vi đóng góp",
       title:
         "Cấu trúc full-stack xuyên suốt giao diện, backend và dữ liệu quan hệ.",
-      body: "Tài liệu audit ghi nhận trách nhiệm với cấu trúc ứng dụng, relational schema, luồng dữ liệu type-safe, giao diện theo vai trò và việc chuyển thao tác freight thủ công thành workflow web dễ bảo trì.",
+      body: "Phần đóng góp của tôi bao gồm cấu trúc ứng dụng, relational schema, luồng dữ liệu type-safe, giao diện theo vai trò và việc chuyển thao tác freight thủ công thành workflow web dễ bảo trì.",
       points: [
         "Cấu trúc Next.js và TypeScript",
         "PostgreSQL với Drizzle ORM",
@@ -541,31 +496,24 @@ records.vi = {
       ],
     },
     outcomes: {
-      eyebrow: "05 / Giá trị có điều kiện",
-      title: "Nền tảng dễ bảo trì cho quyền sở hữu vận hành rõ ràng hơn.",
+      eyebrow: "05 / Năng lực được thể hiện",
+      title: "Trách nhiệm vận hành, được xây để dễ bảo trì.",
       qualifier:
-        "Kết quả định tính theo tài liệu audit được cung cấp; không trình bày metric độc lập hay tuyên bố về quy mô production.",
+        "Case study thể hiện năng lực kỹ thuật và chủ đích thiết kế; metric production chưa có để công bố.",
       items: [
-        "Phối hợp có cấu trúc hơn, bớt phụ thuộc hoàn toàn vào spreadsheet.",
-        "Ranh giới hiển thị rõ hơn cho dữ liệu nhạy cảm về margin.",
-        "Mô hình bản ghi có thể hỗ trợ reporting và export về sau.",
+        "Mô hình giúp đưa phối hợp vận hành ra khỏi các spreadsheet rời rạc.",
+        "Ranh giới theo vai trò cho dữ liệu nhạy cảm về margin.",
+        "Nền tảng dữ liệu quan hệ cho workflow reporting và export.",
       ],
     },
-    evidence: {
-      ...records.en["freight-operations"].evidence,
-      publicLabel: "Bản minh họa vận hành khái niệm",
-      title: "Thao tác → workflow → bản ghi → tin cậy",
-      caption:
-        "Diễn giải được biên tập từ trách nhiệm và bối cảnh công nghệ đã ghi nhận. Đây không phải ảnh production, database schema hay event trace đã xác minh.",
-      alt: "Sơ đồ lớp khái niệm kết nối tác vụ freight với quy tắc workflow, bản ghi quan hệ, hiển thị theo vai trò và ranh giới bằng chứng.",
-    },
+    evidenceId: "freight-operational-plate",
     relatedLabel: "Tiếp tục hồ sơ",
     relatedAction: "Xem nền tảng hospitality",
     interaction: {
       kind: "cross-section",
       title: "Mặt cắt vận hành",
       intro:
-        "Quan sát cùng một workflow đã ghi nhận qua Trải nghiệm, Hệ thống và Bằng chứng. Mỗi góc nhìn đổi trọng tâm, không đổi dữ kiện.",
+        "Quan sát một workflow freight qua Trải nghiệm, Hệ thống và Bằng chứng. Mỗi góc nhìn đổi trọng tâm nhưng giữ nguyên các quan hệ vận hành.",
       controlLabel: "Chọn góc nhìn mặt cắt",
       modes: [
         {
@@ -590,7 +538,7 @@ records.vi = {
           label: "Bằng chứng",
           kicker: "Ranh giới tin cậy",
           title: "Giới hạn về vai trò và nguồn luôn được gắn kèm.",
-          body: "Audit hỗ trợ trách nhiệm và stack được mô tả. Quy tắc production chính xác, bản ghi, quy mô và kết quả đo lường vẫn không được công bố hoặc chưa xác minh.",
+          body: "Hồ sơ dự án hỗ trợ phạm vi trách nhiệm và công nghệ được trình bày. Quy tắc production chính xác, bản ghi, quy mô và kết quả đo lường vẫn riêng tư hoặc chưa có.",
           annotation: "Điều đã ghi nhận được tách khỏi điều được minh họa.",
         },
       ],
@@ -601,7 +549,7 @@ records.vi = {
         { label: "Tin cậy", detail: "Vai trò và bằng chứng" },
       ],
       disclaimer:
-        "Mô hình khái niệm. Trình tự và hình học giải thích mối quan hệ đã ghi nhận; chúng không tái hiện kiến trúc production bảo mật.",
+        "Mô hình khái niệm về các quan hệ có cơ sở—không phải kiến trúc production hay event trace theo nghĩa đen.",
     },
   },
   "hospitality-platform": {
@@ -630,10 +578,10 @@ records.vi = {
       ],
     },
     responsibility: {
-      eyebrow: "02 / Đóng góp đã ghi nhận",
+      eyebrow: "02 / Phạm vi đóng góp",
       title:
         "Trải nghiệm public và workflow MVC vận hành trong cùng một nền tảng.",
-      body: "Audit ghi nhận backend service và MVC workflow trên khu vực public và admin, relational model cùng luồng quản trị booking, chi nhánh, menu và nội dung.",
+      body: "Phần đóng góp của tôi bao gồm backend service và MVC workflow cho khu vực public và admin, relational model cùng luồng quản trị booking, chi nhánh, menu và nội dung.",
       points: [
         "ASP.NET Core MVC và C#",
         "PostgreSQL với Entity Framework Core",
@@ -669,24 +617,17 @@ records.vi = {
       ],
     },
     outcomes: {
-      eyebrow: "05 / Giá trị có điều kiện",
-      title: "Kênh số mạnh hơn với ít ma sát vận hành hơn.",
+      eyebrow: "05 / Năng lực được thể hiện",
+      title: "Trải nghiệm cho khách, gắn với nhu cầu vận hành.",
       qualifier:
-        "Chỉ dùng ngôn ngữ định tính từ nguồn. Không tuyên bố metric conversion, số booking hay hiệu suất.",
+        "Case study thể hiện cách tiếp cận sản phẩm thống nhất; chưa có metric conversion, booking hay hiệu suất để công bố.",
       items: [
-        "Luồng đặt bàn số rõ hơn cho khách.",
-        "Workflow nội dung, menu, media và chi nhánh dễ quản lý cho staff.",
-        "Một nền tảng kết nối truyền thông thương hiệu với vận hành hằng ngày.",
+        "Luồng đặt bàn rõ ràng từ ý định của khách tới phản hồi hệ thống.",
+        "Workflow có cấu trúc cho nội dung, menu, media và chi nhánh.",
+        "Kiến trúc nền tảng chung cho thương hiệu và vận hành hằng ngày.",
       ],
     },
-    evidence: {
-      ...records.en["hospitality-platform"].evidence,
-      publicLabel: "Nghiên cứu đặt bàn khái niệm",
-      title: "Ý định → availability → kết quả vận hành",
-      caption:
-        "Nghiên cứu trạng thái hư cấu hóa từ khái niệm reservation có trong nguồn. Đây không phải màn hình production hay thuật toán booking chính xác.",
-      alt: "Sơ đồ hospitality khái niệm kết nối yêu cầu đặt bàn của khách với quy tắc availability theo chi nhánh và kết quả phía staff.",
-    },
+    evidenceId: "hospitality-reservation-study",
     relatedLabel: "Tiếp tục hồ sơ",
     relatedAction: "Xem cổng khách hàng song ngữ",
     interaction: {
@@ -694,7 +635,7 @@ records.vi = {
       visual: "hospitality",
       title: "Đặt bàn như một cuộc hội thoại vận hành",
       intro:
-        "Đi qua mô hình ba phần mang tính khái niệm. Ví dụ giải thích quan hệ, không mô phỏng quy tắc hay timing chính xác của hệ thống thật.",
+        "Theo dõi mô hình ba phần từ ý định của khách tới phản hồi vận hành. Mô hình giải thích quan hệ mà không tái hiện rule set booking thật.",
       controlLabel: "Khám phá các giai đoạn đặt bàn",
       steps: [
         {
@@ -706,7 +647,7 @@ records.vi = {
         {
           label: "Quy tắc kinh doanh",
           title: "Availability và điều kiện blockout được đánh giá.",
-          body: "Lớp quy tắc khái niệm đại diện cho availability theo chi nhánh, holiday và blockout có trong nguồn.",
+          body: "Lớp quy tắc đại diện cho availability theo chi nhánh, holiday và blockout trong phạm vi dự án.",
           signal: "QUY TẮC / CHI NHÁNH",
         },
         {
@@ -717,7 +658,7 @@ records.vi = {
         },
       ],
       disclaimer:
-        "Khái niệm và hư cấu hóa. Không hiển thị khách hàng, chi nhánh, lịch hay bản ghi reservation production.",
+        "Mô hình quan hệ hư cấu hóa; không hiển thị khách hàng, chi nhánh, lịch hay bản ghi reservation thật.",
     },
   },
   "logistics-client-portal": {
@@ -747,10 +688,10 @@ records.vi = {
       ],
     },
     responsibility: {
-      eyebrow: "02 / Đóng góp đã ghi nhận",
+      eyebrow: "02 / Phạm vi đóng góp",
       title:
         "Localization, hành vi API client và luồng theo session trong frontend gọn nhẹ.",
-      body: "Audit ghi nhận localization và UI flow phía client, REST integration, JWT-based session handling cùng routing đa ngôn ngữ sạch cho cấu trúc portal.",
+      body: "Phần đóng góp của tôi tập trung vào localization và UI flow phía client, REST integration, JWT-based session handling cùng routing đa ngôn ngữ rõ ràng.",
       points: [
         "HTML5, CSS3 và vanilla JavaScript",
         "Localization bằng JSON dictionary",
@@ -786,24 +727,17 @@ records.vi = {
       ],
     },
     outcomes: {
-      eyebrow: "05 / Giá trị có điều kiện",
-      title: "Self-service hữu ích với một stack thực dụng.",
+      eyebrow: "05 / Năng lực được thể hiện",
+      title: "Self-service tập trung, kiến trúc tương xứng.",
       qualifier:
-        "Nguồn mô tả giá trị định tính. Mức giảm support, usage, security và performance không được đo độc lập tại đây.",
+        "Case study thể hiện quyết định frontend và integration; kết quả về support, usage, security và performance chưa được đo độc lập.",
       items: [
-        "Truy cập song ngữ trực tiếp tới luồng tracking và quotation.",
-        "Hiển thị trạng thái logistics rõ hơn qua UI self-service.",
-        "Triển khai gọn nhẹ, phù hợp với trách nhiệm của portal.",
+        "Hành trình tracking và quotation song song bằng tiếng Anh và tiếng Việt.",
+        "Trạng thái request, xác thực và phản hồi dễ hiểu.",
+        "Triển khai gọn nhẹ, phù hợp với phạm vi portal có giới hạn.",
       ],
     },
-    evidence: {
-      ...records.en["logistics-client-portal"].evidence,
-      publicLabel: "Nghiên cứu localization hư cấu hóa",
-      title: "Yêu cầu → ranh giới API → trạng thái localized",
-      caption:
-        "Minh họa khái niệm đã làm sạch về trách nhiệm frontend có trong nguồn. Nhãn và trạng thái là hư cấu, không phải payload production hay bản ghi khách hàng.",
-      alt: "Luồng portal song ngữ khái niệm cho thấy yêu cầu người dùng, trạng thái giao diện, ranh giới REST API và kết quả tiếng Anh hoặc tiếng Việt.",
-    },
+    evidenceId: "portal-localization-study",
     relatedLabel: "Quay lại dự án flagship",
     relatedAction: "Xem hệ thống vận hành freight",
     interaction: {
@@ -811,7 +745,7 @@ records.vi = {
       visual: "portal",
       title: "Một yêu cầu đi qua ranh giới ngôn ngữ",
       intro:
-        "Quan sát một yêu cầu khái niệm trở thành phản hồi giao diện, tương tác API và kết quả localized.",
+        "Theo dõi một yêu cầu hư cấu hóa đi qua phản hồi giao diện, ranh giới API và kết quả localized.",
       controlLabel: "Khám phá các giai đoạn yêu cầu",
       steps: [
         {
@@ -840,7 +774,7 @@ records.vi = {
         },
       ],
       disclaimer:
-        "Minh họa hư cấu đã làm sạch. Không hiển thị shipment, quote, token, endpoint hay thông tin khách hàng thật.",
+        "Minh họa hư cấu đã làm sạch; không hiển thị shipment, quote, token, endpoint hay thông tin khách hàng thật.",
     },
   },
 };

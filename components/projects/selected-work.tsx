@@ -15,10 +15,21 @@ function ProjectPlate({
   locale: Locale;
   project: Project;
 }) {
-  const caption =
-    locale === "en"
-      ? "Conceptual system plate — illustrative, not a product screen."
-      : "Minh họa hệ thống khái niệm — không phải màn hình sản phẩm.";
+  const captions: Record<Project["slug"], Record<Locale, string>> = {
+    "freight-operations": {
+      en: "Conceptual map of a freight record path.",
+      vi: "Sơ đồ khái niệm về luồng hồ sơ freight.",
+    },
+    "hospitality-platform": {
+      en: "Conceptual study of the guest-to-staff relationship.",
+      vi: "Nghiên cứu khái niệm về mối quan hệ giữa khách và staff.",
+    },
+    "logistics-client-portal": {
+      en: "Fictionalized study of a bilingual request and response.",
+      vi: "Nghiên cứu hư cấu hóa về request và response song ngữ.",
+    },
+  };
+  const caption = captions[project.slug][locale];
 
   const labels =
     locale === "en"
