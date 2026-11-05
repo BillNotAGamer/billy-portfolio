@@ -4,7 +4,9 @@ import { expect, test, type Browser, type Page } from "@playwright/test";
 
 const performanceRoot = path.resolve(
   process.cwd(),
-  "docs/phase-1-3/evidence-final/performance",
+  process.env.PHASE13_FINAL_CAPTURE === "1"
+    ? "docs/phase-1-3/evidence-final/performance"
+    : "test-results/phase-1-3-final-performance",
 );
 
 type ResourceRow = {

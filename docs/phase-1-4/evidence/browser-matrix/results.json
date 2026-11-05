@@ -1,0 +1,55 @@
+{
+  "measuredAt": "2026-11-05",
+  "server": "Next.js production build via next start on 127.0.0.1:3100",
+  "testsPerEngine": 2,
+  "coverage": [
+    {
+      "browser": "Installed stable Chrome",
+      "version": "156.0.8078.80",
+      "source": "system installation",
+      "result": "PASS",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "browser": "Playwright Chromium",
+      "version": "156.0.8078.4",
+      "source": "project-pinned Playwright browser cache",
+      "result": "PASS",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "browser": "Playwright Firefox",
+      "version": "157.0",
+      "source": "project-pinned Playwright browser cache",
+      "result": "PASS",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "browser": "Playwright WebKit",
+      "version": "27.2",
+      "source": "project-pinned Playwright browser cache",
+      "result": "PASS",
+      "passed": 2,
+      "failed": 0
+    }
+  ],
+  "verified": [
+    "complete curated journey",
+    "console and page errors",
+    "keyboard activation",
+    "sticky fragment navigation",
+    "SVG geometry",
+    "CSS clip-path support",
+    "reduced-motion duration",
+    "Vietnamese localized route",
+    "desktop and 375px overflow",
+    "mobile non-sticky chapter navigation"
+  ],
+  "limitations": [
+    "Playwright WebKit is not physical Safari or iPhone testing.",
+    "No physical Android or iOS device was available."
+  ]
+}

@@ -4,7 +4,9 @@ import { expect, test, type Page } from "@playwright/test";
 
 const evidenceRoot = path.resolve(
   process.cwd(),
-  "docs/phase-1-3/evidence-final",
+  process.env.PHASE13_FINAL_CAPTURE === "1"
+    ? "docs/phase-1-3/evidence-final"
+    : "test-results/phase-1-3-final-quality",
 );
 
 async function settle(page: Page, selector = "body") {

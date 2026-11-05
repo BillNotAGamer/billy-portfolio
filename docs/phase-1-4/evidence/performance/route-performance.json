@@ -1,0 +1,1099 @@
+{
+  "measuredAt": "2026-11-05",
+  "fieldMeasurement": false,
+  "interactionTimingIsInp": false,
+  "baseline": {
+    "source": "Phase 1.3 final corrected Chrome localhost measurements under comparable desktop cache-disabled conditions",
+    "homepageTransferSizeBytes": 283911,
+    "freightTransferSizeBytes": 300985
+  },
+  "units": {
+    "byte": "exact browser-reported bytes",
+    "KiB": "bytes divided by 1024",
+    "millisecond": "browser or harness elapsed milliseconds"
+  },
+  "conditions": {
+    "browser": "Chrome 156.0.8078.80",
+    "server": "next start production build on 127.0.0.1:3100",
+    "desktop": "1440x1000 CSS px, new browser context, CDP cache disabled, unthrottled localhost",
+    "constrainedMobile": "375x812 CSS px emulation, touch enabled, new context, CDP cache disabled, 4x CPU, 150ms RTT, 1.6Mbps down, 750Kbps up",
+    "fonts": "document.fonts.ready plus 750ms settle before collection"
+  },
+  "semantics": {
+    "transferSize": "HTTP transfer bytes including response headers; categories are mutually exclusive and include the document once.",
+    "encodedBodySize": "Compressed response-body bytes excluding response headers.",
+    "decodedBodySize": "Decoded response-body bytes.",
+    "lcpClsLongTasks": "Local lab PerformanceObserver values, not field Core Web Vitals.",
+    "interactionToTwoFrames": "Harness elapsed time from Freight System control activation through two animation frames; not INP."
+  },
+  "observations": [
+    {
+      "route": "/en",
+      "profile": "desktop",
+      "navigation": {
+        "ttfbMs": 3,
+        "loadEventEndMs": 162
+      },
+      "experience": {
+        "lcpMs": 164,
+        "cls": 0,
+        "layoutShiftCount": 0,
+        "longTaskCount": 1,
+        "longestTaskMs": 76,
+        "interactionToTwoFramesMs": null
+      },
+      "byCategory": {
+        "document": {
+          "requestCount": 1,
+          "transferSizeBytes": 9163,
+          "encodedBodySizeBytes": 8863,
+          "decodedBodySizeBytes": 41709
+        },
+        "javascript": {
+          "requestCount": 8,
+          "transferSizeBytes": 145859,
+          "encodedBodySizeBytes": 143459,
+          "decodedBodySizeBytes": 476823
+        },
+        "css": {
+          "requestCount": 1,
+          "transferSizeBytes": 14359,
+          "encodedBodySizeBytes": 14059,
+          "decodedBodySizeBytes": 69884
+        },
+        "font": {
+          "requestCount": 6,
+          "transferSizeBytes": 96616,
+          "encodedBodySizeBytes": 94816,
+          "decodedBodySizeBytes": 94816
+        },
+        "image": {
+          "requestCount": 1,
+          "transferSizeBytes": 680,
+          "encodedBodySizeBytes": 380,
+          "decodedBodySizeBytes": 380
+        },
+        "other": {
+          "requestCount": 6,
+          "transferSizeBytes": 17206,
+          "encodedBodySizeBytes": 15406,
+          "decodedBodySizeBytes": 56299
+        }
+      },
+      "totals": {
+        "requestCount": 23,
+        "transferSizeBytes": 283883,
+        "encodedBodySizeBytes": 276983,
+        "decodedBodySizeBytes": 739911,
+        "transferSizeKiB": 277.23,
+        "encodedBodySizeKiB": 270.49,
+        "decodedBodySizeKiB": 722.57
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:3100/en",
+          "initiatorType": "navigation",
+          "category": "document",
+          "transferSizeBytes": 9163,
+          "encodedBodySizeBytes": 8863,
+          "decodedBodySizeBytes": 41709
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/be_vietnam_pro_latin_400_normal-s.p.19fn_nsidnous.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 21468,
+          "encodedBodySizeBytes": 21168,
+          "decodedBodySizeBytes": 21168
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/be_vietnam_pro_latin_600_normal-s.p.076r4lhepcnqo.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 22332,
+          "encodedBodySizeBytes": 22032,
+          "decodedBodySizeBytes": 22032
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/be_vietnam_pro_vietnamese_400_normal-s.p.0ir3lowcg2jd4.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 11832,
+          "encodedBodySizeBytes": 11532,
+          "decodedBodySizeBytes": 11532
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/be_vietnam_pro_vietnamese_600_normal-s.p.13vsqp3suqx94.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 12476,
+          "encodedBodySizeBytes": 12176,
+          "decodedBodySizeBytes": 12176
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/05gt3n11k3ccv.css",
+          "initiatorType": "link",
+          "category": "css",
+          "transferSizeBytes": 14359,
+          "encodedBodySizeBytes": 14059,
+          "decodedBodySizeBytes": 69884
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/newsreader_latin_400_normal-s.p.1zqdvo8tou4dd.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 22780,
+          "encodedBodySizeBytes": 22480,
+          "decodedBodySizeBytes": 22480
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/newsreader_vietnamese_400_normal-s.p.1bax5qaiz1lrm.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 5728,
+          "encodedBodySizeBytes": 5428,
+          "decodedBodySizeBytes": 5428
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/1ckvzn7sfprko.js",
+          "initiatorType": "link",
+          "category": "javascript",
+          "transferSizeBytes": 2335,
+          "encodedBodySizeBytes": 2035,
+          "decodedBodySizeBytes": 5584
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/2r4s4h5xul1n-.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 7924,
+          "encodedBodySizeBytes": 7624,
+          "decodedBodySizeBytes": 28739
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/0umf92h1sb77c.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 3814,
+          "encodedBodySizeBytes": 3514,
+          "decodedBodySizeBytes": 13822
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/turbopack-3-ry682tkyiqk.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 4240,
+          "encodedBodySizeBytes": 3940,
+          "decodedBodySizeBytes": 10030
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/2e268anpfvdoc.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 46667,
+          "encodedBodySizeBytes": 46367,
+          "decodedBodySizeBytes": 168355
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/216iyidhmrh3u.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 72199,
+          "encodedBodySizeBytes": 71899,
+          "decodedBodySizeBytes": 229597
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/2rrxeq09r8ys7.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 5073,
+          "encodedBodySizeBytes": 4773,
+          "decodedBodySizeBytes": 12876
+        },
+        {
+          "name": "http://127.0.0.1:3100/en?_rsc=ry-B8umWgNEV4JR9",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 686,
+          "encodedBodySizeBytes": 386,
+          "decodedBodySizeBytes": 1075
+        },
+        {
+          "name": "http://127.0.0.1:3100/en/work?_rsc=ry-B8umWgNEV4JR9",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 700,
+          "encodedBodySizeBytes": 400,
+          "decodedBodySizeBytes": 1122
+        },
+        {
+          "name": "http://127.0.0.1:3100/vi?_rsc=ry-B8umWgNEV4JR9",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 689,
+          "encodedBodySizeBytes": 389,
+          "decodedBodySizeBytes": 1075
+        },
+        {
+          "name": "http://127.0.0.1:3100/icon.svg?icon.2q-gtr86bfw0i.svg",
+          "initiatorType": "other",
+          "category": "image",
+          "transferSizeBytes": 680,
+          "encodedBodySizeBytes": 380,
+          "decodedBodySizeBytes": 380
+        },
+        {
+          "name": "http://127.0.0.1:3100/en?_rsc=WJ6w3ZKfUE8gTaTb",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 5649,
+          "encodedBodySizeBytes": 5349,
+          "decodedBodySizeBytes": 20147
+        },
+        {
+          "name": "http://127.0.0.1:3100/en/work?_rsc=gMd1z3uLwFbZV2aj",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 3351,
+          "encodedBodySizeBytes": 3051,
+          "decodedBodySizeBytes": 11223
+        },
+        {
+          "name": "http://127.0.0.1:3100/vi?_rsc=WJ6w3ZKfUE8gTaTb",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 6131,
+          "encodedBodySizeBytes": 5831,
+          "decodedBodySizeBytes": 21657
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/2n5qeheznvl4u.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 3607,
+          "encodedBodySizeBytes": 3307,
+          "decodedBodySizeBytes": 7820
+        }
+      ]
+    },
+    {
+      "route": "/en/work/freight-operations",
+      "profile": "desktop",
+      "navigation": {
+        "ttfbMs": 4,
+        "loadEventEndMs": 137
+      },
+      "experience": {
+        "lcpMs": 112,
+        "cls": 0,
+        "layoutShiftCount": 0,
+        "longTaskCount": 0,
+        "longestTaskMs": 0,
+        "interactionToTwoFramesMs": 69
+      },
+      "byCategory": {
+        "document": {
+          "requestCount": 1,
+          "transferSizeBytes": 9016,
+          "encodedBodySizeBytes": 8716,
+          "decodedBodySizeBytes": 41008
+        },
+        "javascript": {
+          "requestCount": 9,
+          "transferSizeBytes": 155935,
+          "encodedBodySizeBytes": 153235,
+          "decodedBodySizeBytes": 505557
+        },
+        "css": {
+          "requestCount": 1,
+          "transferSizeBytes": 14359,
+          "encodedBodySizeBytes": 14059,
+          "decodedBodySizeBytes": 69884
+        },
+        "font": {
+          "requestCount": 6,
+          "transferSizeBytes": 96616,
+          "encodedBodySizeBytes": 94816,
+          "decodedBodySizeBytes": 94816
+        },
+        "image": {
+          "requestCount": 1,
+          "transferSizeBytes": 680,
+          "encodedBodySizeBytes": 380,
+          "decodedBodySizeBytes": 380
+        },
+        "other": {
+          "requestCount": 8,
+          "transferSizeBytes": 24345,
+          "encodedBodySizeBytes": 21945,
+          "decodedBodySizeBytes": 80218
+        }
+      },
+      "totals": {
+        "requestCount": 26,
+        "transferSizeBytes": 300951,
+        "encodedBodySizeBytes": 293151,
+        "decodedBodySizeBytes": 791863,
+        "transferSizeKiB": 293.9,
+        "encodedBodySizeKiB": 286.28,
+        "decodedBodySizeKiB": 773.3
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:3100/en/work/freight-operations",
+          "initiatorType": "navigation",
+          "category": "document",
+          "transferSizeBytes": 9016,
+          "encodedBodySizeBytes": 8716,
+          "decodedBodySizeBytes": 41008
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/be_vietnam_pro_latin_400_normal-s.p.19fn_nsidnous.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 21468,
+          "encodedBodySizeBytes": 21168,
+          "decodedBodySizeBytes": 21168
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/be_vietnam_pro_latin_600_normal-s.p.076r4lhepcnqo.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 22332,
+          "encodedBodySizeBytes": 22032,
+          "decodedBodySizeBytes": 22032
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/be_vietnam_pro_vietnamese_400_normal-s.p.0ir3lowcg2jd4.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 11832,
+          "encodedBodySizeBytes": 11532,
+          "decodedBodySizeBytes": 11532
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/be_vietnam_pro_vietnamese_600_normal-s.p.13vsqp3suqx94.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 12476,
+          "encodedBodySizeBytes": 12176,
+          "decodedBodySizeBytes": 12176
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/newsreader_latin_400_normal-s.p.1zqdvo8tou4dd.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 22780,
+          "encodedBodySizeBytes": 22480,
+          "decodedBodySizeBytes": 22480
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/newsreader_vietnamese_400_normal-s.p.1bax5qaiz1lrm.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 5728,
+          "encodedBodySizeBytes": 5428,
+          "decodedBodySizeBytes": 5428
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/05gt3n11k3ccv.css",
+          "initiatorType": "link",
+          "category": "css",
+          "transferSizeBytes": 14359,
+          "encodedBodySizeBytes": 14059,
+          "decodedBodySizeBytes": 69884
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/1ckvzn7sfprko.js",
+          "initiatorType": "link",
+          "category": "javascript",
+          "transferSizeBytes": 2335,
+          "encodedBodySizeBytes": 2035,
+          "decodedBodySizeBytes": 5584
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/2r4s4h5xul1n-.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 7924,
+          "encodedBodySizeBytes": 7624,
+          "decodedBodySizeBytes": 28739
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/2e268anpfvdoc.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 46667,
+          "encodedBodySizeBytes": 46367,
+          "decodedBodySizeBytes": 168355
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/216iyidhmrh3u.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 72199,
+          "encodedBodySizeBytes": 71899,
+          "decodedBodySizeBytes": 229597
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/turbopack-3-ry682tkyiqk.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 4240,
+          "encodedBodySizeBytes": 3940,
+          "decodedBodySizeBytes": 10030
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/0umf92h1sb77c.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 3814,
+          "encodedBodySizeBytes": 3514,
+          "decodedBodySizeBytes": 13822
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/33sxfjttyfi1e.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 10076,
+          "encodedBodySizeBytes": 9776,
+          "decodedBodySizeBytes": 28734
+        },
+        {
+          "name": "http://127.0.0.1:3100/icon.svg?icon.2q-gtr86bfw0i.svg",
+          "initiatorType": "other",
+          "category": "image",
+          "transferSizeBytes": 680,
+          "encodedBodySizeBytes": 380,
+          "decodedBodySizeBytes": 380
+        },
+        {
+          "name": "http://127.0.0.1:3100/en?_rsc=uazjXGJNngQzMUdM",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 686,
+          "encodedBodySizeBytes": 386,
+          "decodedBodySizeBytes": 1075
+        },
+        {
+          "name": "http://127.0.0.1:3100/en/work?_rsc=uazjXGJNngQzMUdM",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 700,
+          "encodedBodySizeBytes": 400,
+          "decodedBodySizeBytes": 1122
+        },
+        {
+          "name": "http://127.0.0.1:3100/vi/work/freight-operations?_rsc=uazjXGJNngQzMUdM",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 726,
+          "encodedBodySizeBytes": 426,
+          "decodedBodySizeBytes": 1215
+        },
+        {
+          "name": "http://127.0.0.1:3100/en/work/freight-operations?_rsc=uazjXGJNngQzMUdM",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 726,
+          "encodedBodySizeBytes": 426,
+          "decodedBodySizeBytes": 1215
+        },
+        {
+          "name": "http://127.0.0.1:3100/en?_rsc=EJ6RMAqsBwiDhqyj",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 5649,
+          "encodedBodySizeBytes": 5349,
+          "decodedBodySizeBytes": 20147
+        },
+        {
+          "name": "http://127.0.0.1:3100/en/work?_rsc=qvu7xrhVAeuQW8AY",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 3351,
+          "encodedBodySizeBytes": 3051,
+          "decodedBodySizeBytes": 11223
+        },
+        {
+          "name": "http://127.0.0.1:3100/vi/work/freight-operations?_rsc=bDHek2TV1soPlKVe",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 6535,
+          "encodedBodySizeBytes": 6235,
+          "decodedBodySizeBytes": 23262
+        },
+        {
+          "name": "http://127.0.0.1:3100/en/work/freight-operations?_rsc=bDHek2TV1soPlKVe",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 5972,
+          "encodedBodySizeBytes": 5672,
+          "decodedBodySizeBytes": 20959
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/2rrxeq09r8ys7.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 5073,
+          "encodedBodySizeBytes": 4773,
+          "decodedBodySizeBytes": 12876
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/2n5qeheznvl4u.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 3607,
+          "encodedBodySizeBytes": 3307,
+          "decodedBodySizeBytes": 7820
+        }
+      ]
+    },
+    {
+      "route": "/en/work/hospitality-platform",
+      "profile": "desktop",
+      "navigation": {
+        "ttfbMs": 3,
+        "loadEventEndMs": 138
+      },
+      "experience": {
+        "lcpMs": 140,
+        "cls": 0,
+        "layoutShiftCount": 0,
+        "longTaskCount": 1,
+        "longestTaskMs": 57,
+        "interactionToTwoFramesMs": null
+      },
+      "byCategory": {
+        "document": {
+          "requestCount": 1,
+          "transferSizeBytes": 7797,
+          "encodedBodySizeBytes": 7497,
+          "decodedBodySizeBytes": 35283
+        },
+        "javascript": {
+          "requestCount": 9,
+          "transferSizeBytes": 155935,
+          "encodedBodySizeBytes": 153235,
+          "decodedBodySizeBytes": 505557
+        },
+        "css": {
+          "requestCount": 1,
+          "transferSizeBytes": 14359,
+          "encodedBodySizeBytes": 14059,
+          "decodedBodySizeBytes": 69884
+        },
+        "font": {
+          "requestCount": 6,
+          "transferSizeBytes": 96616,
+          "encodedBodySizeBytes": 94816,
+          "decodedBodySizeBytes": 94816
+        },
+        "image": {
+          "requestCount": 1,
+          "transferSizeBytes": 680,
+          "encodedBodySizeBytes": 380,
+          "decodedBodySizeBytes": 380
+        },
+        "other": {
+          "requestCount": 8,
+          "transferSizeBytes": 23052,
+          "encodedBodySizeBytes": 20652,
+          "decodedBodySizeBytes": 74970
+        }
+      },
+      "totals": {
+        "requestCount": 26,
+        "transferSizeBytes": 298439,
+        "encodedBodySizeBytes": 290639,
+        "decodedBodySizeBytes": 780890,
+        "transferSizeKiB": 291.44,
+        "encodedBodySizeKiB": 283.83,
+        "decodedBodySizeKiB": 762.59
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:3100/en/work/hospitality-platform",
+          "initiatorType": "navigation",
+          "category": "document",
+          "transferSizeBytes": 7797,
+          "encodedBodySizeBytes": 7497,
+          "decodedBodySizeBytes": 35283
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/be_vietnam_pro_latin_400_normal-s.p.19fn_nsidnous.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 21468,
+          "encodedBodySizeBytes": 21168,
+          "decodedBodySizeBytes": 21168
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/be_vietnam_pro_latin_600_normal-s.p.076r4lhepcnqo.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 22332,
+          "encodedBodySizeBytes": 22032,
+          "decodedBodySizeBytes": 22032
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/be_vietnam_pro_vietnamese_400_normal-s.p.0ir3lowcg2jd4.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 11832,
+          "encodedBodySizeBytes": 11532,
+          "decodedBodySizeBytes": 11532
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/be_vietnam_pro_vietnamese_600_normal-s.p.13vsqp3suqx94.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 12476,
+          "encodedBodySizeBytes": 12176,
+          "decodedBodySizeBytes": 12176
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/newsreader_latin_400_normal-s.p.1zqdvo8tou4dd.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 22780,
+          "encodedBodySizeBytes": 22480,
+          "decodedBodySizeBytes": 22480
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/newsreader_vietnamese_400_normal-s.p.1bax5qaiz1lrm.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 5728,
+          "encodedBodySizeBytes": 5428,
+          "decodedBodySizeBytes": 5428
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/05gt3n11k3ccv.css",
+          "initiatorType": "link",
+          "category": "css",
+          "transferSizeBytes": 14359,
+          "encodedBodySizeBytes": 14059,
+          "decodedBodySizeBytes": 69884
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/1ckvzn7sfprko.js",
+          "initiatorType": "link",
+          "category": "javascript",
+          "transferSizeBytes": 2335,
+          "encodedBodySizeBytes": 2035,
+          "decodedBodySizeBytes": 5584
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/turbopack-3-ry682tkyiqk.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 4240,
+          "encodedBodySizeBytes": 3940,
+          "decodedBodySizeBytes": 10030
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/0umf92h1sb77c.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 3814,
+          "encodedBodySizeBytes": 3514,
+          "decodedBodySizeBytes": 13822
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/2r4s4h5xul1n-.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 7924,
+          "encodedBodySizeBytes": 7624,
+          "decodedBodySizeBytes": 28739
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/2e268anpfvdoc.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 46667,
+          "encodedBodySizeBytes": 46367,
+          "decodedBodySizeBytes": 168355
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/216iyidhmrh3u.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 72199,
+          "encodedBodySizeBytes": 71899,
+          "decodedBodySizeBytes": 229597
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/33sxfjttyfi1e.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 10076,
+          "encodedBodySizeBytes": 9776,
+          "decodedBodySizeBytes": 28734
+        },
+        {
+          "name": "http://127.0.0.1:3100/icon.svg?icon.2q-gtr86bfw0i.svg",
+          "initiatorType": "other",
+          "category": "image",
+          "transferSizeBytes": 680,
+          "encodedBodySizeBytes": 380,
+          "decodedBodySizeBytes": 380
+        },
+        {
+          "name": "http://127.0.0.1:3100/en?_rsc=zR_uYnnb-Gy8YYC5",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 686,
+          "encodedBodySizeBytes": 386,
+          "decodedBodySizeBytes": 1075
+        },
+        {
+          "name": "http://127.0.0.1:3100/en/work?_rsc=zR_uYnnb-Gy8YYC5",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 700,
+          "encodedBodySizeBytes": 400,
+          "decodedBodySizeBytes": 1122
+        },
+        {
+          "name": "http://127.0.0.1:3100/vi/work/hospitality-platform?_rsc=zR_uYnnb-Gy8YYC5",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 728,
+          "encodedBodySizeBytes": 428,
+          "decodedBodySizeBytes": 1217
+        },
+        {
+          "name": "http://127.0.0.1:3100/en/work/hospitality-platform?_rsc=zR_uYnnb-Gy8YYC5",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 729,
+          "encodedBodySizeBytes": 429,
+          "decodedBodySizeBytes": 1217
+        },
+        {
+          "name": "http://127.0.0.1:3100/en?_rsc=Vb3jJIb6V7OYPP6B",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 5649,
+          "encodedBodySizeBytes": 5349,
+          "decodedBodySizeBytes": 20147
+        },
+        {
+          "name": "http://127.0.0.1:3100/en/work?_rsc=SiVk6tSzU_3RwZSq",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 3351,
+          "encodedBodySizeBytes": 3051,
+          "decodedBodySizeBytes": 11223
+        },
+        {
+          "name": "http://127.0.0.1:3100/vi/work/hospitality-platform?_rsc=6_jW3BlAkmHI2tuA",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 5830,
+          "encodedBodySizeBytes": 5530,
+          "decodedBodySizeBytes": 20399
+        },
+        {
+          "name": "http://127.0.0.1:3100/en/work/hospitality-platform?_rsc=6_jW3BlAkmHI2tuA",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 5379,
+          "encodedBodySizeBytes": 5079,
+          "decodedBodySizeBytes": 18570
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/2rrxeq09r8ys7.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 5073,
+          "encodedBodySizeBytes": 4773,
+          "decodedBodySizeBytes": 12876
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/2n5qeheznvl4u.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 3607,
+          "encodedBodySizeBytes": 3307,
+          "decodedBodySizeBytes": 7820
+        }
+      ]
+    },
+    {
+      "route": "/en/work/freight-operations",
+      "profile": "constrained-mobile",
+      "navigation": {
+        "ttfbMs": 3,
+        "loadEventEndMs": 1925
+      },
+      "experience": {
+        "lcpMs": 1524,
+        "cls": 0,
+        "layoutShiftCount": 0,
+        "longTaskCount": 2,
+        "longestTaskMs": 159,
+        "interactionToTwoFramesMs": 190
+      },
+      "byCategory": {
+        "document": {
+          "requestCount": 1,
+          "transferSizeBytes": 9016,
+          "encodedBodySizeBytes": 8716,
+          "decodedBodySizeBytes": 41008
+        },
+        "javascript": {
+          "requestCount": 9,
+          "transferSizeBytes": 155935,
+          "encodedBodySizeBytes": 153235,
+          "decodedBodySizeBytes": 505557
+        },
+        "css": {
+          "requestCount": 1,
+          "transferSizeBytes": 14359,
+          "encodedBodySizeBytes": 14059,
+          "decodedBodySizeBytes": 69884
+        },
+        "font": {
+          "requestCount": 6,
+          "transferSizeBytes": 96616,
+          "encodedBodySizeBytes": 94816,
+          "decodedBodySizeBytes": 94816
+        },
+        "image": {
+          "requestCount": 1,
+          "transferSizeBytes": 680,
+          "encodedBodySizeBytes": 380,
+          "decodedBodySizeBytes": 380
+        },
+        "other": {
+          "requestCount": 8,
+          "transferSizeBytes": 24345,
+          "encodedBodySizeBytes": 21945,
+          "decodedBodySizeBytes": 80218
+        }
+      },
+      "totals": {
+        "requestCount": 26,
+        "transferSizeBytes": 300951,
+        "encodedBodySizeBytes": 293151,
+        "decodedBodySizeBytes": 791863,
+        "transferSizeKiB": 293.9,
+        "encodedBodySizeKiB": 286.28,
+        "decodedBodySizeKiB": 773.3
+      },
+      "resources": [
+        {
+          "name": "http://127.0.0.1:3100/en/work/freight-operations",
+          "initiatorType": "navigation",
+          "category": "document",
+          "transferSizeBytes": 9016,
+          "encodedBodySizeBytes": 8716,
+          "decodedBodySizeBytes": 41008
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/be_vietnam_pro_latin_400_normal-s.p.19fn_nsidnous.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 21468,
+          "encodedBodySizeBytes": 21168,
+          "decodedBodySizeBytes": 21168
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/be_vietnam_pro_latin_600_normal-s.p.076r4lhepcnqo.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 22332,
+          "encodedBodySizeBytes": 22032,
+          "decodedBodySizeBytes": 22032
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/be_vietnam_pro_vietnamese_400_normal-s.p.0ir3lowcg2jd4.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 11832,
+          "encodedBodySizeBytes": 11532,
+          "decodedBodySizeBytes": 11532
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/be_vietnam_pro_vietnamese_600_normal-s.p.13vsqp3suqx94.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 12476,
+          "encodedBodySizeBytes": 12176,
+          "decodedBodySizeBytes": 12176
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/newsreader_latin_400_normal-s.p.1zqdvo8tou4dd.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 22780,
+          "encodedBodySizeBytes": 22480,
+          "decodedBodySizeBytes": 22480
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/media/newsreader_vietnamese_400_normal-s.p.1bax5qaiz1lrm.woff2",
+          "initiatorType": "link",
+          "category": "font",
+          "transferSizeBytes": 5728,
+          "encodedBodySizeBytes": 5428,
+          "decodedBodySizeBytes": 5428
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/05gt3n11k3ccv.css",
+          "initiatorType": "link",
+          "category": "css",
+          "transferSizeBytes": 14359,
+          "encodedBodySizeBytes": 14059,
+          "decodedBodySizeBytes": 69884
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/1ckvzn7sfprko.js",
+          "initiatorType": "link",
+          "category": "javascript",
+          "transferSizeBytes": 2335,
+          "encodedBodySizeBytes": 2035,
+          "decodedBodySizeBytes": 5584
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/2r4s4h5xul1n-.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 7924,
+          "encodedBodySizeBytes": 7624,
+          "decodedBodySizeBytes": 28739
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/216iyidhmrh3u.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 72199,
+          "encodedBodySizeBytes": 71899,
+          "decodedBodySizeBytes": 229597
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/2e268anpfvdoc.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 46667,
+          "encodedBodySizeBytes": 46367,
+          "decodedBodySizeBytes": 168355
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/turbopack-3-ry682tkyiqk.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 4240,
+          "encodedBodySizeBytes": 3940,
+          "decodedBodySizeBytes": 10030
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/0umf92h1sb77c.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 3814,
+          "encodedBodySizeBytes": 3514,
+          "decodedBodySizeBytes": 13822
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/33sxfjttyfi1e.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 10076,
+          "encodedBodySizeBytes": 9776,
+          "decodedBodySizeBytes": 28734
+        },
+        {
+          "name": "http://127.0.0.1:3100/icon.svg?icon.2q-gtr86bfw0i.svg",
+          "initiatorType": "other",
+          "category": "image",
+          "transferSizeBytes": 680,
+          "encodedBodySizeBytes": 380,
+          "decodedBodySizeBytes": 380
+        },
+        {
+          "name": "http://127.0.0.1:3100/en?_rsc=uazjXGJNngQzMUdM",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 686,
+          "encodedBodySizeBytes": 386,
+          "decodedBodySizeBytes": 1075
+        },
+        {
+          "name": "http://127.0.0.1:3100/vi/work/freight-operations?_rsc=uazjXGJNngQzMUdM",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 726,
+          "encodedBodySizeBytes": 426,
+          "decodedBodySizeBytes": 1215
+        },
+        {
+          "name": "http://127.0.0.1:3100/en/work?_rsc=uazjXGJNngQzMUdM",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 700,
+          "encodedBodySizeBytes": 400,
+          "decodedBodySizeBytes": 1122
+        },
+        {
+          "name": "http://127.0.0.1:3100/en/work/freight-operations?_rsc=uazjXGJNngQzMUdM",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 726,
+          "encodedBodySizeBytes": 426,
+          "decodedBodySizeBytes": 1215
+        },
+        {
+          "name": "http://127.0.0.1:3100/en?_rsc=EJ6RMAqsBwiDhqyj",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 5649,
+          "encodedBodySizeBytes": 5349,
+          "decodedBodySizeBytes": 20147
+        },
+        {
+          "name": "http://127.0.0.1:3100/vi/work/freight-operations?_rsc=bDHek2TV1soPlKVe",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 6535,
+          "encodedBodySizeBytes": 6235,
+          "decodedBodySizeBytes": 23262
+        },
+        {
+          "name": "http://127.0.0.1:3100/en/work?_rsc=qvu7xrhVAeuQW8AY",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 3351,
+          "encodedBodySizeBytes": 3051,
+          "decodedBodySizeBytes": 11223
+        },
+        {
+          "name": "http://127.0.0.1:3100/en/work/freight-operations?_rsc=bDHek2TV1soPlKVe",
+          "initiatorType": "fetch",
+          "category": "other",
+          "transferSizeBytes": 5972,
+          "encodedBodySizeBytes": 5672,
+          "decodedBodySizeBytes": 20959
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/2n5qeheznvl4u.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 3607,
+          "encodedBodySizeBytes": 3307,
+          "decodedBodySizeBytes": 7820
+        },
+        {
+          "name": "http://127.0.0.1:3100/_next/static/chunks/2rrxeq09r8ys7.js",
+          "initiatorType": "script",
+          "category": "javascript",
+          "transferSizeBytes": 5073,
+          "encodedBodySizeBytes": 4773,
+          "decodedBodySizeBytes": 12876
+        }
+      ]
+    }
+  ]
+}

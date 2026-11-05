@@ -1,0 +1,51 @@
+{
+  "measuredAt": "2026-11-05",
+  "conditions": {
+    "browser": "Chrome 156.0.8078.80",
+    "server": "next start production build on 127.0.0.1:3100",
+    "viewport": "1440x1000 CSS px",
+    "navigation": "five direct cold-load route navigations",
+    "cache": "new browser context and CDP cache disabled for every run",
+    "network": "unthrottled localhost",
+    "fonts": "document.fonts.ready plus 750ms settle before collection"
+  },
+  "distribution": {
+    "runCount": 5,
+    "min": 0,
+    "median": 0,
+    "max": 0,
+    "mean": 0
+  },
+  "runs": [
+    {
+      "run": 1,
+      "cls": 0,
+      "shiftCount": 0,
+      "shifts": []
+    },
+    {
+      "run": 2,
+      "cls": 0,
+      "shiftCount": 0,
+      "shifts": []
+    },
+    {
+      "run": 3,
+      "cls": 0,
+      "shiftCount": 0,
+      "shifts": []
+    },
+    {
+      "run": 4,
+      "cls": 0,
+      "shiftCount": 0,
+      "shifts": []
+    },
+    {
+      "run": 5,
+      "cls": 0,
+      "shiftCount": 0,
+      "shifts": []
+    }
+  ]
+}

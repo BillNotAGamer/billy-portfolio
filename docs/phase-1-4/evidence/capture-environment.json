@@ -1,0 +1,38 @@
+{
+  "capturedAt": "2026-11-05",
+  "provenance": "Authentic installed Chrome captures of the local Next.js production build",
+  "browser": "Chrome 156.0.8078.80",
+  "server": "next start on 127.0.0.1:3100",
+  "desktopViewport": "1440x1000 CSS px",
+  "mobileViewport": "375x812 CSS px browser emulation; not a physical device",
+  "screenshotCount": 22,
+  "screenshots": [
+    "desktop/01-home-en-hero.png",
+    "desktop/02-home-vi-hero.png",
+    "desktop/03-selected-work.png",
+    "interactions/04-system-folio-experience.png",
+    "interactions/05-system-folio-system.png",
+    "interactions/06-system-folio-evidence.png",
+    "case-studies/07-freight-cover.png",
+    "interactions/08-freight-cross-section.png",
+    "interactions/09-freight-workflow-trace.png",
+    "case-studies/10-hospitality-cover.png",
+    "interactions/11-hospitality-interaction.png",
+    "case-studies/12-client-portal-cover.png",
+    "interactions/13-client-portal-interaction.png",
+    "desktop/14-contact.png",
+    "motion/15-reduced-motion-system-folio.png",
+    "interactions/16-keyboard-focus.png",
+    "interactions/17-chapter-navigation-settled.png",
+    "mobile/18-home-en-hero.png",
+    "mobile/19-home-vi-hero.png",
+    "mobile/20-freight-interaction.png",
+    "mobile/21-hospitality-interaction.png",
+    "mobile/22-client-portal-interaction.png"
+  ],
+  "videos": [
+    "motion/01-system-folio-live.webm",
+    "motion/02-freight-journey-live.webm",
+    "motion/03-showcase-walkthrough-live.webm"
+  ]
+}
