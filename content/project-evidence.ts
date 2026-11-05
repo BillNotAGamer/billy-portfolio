@@ -90,10 +90,10 @@ const registry: Record<EvidenceAssetId, EvidenceAsset> = {
       },
       vi: {
         label: "Bản minh họa vận hành khái niệm",
-        title: "Thao tác → workflow → bản ghi → tin cậy",
+        title: "Thao tác → quy trình → bản ghi → tin cậy",
         caption:
-          "Mô hình biên tập về mối quan hệ giữa tác vụ hiển thị, quy tắc workflow, bản ghi liên kết và ranh giới vai trò—không phải màn hình production hay event trace theo nghĩa đen.",
-        alt: "Sơ đồ lớp khái niệm kết nối tác vụ freight với quy tắc workflow, bản ghi quan hệ, hiển thị theo vai trò và ranh giới bằng chứng.",
+          "Mô hình biên tập về mối quan hệ giữa tác vụ hiển thị, quy tắc quy trình, bản ghi liên kết và ranh giới vai trò—không phải màn hình thực tế hay dấu vết sự kiện theo nghĩa đen.",
+        alt: "Sơ đồ lớp khái niệm kết nối tác vụ vận tải với quy tắc quy trình, bản ghi quan hệ, hiển thị theo vai trò và ranh giới bằng chứng.",
         context: "Mô hình giải thích",
       },
     },
@@ -147,10 +147,10 @@ const registry: Record<EvidenceAssetId, EvidenceAsset> = {
       },
       vi: {
         label: "Nghiên cứu đặt bàn khái niệm",
-        title: "Ý định → availability → kết quả vận hành",
+        title: "Ý định → khả năng tiếp nhận → kết quả vận hành",
         caption:
-          "Nghiên cứu hư cấu hóa về mối quan hệ giữa ý định của khách, ràng buộc vận hành và kết quả phía staff—không phải thuật toán booking chính xác hay màn hình production.",
-        alt: "Sơ đồ hospitality khái niệm kết nối ý định đặt bàn với quy tắc availability theo chi nhánh và kết quả phía staff.",
+          "Nghiên cứu hư cấu hóa về mối quan hệ giữa ý định của khách, ràng buộc vận hành và kết quả phía nhân viên—không phải thuật toán đặt bàn chính xác hay màn hình thực tế.",
+        alt: "Sơ đồ khái niệm về dịch vụ nhà hàng, kết nối ý định đặt bàn với quy tắc tiếp nhận theo chi nhánh và kết quả phía nhân viên.",
         context: "Nghiên cứu trạng thái hư cấu hóa",
       },
     },
@@ -203,11 +203,11 @@ const registry: Record<EvidenceAssetId, EvidenceAsset> = {
         context: "Sanitized demonstration",
       },
       vi: {
-        label: "Nghiên cứu localization hư cấu hóa",
-        title: "Yêu cầu → ranh giới API → trạng thái localized",
+        label: "Nghiên cứu bản địa hóa hư cấu",
+        title: "Yêu cầu → ranh giới API → trạng thái đã bản địa hóa",
         caption:
-          "Nghiên cứu đã làm sạch về trách nhiệm frontend. Nhãn và trạng thái là hư cấu; không hiển thị payload, endpoint, token hay bản ghi khách hàng production.",
-        alt: "Luồng portal song ngữ khái niệm cho thấy yêu cầu người dùng, trạng thái giao diện, ranh giới REST API và kết quả localized.",
+          "Nghiên cứu đã làm sạch về trách nhiệm giao diện. Nhãn và trạng thái là hư cấu; không hiển thị dữ liệu tải, điểm cuối, token hay bản ghi khách hàng thực tế.",
+        alt: "Luồng cổng thông tin song ngữ khái niệm cho thấy yêu cầu người dùng, trạng thái giao diện, ranh giới REST API và kết quả đã bản địa hóa.",
         context: "Minh họa đã làm sạch",
       },
     },

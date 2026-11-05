@@ -64,6 +64,7 @@ export type CaseStudyRecord = {
         intro: string;
         controlLabel: string;
         visual: "hospitality" | "portal";
+        signalLabels: [string, string];
         steps: Array<{
           label: string;
           title: string;
@@ -281,6 +282,7 @@ const records: Record<Locale, Record<Project["slug"], CaseStudyRecord>> = {
       interaction: {
         kind: "sequence",
         visual: "hospitality",
+        signalLabels: ["GUEST", "STAFF"],
         title: "Reservation, as an operating conversation",
         intro:
           "Follow a three-part model from guest intent to an operating response. It explains the relationship without reproducing a live booking rule set.",
@@ -391,6 +393,7 @@ const records: Record<Locale, Record<Project["slug"], CaseStudyRecord>> = {
       interaction: {
         kind: "sequence",
         visual: "portal",
+        signalLabels: ["EN", "VI"],
         title: "A request crossing language boundaries",
         intro:
           "Follow one fictionalized request through interface feedback, an API boundary, and a localized result.",
@@ -437,7 +440,7 @@ records.vi = {
       runningLabel: "Hồ sơ 01 / Hệ thống vận hành",
       proposition: "Làm cho độ phức tạp vận hành trở nên dễ quan sát.",
       introduction:
-        "Không gian freight được tổ chức quanh hồ sơ có trách nhiệm, quyền hiển thị tài chính và workflow theo vai trò.",
+        "Không gian vận hành vận tải được tổ chức quanh hồ sơ có trách nhiệm, quyền hiển thị tài chính và quy trình theo vai trò.",
     },
     navigation: [
       { id: "context", label: "Bối cảnh" },
@@ -448,50 +451,50 @@ records.vi = {
     context: {
       eyebrow: "01 / Bối cảnh kinh doanh",
       title: "Công việc không bắt đầu từ màn hình. Nó bắt đầu từ trách nhiệm.",
-      body: "Vận hành freight có thể phụ thuộc vào spreadsheet rời rạc, file sao chép và handoff thủ công. Sales và Accounting cũng cần mức hiển thị khác nhau đối với giá bán, giá vốn và dữ liệu nhạy cảm về margin.",
+      body: "Vận hành vận tải có thể phụ thuộc vào các bảng tính rời rạc, tệp sao chép và bước bàn giao thủ công. Bộ phận kinh doanh và kế toán cũng cần mức hiển thị khác nhau đối với giá bán, giá vốn và dữ liệu nhạy cảm về biên lợi nhuận.",
       constraints: [
-        "Jobsheet và shipping note cần chung một ngữ cảnh vận hành.",
-        "Selling, buying và bản ghi liên quan VAT cần được xử lý rõ ràng.",
-        "Sales, Accounting và Admin cần quyền hiển thị và kiểm soát khác nhau.",
+        "Hồ sơ công việc và phiếu vận chuyển cần chung một ngữ cảnh vận hành.",
+        "Giá bán, giá mua và các bản ghi liên quan đến VAT cần được xử lý rõ ràng.",
+        "Kinh doanh, kế toán và quản trị cần quyền hiển thị và kiểm soát khác nhau.",
       ],
     },
     responsibility: {
       eyebrow: "02 / Phạm vi đóng góp",
       title:
-        "Cấu trúc full-stack xuyên suốt giao diện, backend và dữ liệu quan hệ.",
-      body: "Phần đóng góp của tôi bao gồm cấu trúc ứng dụng, relational schema, luồng dữ liệu type-safe, giao diện theo vai trò và việc chuyển thao tác freight thủ công thành workflow web dễ bảo trì.",
+        "Cấu trúc toàn diện xuyên suốt giao diện, dịch vụ phía máy chủ và dữ liệu quan hệ.",
+      body: "Phần đóng góp của tôi bao gồm cấu trúc ứng dụng, lược đồ quan hệ, luồng dữ liệu an toàn kiểu, giao diện theo vai trò và việc chuyển thao tác vận tải thủ công thành quy trình web dễ bảo trì.",
       points: [
         "Cấu trúc Next.js và TypeScript",
         "PostgreSQL với Drizzle ORM",
         "Better Auth và hành vi theo vai trò",
-        "Workflow shipping và charge có cấu trúc",
+        "Quy trình vận chuyển và chi phí có cấu trúc",
       ],
     },
     experience: {
       eyebrow: "03 / Trải nghiệm sản phẩm",
       title:
         "Một thao tác hiển thị vẫn đơn giản vì hệ thống gánh phần phức tạp.",
-      body: "Bề mặt sản phẩm có thể tập trung vào tác vụ hiện tại, trong khi validation, quyền hạn và các bản ghi liên quan giữ ngữ cảnh bên dưới. Mặt cắt sau giải thích mối quan hệ đó mà không giả là production trace theo nghĩa đen.",
+      body: "Bề mặt sản phẩm có thể tập trung vào tác vụ hiện tại, trong khi quy tắc kiểm tra, quyền hạn và các bản ghi liên quan giữ ngữ cảnh bên dưới. Mặt cắt sau giải thích mối quan hệ đó mà không giả là dấu vết của hệ thống thực tế.",
     },
     system: {
       eyebrow: "04 / Quyết định kỹ thuật",
       title: "Bản ghi liên kết thay thế hành vi form rời rạc.",
-      body: "Jobsheet, shipping note, charge, quy tắc liên quan VAT và nhu cầu export được trình bày như một luồng bản ghi có trách nhiệm. Mô hình được trừu tượng hóa để không lộ schema riêng tư hay dữ liệu thương mại.",
+      body: "Hồ sơ công việc, phiếu vận chuyển, chi phí, quy tắc liên quan đến VAT và nhu cầu xuất dữ liệu được trình bày như một luồng bản ghi có trách nhiệm. Mô hình được trừu tượng hóa để không lộ lược đồ riêng tư hay dữ liệu thương mại.",
       decisions: [
         {
           index: "D1",
           title: "Mô hình hóa hồ sơ vận hành",
-          body: "Entity quan hệ giữ ngữ cảnh xuyên suốt job, shipping detail và charge thay vì lặp lại cách nhập dữ liệu kiểu spreadsheet.",
+          body: "Các thực thể quan hệ giữ ngữ cảnh xuyên suốt công việc, chi tiết vận chuyển và chi phí thay vì lặp lại cách nhập dữ liệu kiểu bảng tính.",
         },
         {
           index: "D2",
           title: "Tách hiển thị theo vai trò",
-          body: "Hành vi theo vai trò cho Sales, Accounting và Admin các mức thông tin và kiểm soát khác nhau.",
+          body: "Hành vi theo vai trò cung cấp cho kinh doanh, kế toán và quản trị các mức thông tin và kiểm soát khác nhau.",
         },
         {
           index: "D3",
           title: "Giữ quy tắc minh bạch",
-          body: "Các mối quan tâm về VAT và export tồn tại như quy tắc workflow rõ ràng thay vì side effect ngầm.",
+          body: "Các yêu cầu về VAT và xuất dữ liệu tồn tại như quy tắc quy trình rõ ràng thay vì hệ quả ngầm.",
         },
       ],
     },
@@ -499,21 +502,21 @@ records.vi = {
       eyebrow: "05 / Năng lực được thể hiện",
       title: "Trách nhiệm vận hành, được xây để dễ bảo trì.",
       qualifier:
-        "Case study thể hiện năng lực kỹ thuật và chủ đích thiết kế; metric production chưa có để công bố.",
+        "Hồ sơ dự án thể hiện năng lực kỹ thuật và chủ đích thiết kế; chưa có số liệu từ hệ thống thực tế để công bố.",
       items: [
-        "Mô hình giúp đưa phối hợp vận hành ra khỏi các spreadsheet rời rạc.",
-        "Ranh giới theo vai trò cho dữ liệu nhạy cảm về margin.",
-        "Nền tảng dữ liệu quan hệ cho workflow reporting và export.",
+        "Mô hình giúp đưa việc phối hợp vận hành ra khỏi các bảng tính rời rạc.",
+        "Ranh giới theo vai trò cho dữ liệu nhạy cảm về biên lợi nhuận.",
+        "Nền tảng dữ liệu quan hệ cho quy trình báo cáo và xuất dữ liệu.",
       ],
     },
     evidenceId: "freight-operational-plate",
     relatedLabel: "Tiếp tục hồ sơ",
-    relatedAction: "Xem nền tảng hospitality",
+    relatedAction: "Xem nền tảng dịch vụ nhà hàng",
     interaction: {
       kind: "cross-section",
       title: "Mặt cắt vận hành",
       intro:
-        "Quan sát một workflow freight qua Trải nghiệm, Hệ thống và Bằng chứng. Mỗi góc nhìn đổi trọng tâm nhưng giữ nguyên các quan hệ vận hành.",
+        "Quan sát một quy trình vận tải qua Trải nghiệm, Hệ thống và Bằng chứng. Mỗi góc nhìn đổi trọng tâm nhưng giữ nguyên các quan hệ vận hành.",
       controlLabel: "Chọn góc nhìn mặt cắt",
       modes: [
         {
@@ -521,15 +524,15 @@ records.vi = {
           label: "Trải nghiệm",
           kicker: "Thao tác hiển thị",
           title: "Tạo một hồ sơ công việc có trách nhiệm.",
-          body: "Người dùng làm việc với bề mặt vận hành tập trung và nhận phản hồi trạng thái rõ ràng mà không phải đối diện toàn bộ data model.",
+          body: "Người dùng làm việc với bề mặt vận hành tập trung và nhận phản hồi trạng thái rõ ràng mà không phải đối diện toàn bộ mô hình dữ liệu.",
           annotation: "Ý định trở thành một tác vụ dễ hiểu.",
         },
         {
           id: "system",
           label: "Hệ thống",
           kicker: "Cấu trúc vận hành",
-          title: "Quy tắc kết nối job với các bản ghi phụ thuộc.",
-          body: "Logic workflow liên kết shipping detail, selling và buying charge, xử lý liên quan VAT cùng khả năng sẵn sàng cho export.",
+          title: "Quy tắc kết nối công việc với các bản ghi phụ thuộc.",
+          body: "Logic quy trình liên kết chi tiết vận chuyển, giá bán, giá mua, xử lý liên quan đến VAT cùng khả năng sẵn sàng để xuất dữ liệu.",
           annotation:
             "Trạng thái hiển thị được hỗ trợ bởi các bản ghi liên kết.",
         },
@@ -538,18 +541,18 @@ records.vi = {
           label: "Bằng chứng",
           kicker: "Ranh giới tin cậy",
           title: "Giới hạn về vai trò và nguồn luôn được gắn kèm.",
-          body: "Hồ sơ dự án hỗ trợ phạm vi trách nhiệm và công nghệ được trình bày. Quy tắc production chính xác, bản ghi, quy mô và kết quả đo lường vẫn riêng tư hoặc chưa có.",
+          body: "Hồ sơ dự án hỗ trợ phạm vi trách nhiệm và công nghệ được trình bày. Quy tắc thực tế, bản ghi, quy mô và kết quả đo lường vẫn riêng tư hoặc chưa có.",
           annotation: "Điều đã ghi nhận được tách khỏi điều được minh họa.",
         },
       ],
       layers: [
         { label: "Giao diện", detail: "Tác vụ jobsheet tập trung" },
-        { label: "Workflow", detail: "Quy tắc và handoff" },
+        { label: "Quy trình", detail: "Quy tắc và bàn giao" },
         { label: "Bản ghi", detail: "Ngữ cảnh quan hệ" },
         { label: "Tin cậy", detail: "Vai trò và bằng chứng" },
       ],
       disclaimer:
-        "Mô hình khái niệm về các quan hệ có cơ sở—không phải kiến trúc production hay event trace theo nghĩa đen.",
+        "Mô hình khái niệm về các quan hệ có cơ sở—không phải kiến trúc thực tế hay dấu vết sự kiện theo nghĩa đen.",
     },
   },
   "hospitality-platform": {
@@ -558,7 +561,7 @@ records.vi = {
       runningLabel: "Hồ sơ 02 / Khách và vận hành",
       proposition: "Không khí thương hiệu gặp logic đặt bàn.",
       introduction:
-        "Nền tảng nhà hàng kết nối phần trình bày công khai, khám phá menu, ý định đặt bàn và workflow giúp staff vận hành trải nghiệm đó.",
+        "Nền tảng nhà hàng kết nối phần trình bày công khai, khám phá thực đơn, ý định đặt bàn và quy trình giúp nhân viên vận hành trải nghiệm đó.",
     },
     navigation: [
       { id: "context", label: "Bối cảnh" },
@@ -569,50 +572,50 @@ records.vi = {
     context: {
       eyebrow: "01 / Bối cảnh kinh doanh",
       title:
-        "Website hospitality có hai nhóm người dùng và một thực tế vận hành.",
-      body: "Khách cần đường đi rõ ràng qua thương hiệu, menu, chi nhánh và thông tin đặt bàn. Staff cần quản lý reservation, nội dung, chi nhánh, menu và media mà không biến mọi cập nhật thành thay đổi code.",
+        "Website dịch vụ nhà hàng có hai nhóm người dùng và một thực tế vận hành.",
+      body: "Khách cần đường đi rõ ràng qua thương hiệu, thực đơn, chi nhánh và thông tin đặt bàn. Nhân viên cần quản lý lượt đặt bàn, nội dung, chi nhánh, thực đơn và hình ảnh mà không biến mọi cập nhật thành thay đổi mã nguồn.",
       constraints: [
-        "Availability thay đổi theo chi nhánh và điều kiện vận hành.",
-        "Holiday và blockout ảnh hưởng việc ý định có thể thành booking.",
-        "Không khí public và độ rõ ràng cho staff phải cùng tồn tại.",
+        "Khả năng tiếp nhận chỗ thay đổi theo chi nhánh và điều kiện vận hành.",
+        "Ngày lễ và thời gian khóa ảnh hưởng đến việc ý định có thể trở thành lượt đặt bàn.",
+        "Không khí ở khu vực công khai và độ rõ ràng cho nhân viên phải cùng tồn tại.",
       ],
     },
     responsibility: {
       eyebrow: "02 / Phạm vi đóng góp",
       title:
-        "Trải nghiệm public và workflow MVC vận hành trong cùng một nền tảng.",
-      body: "Phần đóng góp của tôi bao gồm backend service và MVC workflow cho khu vực public và admin, relational model cùng luồng quản trị booking, chi nhánh, menu và nội dung.",
+        "Trải nghiệm công khai và quy trình MVC vận hành trong cùng một nền tảng.",
+      body: "Phần đóng góp của tôi bao gồm dịch vụ phía máy chủ và quy trình MVC cho khu vực công khai và quản trị, mô hình quan hệ cùng luồng quản lý đặt bàn, chi nhánh, thực đơn và nội dung.",
       points: [
         "ASP.NET Core MVC và C#",
         "PostgreSQL với Entity Framework Core",
-        "Xử lý media qua Cloudinary",
-        "Giao tiếp booking qua Resend",
+        "Xử lý hình ảnh qua Cloudinary",
+        "Gửi thông tin đặt bàn qua Resend",
       ],
     },
     experience: {
-      eyebrow: "03 / Cầu nối khách-staff",
+      eyebrow: "03 / Cầu nối khách và nhân viên",
       title: "Ý định đặt bàn giàu cảm xúc ở bề mặt và có điều kiện ở bên dưới.",
-      body: "Nghiên cứu tương tác minh họa một quan hệ an toàn: khách đưa ra ý định, quy tắc availability đánh giá, và staff nhận kết quả vận hành. Không mô phỏng thuật toán chính xác hay dữ liệu booking thật.",
+      body: "Nghiên cứu tương tác minh họa một quan hệ an toàn: khách đưa ra ý định, quy tắc tiếp nhận chỗ đánh giá và nhân viên nhận kết quả vận hành. Mô hình không tái hiện thuật toán chính xác hay dữ liệu đặt bàn thật.",
     },
     system: {
       eyebrow: "04 / Quyết định kỹ thuật",
-      title: "Kênh public và back office dùng chung nền tảng quan hệ.",
-      body: "Nền tảng kết nối trang thương hiệu với dữ liệu reservation, chi nhánh, nội dung và menu có cấu trúc, đồng thời giữ phần quản trị staff tách khỏi hành trình khách.",
+      title: "Kênh công khai và khu vực quản trị dùng chung nền tảng quan hệ.",
+      body: "Nền tảng kết nối trang thương hiệu với dữ liệu đặt bàn, chi nhánh, nội dung và thực đơn có cấu trúc, đồng thời giữ khu vực quản trị của nhân viên tách khỏi hành trình khách.",
       decisions: [
         {
           index: "D1",
           title: "Tổ chức theo trách nhiệm MVC",
-          body: "Trang public và workflow staff dùng chung cấu trúc ứng dụng nhưng không xóa nhòa nhu cầu tương tác khác nhau.",
+          body: "Trang công khai và quy trình của nhân viên dùng chung cấu trúc ứng dụng nhưng không xóa nhòa nhu cầu tương tác khác nhau.",
         },
         {
           index: "D2",
           title: "Biểu diễn ràng buộc vận hành",
-          body: "Availability theo chi nhánh, holiday và blockout trở thành điều kiện rõ ràng trong workflow đặt bàn.",
+          body: "Khả năng tiếp nhận chỗ theo chi nhánh, ngày lễ và thời gian khóa trở thành điều kiện rõ ràng trong quy trình đặt bàn.",
         },
         {
           index: "D3",
-          title: "Tách media khỏi template",
-          body: "Xử lý media qua Cloudinary hỗ trợ vận hành nội dung mà không hardcode mọi asset vào view tĩnh.",
+          title: "Tách hình ảnh khỏi mẫu giao diện",
+          body: "Xử lý hình ảnh qua Cloudinary hỗ trợ vận hành nội dung mà không viết cứng mọi tài nguyên vào giao diện tĩnh.",
         },
       ],
     },
@@ -620,10 +623,10 @@ records.vi = {
       eyebrow: "05 / Năng lực được thể hiện",
       title: "Trải nghiệm cho khách, gắn với nhu cầu vận hành.",
       qualifier:
-        "Case study thể hiện cách tiếp cận sản phẩm thống nhất; chưa có metric conversion, booking hay hiệu suất để công bố.",
+        "Hồ sơ dự án thể hiện cách tiếp cận sản phẩm thống nhất; chưa có số liệu về chuyển đổi, lượng đặt bàn hay hiệu suất để công bố.",
       items: [
         "Luồng đặt bàn rõ ràng từ ý định của khách tới phản hồi hệ thống.",
-        "Workflow có cấu trúc cho nội dung, menu, media và chi nhánh.",
+        "Quy trình có cấu trúc cho nội dung, thực đơn, hình ảnh và chi nhánh.",
         "Kiến trúc nền tảng chung cho thương hiệu và vận hành hằng ngày.",
       ],
     },
@@ -633,32 +636,34 @@ records.vi = {
     interaction: {
       kind: "sequence",
       visual: "hospitality",
+      signalLabels: ["KHÁCH", "NHÂN VIÊN"],
       title: "Đặt bàn như một cuộc hội thoại vận hành",
       intro:
-        "Theo dõi mô hình ba phần từ ý định của khách tới phản hồi vận hành. Mô hình giải thích quan hệ mà không tái hiện rule set booking thật.",
+        "Theo dõi mô hình ba phần từ ý định của khách tới phản hồi vận hành. Mô hình giải thích mối quan hệ mà không tái hiện bộ quy tắc đặt bàn thật.",
       controlLabel: "Khám phá các giai đoạn đặt bàn",
       steps: [
         {
           label: "Ý định của khách",
           title: "Khách chọn chi nhánh, ngày và bối cảnh nhóm.",
-          body: "Trải nghiệm public thu thập đủ ý định để quyết định hệ thống tiếp theo trở nên dễ hiểu.",
+          body: "Trải nghiệm công khai thu thập đủ ý định để bước quyết định tiếp theo của hệ thống trở nên dễ hiểu.",
           signal: "YÊU CẦU / 19:30",
         },
         {
           label: "Quy tắc kinh doanh",
-          title: "Availability và điều kiện blockout được đánh giá.",
-          body: "Lớp quy tắc đại diện cho availability theo chi nhánh, holiday và blockout trong phạm vi dự án.",
+          title: "Khả năng tiếp nhận chỗ và điều kiện khóa được đánh giá.",
+          body: "Lớp quy tắc đại diện cho khả năng tiếp nhận chỗ theo chi nhánh, ngày lễ và thời gian khóa trong phạm vi dự án.",
           signal: "QUY TẮC / CHI NHÁNH",
         },
         {
           label: "Kết quả vận hành",
-          title: "Kết quả rõ ràng kết nối workflow khách và staff.",
-          body: "Kết quả có thể hỗ trợ phản hồi cho khách và quy trình reservation phía staff mà không lộ dữ liệu riêng tư.",
+          title:
+            "Kết quả rõ ràng kết nối hành trình khách với quy trình của nhân viên.",
+          body: "Kết quả có thể hỗ trợ phản hồi cho khách và quy trình đặt bàn của nhân viên mà không làm lộ dữ liệu riêng tư.",
           signal: "TRẠNG THÁI / SẴN SÀNG",
         },
       ],
       disclaimer:
-        "Mô hình quan hệ hư cấu hóa; không hiển thị khách hàng, chi nhánh, lịch hay bản ghi reservation thật.",
+        "Mô hình quan hệ hư cấu hóa; không hiển thị khách hàng, chi nhánh, lịch hay bản ghi đặt bàn thật.",
     },
   },
   "logistics-client-portal": {
@@ -668,7 +673,7 @@ records.vi = {
       proposition:
         "Sự đơn giản có chủ đích qua ranh giới ngôn ngữ và tích hợp.",
       introduction:
-        "Cổng logistics song ngữ xoay quanh tracking, quotation, luồng xác thực và kiến trúc client gọn nhẹ.",
+        "Cổng thông tin logistics song ngữ xoay quanh theo dõi, báo giá, luồng xác thực và kiến trúc giao diện gọn nhẹ.",
     },
     navigation: [
       { id: "context", label: "Bối cảnh" },
@@ -679,102 +684,103 @@ records.vi = {
     context: {
       eyebrow: "01 / Bối cảnh kinh doanh",
       title:
-        "Self-service cần hoạt động ở hai ngôn ngữ mà không thêm framework quá mức.",
-      body: "Khách logistics cần truy cập trực tiếp luồng tracking và quotation. Người dùng tiếng Việt và tiếng Anh cần cùng trải nghiệm nền tảng, bao gồm hành vi client có xác thực.",
+        "Tính năng tự phục vụ cần hoạt động ở hai ngôn ngữ mà không dùng framework quá mức.",
+      body: "Khách hàng logistics cần truy cập trực tiếp luồng theo dõi và báo giá. Người dùng tiếng Việt và tiếng Anh cần cùng trải nghiệm nền tảng, bao gồm hành vi giao diện có xác thực.",
       constraints: [
         "Trạng thái giao diện phải rõ ở cả tiếng Anh và tiếng Việt.",
-        "Tracking, quote và dashboard phụ thuộc REST integration.",
-        "Frontend cần đủ gọn cho phạm vi thực tế.",
+        "Theo dõi, báo giá và bảng điều khiển phụ thuộc vào tích hợp REST.",
+        "Giao diện cần đủ gọn cho phạm vi thực tế.",
       ],
     },
     responsibility: {
       eyebrow: "02 / Phạm vi đóng góp",
       title:
-        "Localization, hành vi API client và luồng theo session trong frontend gọn nhẹ.",
-      body: "Phần đóng góp của tôi tập trung vào localization và UI flow phía client, REST integration, JWT-based session handling cùng routing đa ngôn ngữ rõ ràng.",
+        "Bản địa hóa, hành vi API và luồng theo phiên trong một giao diện gọn nhẹ.",
+      body: "Phần đóng góp của tôi tập trung vào bản địa hóa và luồng giao diện phía trình duyệt, tích hợp REST, xử lý phiên dựa trên JWT cùng định tuyến đa ngôn ngữ rõ ràng.",
       points: [
         "HTML5, CSS3 và vanilla JavaScript",
-        "Localization bằng JSON dictionary",
-        "REST API integration",
-        "Kiểm tra hết hạn JWT và request có xác thực",
+        "Bản địa hóa bằng từ điển JSON",
+        "Tích hợp REST API",
+        "Kiểm tra hết hạn JWT và yêu cầu có xác thực",
       ],
     },
     experience: {
-      eyebrow: "03 / Nhịp request-response",
+      eyebrow: "03 / Nhịp yêu cầu và phản hồi",
       title: "Giao diện dịch trạng thái hệ thống, không chỉ dịch từ ngữ.",
-      body: "Một yêu cầu đi qua phản hồi giao diện, ranh giới API trừu tượng và kết quả đã localized. Nghiên cứu dùng nhãn hư cấu, không trình bày payload production giả.",
+      body: "Một yêu cầu đi qua phản hồi giao diện, ranh giới API trừu tượng và kết quả đã được bản địa hóa. Nghiên cứu dùng nhãn hư cấu, không trình bày dữ liệu giả từ hệ thống thực tế.",
     },
     system: {
       eyebrow: "04 / Quyết định kỹ thuật",
       title: "Kiến trúc nhỏ hơn có thể là quyết định sản phẩm có chủ đích.",
-      body: "Dự án dùng localization dựa trên dictionary và API integration trực tiếp thay vì thêm framework frontend lớn hơn nhu cầu đã ghi nhận.",
+      body: "Dự án dùng bản địa hóa dựa trên từ điển và tích hợp API trực tiếp thay vì thêm một framework giao diện lớn hơn nhu cầu đã ghi nhận.",
       decisions: [
         {
           index: "D1",
-          title: "Giữ localization minh bạch",
-          body: "JSON dictionary giúp copy tiếng Anh và tiếng Việt dễ kiểm tra, dễ bảo trì ở quy mô dự án này.",
+          title: "Giữ việc bản địa hóa minh bạch",
+          body: "Từ điển JSON giúp nội dung tiếng Anh và tiếng Việt dễ kiểm tra, dễ bảo trì ở quy mô dự án này.",
         },
         {
           index: "D2",
-          title: "Xem API state là interface state",
-          body: "Tracking, quote và dashboard request cần trạng thái pending, authenticated và localized dễ hiểu.",
+          title: "Xem trạng thái API là trạng thái giao diện",
+          body: "Yêu cầu theo dõi, báo giá và bảng điều khiển cần trạng thái đang xử lý, đã xác thực và đã bản địa hóa dễ hiểu.",
         },
         {
           index: "D3",
-          title: "Chọn sự tương xứng thay vì novelty",
-          body: "Kiến trúc vanilla client giữ giải pháp phù hợp với trách nhiệm giới hạn của portal.",
+          title: "Chọn sự tương xứng thay vì chạy theo mới lạ",
+          body: "Kiến trúc JavaScript thuần giữ giải pháp phù hợp với trách nhiệm giới hạn của cổng thông tin.",
         },
       ],
     },
     outcomes: {
       eyebrow: "05 / Năng lực được thể hiện",
-      title: "Self-service tập trung, kiến trúc tương xứng.",
+      title: "Tự phục vụ tập trung, kiến trúc tương xứng.",
       qualifier:
-        "Case study thể hiện quyết định frontend và integration; kết quả về support, usage, security và performance chưa được đo độc lập.",
+        "Hồ sơ dự án thể hiện các quyết định về giao diện và tích hợp; kết quả về hỗ trợ, mức sử dụng, bảo mật và hiệu năng chưa được đo độc lập.",
       items: [
-        "Hành trình tracking và quotation song song bằng tiếng Anh và tiếng Việt.",
-        "Trạng thái request, xác thực và phản hồi dễ hiểu.",
-        "Triển khai gọn nhẹ, phù hợp với phạm vi portal có giới hạn.",
+        "Hành trình theo dõi và báo giá song song bằng tiếng Anh và tiếng Việt.",
+        "Trạng thái yêu cầu, xác thực và phản hồi dễ hiểu.",
+        "Triển khai gọn nhẹ, phù hợp với phạm vi cổng thông tin có giới hạn.",
       ],
     },
     evidenceId: "portal-localization-study",
     relatedLabel: "Quay lại dự án flagship",
-    relatedAction: "Xem hệ thống vận hành freight",
+    relatedAction: "Xem hệ thống vận hành vận tải",
     interaction: {
       kind: "sequence",
       visual: "portal",
+      signalLabels: ["EN", "VI"],
       title: "Một yêu cầu đi qua ranh giới ngôn ngữ",
       intro:
-        "Theo dõi một yêu cầu hư cấu hóa đi qua phản hồi giao diện, ranh giới API và kết quả localized.",
+        "Theo dõi một yêu cầu hư cấu hóa đi qua phản hồi giao diện, ranh giới API và kết quả đã được bản địa hóa.",
       controlLabel: "Khám phá các giai đoạn yêu cầu",
       steps: [
         {
           label: "Yêu cầu người dùng",
-          title: "Người dùng bắt đầu từ ý định tracking hoặc quotation.",
+          title: "Người dùng bắt đầu từ nhu cầu theo dõi hoặc báo giá.",
           body: "Giao diện tiếp nhận tác vụ bằng ngôn ngữ đang chọn và hiển thị rõ trạng thái kế tiếp.",
           signal: "VI / YÊU CẦU",
         },
         {
           label: "Trạng thái giao diện",
-          title: "Pending và hành vi xác thực luôn hiển thị rõ.",
-          body: "Client logic liên kết yêu cầu với session awareness mà không coi token storage là bằng chứng security hoàn chỉnh.",
+          title: "Trạng thái đang xử lý và hành vi xác thực luôn hiển thị rõ.",
+          body: "Logic phía trình duyệt liên kết yêu cầu với trạng thái phiên mà không coi việc lưu token là bằng chứng bảo mật hoàn chỉnh.",
           signal: "UI / ĐANG XỬ LÝ",
         },
         {
           label: "Ranh giới API",
-          title: "REST request đưa tác vụ qua ranh giới hệ thống.",
-          body: "Sơ đồ chỉ thể hiện quan hệ request-response chung; không chứa endpoint, credential hay payload thật.",
+          title: "Yêu cầu REST đưa tác vụ qua ranh giới hệ thống.",
+          body: "Sơ đồ chỉ thể hiện quan hệ yêu cầu và phản hồi chung; không chứa điểm cuối, thông tin xác thực hay dữ liệu tải thật.",
           signal: "REST / 200",
         },
         {
-          label: "Kết quả localized",
+          label: "Kết quả đã bản địa hóa",
           title: "Trạng thái kết quả trở lại bằng ngôn ngữ của người dùng.",
           body: "Tiếng Anh và tiếng Việt là hai cách diễn đạt song song của cùng một phản hồi hệ thống.",
           signal: "EN / RESULT",
         },
       ],
       disclaimer:
-        "Minh họa hư cấu đã làm sạch; không hiển thị shipment, quote, token, endpoint hay thông tin khách hàng thật.",
+        "Minh họa hư cấu đã làm sạch; không hiển thị lô hàng, báo giá, token, điểm cuối hay thông tin khách hàng thật.",
     },
   },
 };

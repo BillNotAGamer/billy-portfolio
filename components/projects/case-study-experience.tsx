@@ -59,9 +59,9 @@ export function CaseStudyExperience({
         <ol>
           {study.navigation.map((item, index) => (
             <li key={item.id}>
-              <a href={`#${item.id}`}>
+              <Link href={`#${item.id}`}>
                 <span aria-hidden="true">0{index + 1}</span> {item.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ol>
@@ -146,7 +146,7 @@ export function CaseStudyExperience({
             <p className="eyebrow">
               {locale === "en"
                 ? "Workflow trace / representative model"
-                : "Dấu vết workflow / mô hình đại diện"}
+                : "Dấu vết quy trình / mô hình đại diện"}
             </p>
             <h2 id="workflow-title">{content.caseStudy.workflowTitle}</h2>
             <p>{content.caseStudy.workflowIntro}</p>
@@ -180,7 +180,7 @@ export function CaseStudyExperience({
         <p>
           {locale === "en"
             ? "The client name and product media remain private. The diagrams use a public alias to explain supported relationships without reproducing production data."
-            : "Tên khách hàng và media sản phẩm vẫn được giữ riêng tư. Các sơ đồ dùng alias công khai để giải thích những mối quan hệ có cơ sở mà không tái hiện dữ liệu production."}
+            : "Tên khách hàng và hình ảnh sản phẩm vẫn được giữ riêng tư. Các sơ đồ dùng tên đại diện công khai để giải thích những mối quan hệ có cơ sở mà không tái hiện dữ liệu thực tế."}
         </p>
       </aside>
 

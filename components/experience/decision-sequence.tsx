@@ -64,11 +64,11 @@ export function DecisionSequence({ content }: { content: SequenceContent }) {
 
       <div className="decision-sequence__stage">
         <div className="decision-sequence__signal" aria-hidden="true">
-          <span>{content.visual === "portal" ? "EN" : "GUEST"}</span>
+          <span>{content.signalLabels[0]}</span>
           <i />
           <strong>{active.signal}</strong>
           <i />
-          <span>{content.visual === "portal" ? "VI" : "STAFF"}</span>
+          <span>{content.signalLabels[1]}</span>
         </div>
         <article aria-live="polite">
           <p className="eyebrow">{active.label}</p>

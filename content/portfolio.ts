@@ -169,11 +169,11 @@ const projects: Record<Locale, Project[]> = {
     {
       slug: "freight-operations",
       index: "01",
-      title: "Nền tảng Vận hành Freight",
+      title: "Nền tảng Vận hành Vận tải",
       category: "Hệ thống logistics nội bộ",
       summary:
-        "Không gian vận hành full-stack kết nối hồ sơ freight, chi phí tài chính, quyền hiển thị theo vai trò và dữ liệu sẵn sàng cho báo cáo.",
-      scope: "Giao diện sản phẩm · workflow vận hành · dữ liệu quan hệ",
+        "Không gian vận hành toàn diện kết nối hồ sơ vận tải, chi phí tài chính, quyền hiển thị theo vai trò và dữ liệu sẵn sàng cho báo cáo.",
+      scope: "Giao diện sản phẩm · quy trình vận hành · dữ liệu quan hệ",
       technologies: [
         "Next.js",
         "TypeScript",
@@ -182,9 +182,9 @@ const projects: Record<Locale, Project[]> = {
         "Better Auth",
       ],
       highlights: [
-        "Phân tách quyền Sales, Accounting và Admin",
-        "Workflow jobsheet và charge có cấu trúc",
-        "Quy tắc VAT và hồ sơ sẵn sàng cho export",
+        "Phân tách quyền kinh doanh, kế toán và quản trị",
+        "Quy trình hồ sơ công việc và chi phí có cấu trúc",
+        "Quy tắc VAT và hồ sơ sẵn sàng để xuất dữ liệu",
       ],
       evidence: "approval-pending",
       flagship: true,
@@ -193,9 +193,9 @@ const projects: Record<Locale, Project[]> = {
       slug: "hospitality-platform",
       index: "02",
       title: "Nền tảng Thương hiệu & Đặt bàn",
-      category: "Trải nghiệm công khai + back office",
+      category: "Trải nghiệm công khai + khu vực quản trị",
       summary:
-        "Nền tảng nhà hàng kết nối trình bày thương hiệu, khám phá menu, logic đặt bàn và công cụ quản trị cho nhân viên.",
+        "Nền tảng nhà hàng kết nối trình bày thương hiệu, khám phá thực đơn, logic đặt bàn và công cụ quản trị cho nhân viên.",
       scope: "Hành trình khách hàng · logic đặt bàn · vận hành nội dung",
       technologies: [
         "ASP.NET Core MVC",
@@ -206,9 +206,9 @@ const projects: Record<Locale, Project[]> = {
         "Resend",
       ],
       highlights: [
-        "Availability và blockout theo chi nhánh",
-        "Quản trị media và menu",
-        "Workflow thông báo booking",
+        "Khả năng tiếp nhận và thời gian khóa theo chi nhánh",
+        "Quản trị hình ảnh và thực đơn",
+        "Quy trình thông báo đặt bàn",
       ],
       evidence: "approval-pending",
     },
@@ -216,10 +216,10 @@ const projects: Record<Locale, Project[]> = {
       slug: "logistics-client-portal",
       index: "03",
       title: "Cổng Khách hàng Logistics Song ngữ",
-      category: "Cổng self-service gọn nhẹ",
+      category: "Cổng tự phục vụ gọn nhẹ",
       summary:
-        "Bề mặt self-service song ngữ cho tra cứu vận đơn, ước tính báo giá và luồng khách hàng có nhận biết trạng thái đăng nhập.",
-      scope: "UX song ngữ · tích hợp REST · frontend gọn nhẹ",
+        "Giao diện tự phục vụ song ngữ cho tra cứu vận đơn, ước tính báo giá và luồng khách hàng có nhận biết trạng thái đăng nhập.",
+      scope: "UX song ngữ · tích hợp REST · giao diện gọn nhẹ",
       technologies: [
         "HTML5",
         "CSS3",
@@ -230,8 +230,8 @@ const projects: Record<Locale, Project[]> = {
       ],
       highlights: [
         "Giao diện tiếng Anh và tiếng Việt",
-        "Hành trình tracking và quotation",
-        "Hành vi client theo trạng thái xác thực",
+        "Hành trình theo dõi và báo giá",
+        "Hành vi giao diện theo trạng thái xác thực",
       ],
       evidence: "approval-pending",
     },
@@ -423,16 +423,16 @@ const content: Record<Locale, PortfolioContent> = {
       eyebrow: "Lập trình viên độc lập / Tư vấn kỹ thuật",
       title: "Billy Tran",
       statement: "Giao diện có bản sắc. Hệ thống đáng tin cậy.",
-      body: "Tôi thiết kế và xây dựng sản phẩm số kết hợp giao diện giàu biểu đạt với workflow, dữ liệu và quy tắc kinh doanh phía sau.",
+      body: "Tôi thiết kế và xây dựng sản phẩm số kết hợp giao diện giàu biểu đạt với quy trình, dữ liệu và quy tắc kinh doanh phía sau.",
       viewWork: "Khám phá dự án chọn lọc",
       contact: "Bắt đầu trao đổi",
-      proposal: "Creative frontend · hệ thống doanh nghiệp",
+      proposal: "Giao diện sáng tạo · hệ thống doanh nghiệp",
     },
     work: {
       eyebrow: "Dự án chọn lọc / 01—03",
       title: "Hệ thống được kể qua những quyết định gắn kết chúng.",
       intro:
-        "Ba dự án logistics và hospitality cho thấy cách tôi chuyển ràng buộc vận hành thành trải nghiệm sản phẩm rõ ràng.",
+        "Ba dự án logistics và dịch vụ nhà hàng cho thấy cách tôi chuyển ràng buộc vận hành thành trải nghiệm sản phẩm rõ ràng.",
       viewProject: "Đọc câu chuyện hệ thống",
       allWork: "Xem danh mục dự án",
     },
@@ -453,7 +453,7 @@ const content: Record<Locale, PortfolioContent> = {
           label: "Hệ thống",
           kicker: "Cấu trúc vận hành",
           title: "Logic đứng sau từng trạng thái hiển thị.",
-          body: "Vai trò, dữ liệu quan hệ, validation và quy tắc workflow biến các màn hình rời rạc thành một hệ sản phẩm có thể bảo trì.",
+          body: "Vai trò, dữ liệu quan hệ, quy tắc kiểm tra và quy trình biến các màn hình rời rạc thành một hệ sản phẩm có thể bảo trì.",
         },
         evidence: {
           label: "Bằng chứng",
@@ -469,8 +469,8 @@ const content: Record<Locale, PortfolioContent> = {
           detail: "Quyết định và phản hồi người dùng nhìn thấy.",
         },
         workflow: {
-          label: "Workflow",
-          detail: "Trạng thái, handoff và quy tắc đưa công việc tiến lên.",
+          label: "Quy trình",
+          detail: "Trạng thái, bàn giao và quy tắc đưa công việc tiến lên.",
         },
         data: {
           label: "Dữ liệu",
@@ -482,11 +482,11 @@ const content: Record<Locale, PortfolioContent> = {
         },
       },
       fieldCaption:
-        "Mô hình không gian mang tính khái niệm—không phải sơ đồ kiến trúc production.",
+        "Mô hình không gian mang tính khái niệm—không phải sơ đồ kiến trúc thực tế.",
     },
     perspective: {
       eyebrow: "Góc nhìn kỹ thuật",
-      title: "Giao diện chỉ đáng tin khi workflow bên dưới thật sự mạch lạc.",
+      title: "Giao diện chỉ đáng tin khi quy trình bên dưới thật sự mạch lạc.",
       body: "Công việc của tôi kết nối độ chính xác ở phía người dùng với những quyết định ít hiển hiện hơn giúp hệ thống doanh nghiệp vận hành đáng tin cậy.",
       principles: [
         {
@@ -515,7 +515,7 @@ const content: Record<Locale, PortfolioContent> = {
       eyebrow: "Kênh mở / trực tiếp",
       title:
         "Bạn đang xây một sản phẩm cần cả độ rõ ràng lẫn chiều sâu vận hành?",
-      body: "Tôi đồng hành cùng khách hàng và đội ngũ trong trải nghiệm web sáng tạo, sản phẩm nhiều workflow và những quyết định kỹ thuật giúp hệ thống vận hành đáng tin cậy.",
+      body: "Tôi đồng hành cùng khách hàng và đội ngũ trong trải nghiệm web sáng tạo, sản phẩm có nhiều quy trình và những quyết định kỹ thuật giúp hệ thống vận hành đáng tin cậy.",
       email: "Gửi email cho Billy",
       sourceNote: "Liên hệ trực tiếp qua email, GitHub hoặc LinkedIn.",
     },
@@ -527,16 +527,16 @@ const content: Record<Locale, PortfolioContent> = {
       eyebrow: "Danh mục dự án / hệ thống chọn lọc",
       title: "Ba hệ thống. Ba cách đưa ra quyết định sản phẩm.",
       intro:
-        "Khám phá giao diện, workflow và lựa chọn kỹ thuật phía sau các dự án logistics và hospitality chọn lọc.",
+        "Khám phá giao diện, quy trình và lựa chọn kỹ thuật phía sau các dự án logistics và dịch vụ nhà hàng chọn lọc.",
     },
     caseStudy: {
       back: "Quay lại dự án",
-      documented: "Về case study này",
-      approvalPending: "Đang chờ duyệt danh tính và media khách hàng",
+      documented: "Về hồ sơ dự án này",
+      approvalPending: "Đang chờ duyệt danh tính và hình ảnh khách hàng",
       challenge: "Thách thức vận hành",
       responsibility: "Phạm vi đóng góp",
       technology: "Bối cảnh công nghệ",
-      workflowTitle: "Một workflow được lần theo từng hệ quả.",
+      workflowTitle: "Một quy trình được lần theo từng hệ quả.",
       workflowIntro:
         "Mô hình đại diện kết nối việc tạo bản ghi, chi tiết vận hành, tài chính, quyền truy cập và sự sẵn sàng cho báo cáo.",
       illustrative:
@@ -550,27 +550,27 @@ const content: Record<Locale, PortfolioContent> = {
         {
           label: "Chặng 02",
           title: "Chi tiết vận chuyển",
-          body: "Shipping note và chi tiết liên quan giúp việc handoff vận hành luôn rõ ràng.",
+          body: "Phiếu vận chuyển và chi tiết liên quan giúp việc bàn giao vận hành luôn rõ ràng.",
         },
         {
           label: "Chặng 03",
           title: "Bản ghi chi phí",
-          body: "Selling, buying và dữ liệu nhạy cảm với VAT được quản lý như các bản ghi có quy tắc.",
+          body: "Giá bán, giá mua và dữ liệu nhạy cảm với VAT được quản lý như các bản ghi có quy tắc.",
         },
         {
           label: "Chặng 04",
           title: "Hiển thị theo vai trò",
-          body: "Sales, Accounting và Admin có mức hiển thị và kiểm soát khác nhau.",
+          body: "Kinh doanh, kế toán và quản trị có mức hiển thị và kiểm soát khác nhau.",
         },
         {
           label: "Chặng 05",
           title: "Sẵn sàng báo cáo",
-          body: "Bản ghi nhất quán hỗ trợ review và export mà không phải tái cấu trúc mô hình.",
+          body: "Bản ghi nhất quán hỗ trợ rà soát và xuất dữ liệu mà không phải tái cấu trúc mô hình.",
         },
       ],
       nextTitle: "Bạn cần một hệ thống làm rõ trách nhiệm vận hành?",
       nextBody:
-        "Tôi có thể cùng định hình giao diện, workflow và nền tảng kỹ thuật trong một cuộc trao đổi sản phẩm thống nhất.",
+        "Tôi có thể cùng định hình giao diện, quy trình và nền tảng kỹ thuật trong một cuộc trao đổi sản phẩm thống nhất.",
       contact: "Trao đổi về dự án tương tự",
     },
   },

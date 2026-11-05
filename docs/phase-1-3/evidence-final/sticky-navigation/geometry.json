@@ -1,0 +1,137 @@
+{
+  "finding": "Element-level screenshots auto-scroll the section to the viewport edge while the real sticky navigation remains fixed; direct anchors, deliberate manual entry, history restoration, and the non-sticky mobile layout keep headings clear.",
+  "viewportDesktop": "1440x1000 CSS px",
+  "viewportMobile": "375x812 CSS px",
+  "observations": [
+    {
+      "route": "/en/work/hospitality-platform",
+      "desktop": {
+        "artifact": {
+          "scrollY": 2766,
+          "navPosition": "sticky",
+          "navTop": 0,
+          "navBottom": 57,
+          "navHeight": 57,
+          "sectionTop": -279,
+          "headingTop": -88,
+          "sectionClearsNav": false,
+          "headingClearsNav": false,
+          "hash": ""
+        },
+        "anchor": {
+          "scrollY": 2423,
+          "navPosition": "sticky",
+          "navTop": 0,
+          "navBottom": 57,
+          "navHeight": 57,
+          "sectionTop": 64,
+          "headingTop": 255,
+          "sectionClearsNav": true,
+          "headingClearsNav": true,
+          "hash": "#experience"
+        },
+        "historyForward": {
+          "scrollY": 2408,
+          "navPosition": "sticky",
+          "navTop": 0,
+          "navBottom": 57,
+          "navHeight": 57,
+          "sectionTop": 79,
+          "headingTop": 270,
+          "sectionClearsNav": true,
+          "headingClearsNav": true,
+          "hash": "#experience"
+        },
+        "manual": {
+          "scrollY": 2410,
+          "navPosition": "sticky",
+          "navTop": 0,
+          "navBottom": 57,
+          "navHeight": 57,
+          "sectionTop": 77,
+          "headingTop": 268,
+          "sectionClearsNav": true,
+          "headingClearsNav": true,
+          "hash": "#experience"
+        }
+      },
+      "mobile": {
+        "scrollY": 2730,
+        "navPosition": "relative",
+        "navTop": -1686,
+        "navBottom": -1536,
+        "navHeight": 150,
+        "sectionTop": 323,
+        "headingTop": 433,
+        "sectionClearsNav": true,
+        "headingClearsNav": true,
+        "hash": "#experience"
+      }
+    },
+    {
+      "route": "/en/work/logistics-client-portal",
+      "desktop": {
+        "artifact": {
+          "scrollY": 2747,
+          "navPosition": "sticky",
+          "navTop": 0,
+          "navBottom": 57,
+          "navHeight": 57,
+          "sectionTop": -237,
+          "headingTop": -46,
+          "sectionClearsNav": false,
+          "headingClearsNav": false,
+          "hash": ""
+        },
+        "anchor": {
+          "scrollY": 2446,
+          "navPosition": "sticky",
+          "navTop": 0,
+          "navBottom": 57,
+          "navHeight": 57,
+          "sectionTop": 64,
+          "headingTop": 255,
+          "sectionClearsNav": true,
+          "headingClearsNav": true,
+          "hash": "#experience"
+        },
+        "historyForward": {
+          "scrollY": 2431,
+          "navPosition": "sticky",
+          "navTop": 0,
+          "navBottom": 57,
+          "navHeight": 57,
+          "sectionTop": 79,
+          "headingTop": 270,
+          "sectionClearsNav": true,
+          "headingClearsNav": true,
+          "hash": "#experience"
+        },
+        "manual": {
+          "scrollY": 2433,
+          "navPosition": "sticky",
+          "navTop": 0,
+          "navBottom": 57,
+          "navHeight": 57,
+          "sectionTop": 77,
+          "headingTop": 268,
+          "sectionClearsNav": true,
+          "headingClearsNav": true,
+          "hash": "#experience"
+        }
+      },
+      "mobile": {
+        "scrollY": 2829,
+        "navPosition": "relative",
+        "navTop": -1811,
+        "navBottom": -1661,
+        "navHeight": 150,
+        "sectionTop": 356,
+        "headingTop": 465,
+        "sectionClearsNav": true,
+        "headingClearsNav": true,
+        "hash": "#experience"
+      }
+    }
+  ]
+}

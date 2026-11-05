@@ -18,15 +18,15 @@ function ProjectPlate({
   const captions: Record<Project["slug"], Record<Locale, string>> = {
     "freight-operations": {
       en: "Conceptual map of a freight record path.",
-      vi: "Sơ đồ khái niệm về luồng hồ sơ freight.",
+      vi: "Sơ đồ khái niệm về luồng hồ sơ vận tải.",
     },
     "hospitality-platform": {
       en: "Conceptual study of the guest-to-staff relationship.",
-      vi: "Nghiên cứu khái niệm về mối quan hệ giữa khách và staff.",
+      vi: "Nghiên cứu khái niệm về mối quan hệ giữa khách và nhân viên.",
     },
     "logistics-client-portal": {
       en: "Fictionalized study of a bilingual request and response.",
-      vi: "Nghiên cứu hư cấu hóa về request và response song ngữ.",
+      vi: "Nghiên cứu hư cấu hóa về yêu cầu và phản hồi song ngữ.",
     },
   };
   const caption = captions[project.slug][locale];
