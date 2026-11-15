@@ -100,7 +100,7 @@ Stop and escalate when:
 - a request conflicts with an `APPROVED` decision or security boundary;
 - existing tested behavior would be removed without an accepted migration;
 - an applicable creative reference is missing, inaccessible, or fails integrity verification;
-- a dependency/provider/schema choice is still `OPEN`;
+- an agent would install, configure, implement, or finalize an unapproved dependency/provider/schema choice that is still `OPEN`; analysis and proposals during specification work are permitted;
 - task scope would require deployment, secrets, destructive Git, private media exposure, or concurrent worktree editing;
 - verification cannot be performed safely.
 

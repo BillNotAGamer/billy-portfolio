@@ -70,13 +70,12 @@ Phase 1 ends with accepted contracts and decision-log updates, not with a CMS ro
 
 ## 4. Later-phase outline
 
-| Phase | Directional scope                                                 | Entry condition                                                                        |
-| ----- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| 2     | Persistence/admin foundation in isolation                         | Accepted ERD, auth, publication, and media contracts; provider decisions approved.     |
-| 3     | Baseline content migration and public projection parity           | Admin/publishing negative tests pass; migration fixtures reviewed.                     |
-| 4     | Museum shell and one approved creative vertical slice             | Reference assets and prototype contract accepted.                                      |
-| 5     | Remaining exhibits, collections, exhibitions, profile/credentials | One slice passes creative/engineering/accessibility/performance gates.                 |
-| 6     | Release hardening and launch decision                             | Security review, content/media approvals, browser/performance evidence, rollback plan. |
+| Phase      | Directional scope                                | Entry condition                                                                                                                  |
+| ---------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| 2A         | Creative feasibility prototype                   | Approved 1C data contract and 1D creative contract.                                                                              |
+| 2B         | Backend publishing vertical slice                | Approved 1A/1B contracts and the SAME 1C contract used by 2A; hosting/runtime constraints established before provider selection. |
+| 3          | Integration                                      | 2A and 2B pass shared data, parity and security gates.                                                                           |
+| Subsequent | Remaining functionality and production hardening | Creative, security, accessibility, performance and operating gates accepted.                                                     |
 
 Later phases are not authorized by this roadmap.
 

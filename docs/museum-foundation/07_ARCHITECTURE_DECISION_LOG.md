@@ -15,6 +15,8 @@ Last reviewed: 2026-11-15
 
 Agents may add proposals and evidence. Only an authorized owner/architecture acceptance may promote a technical proposal to `APPROVED`.
 
+OPEN choices permit analysis and proposals during specification, not installation, configuration, implementation or final selection. Establish production hosting/runtime constraints before selecting providers. Phase 1A proposals are recorded in `docs/museum-architecture/phase-1a/06_DECISION_REGISTER.md`.
+
 ## Decision register
 
 | ID             | Status     | Decision                                                                                     | Rationale/evidence                                                                         | Consequence / next validation                                                                   |

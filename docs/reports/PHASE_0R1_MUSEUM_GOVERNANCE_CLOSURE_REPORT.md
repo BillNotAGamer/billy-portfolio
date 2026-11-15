@@ -80,7 +80,7 @@ Repository concept references are under `docs/museum-foundation/references/visua
 | Eclipse                | `02_eclipse_architectural_transition.png` | 1,941,365 | `b4464ba67f38b697ba204effab5517fb2ad88fc8232ecc1c38cc062508ceb355` |
 | Shadow Gallery         | `03_shadow_gallery.png`                   | 2,220,577 | `2ec229bb446b364be4e9974482bfc732df14c30556b30430646178f93ce67717` |
 | Freight Unfold         | `04_freight_unfold.png`                   | 2,026,638 | `06396954d6d06fd1b58612ccb5488ee3502a196ad061c52f0bcc3754c715ad22` |
-| The Maker / Commission | `05_the_maker_commission.png`             | 2,525,591 | `02e2352359ae60677b416d83a505537fccfb08e2503125d74ceaac7f273dab96` |
+| The Maker / Commission | `05_the_maker_commission.png`             | 2,526,591 | `02e2352359ae60677b416d83a505537fccfb08e2503125d74ceaac7f273dab96` |
 
 These files are owner-approved art-direction targets, not application screenshots, implementation-ready geometry, verified UI copy, logos, client facts, or performance evidence. The rendered likeness and signature in The Maker / Commission image are non-authoritative.
 
