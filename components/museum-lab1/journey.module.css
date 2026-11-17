@@ -1,0 +1,251 @@
+﻿.lab {
+  background: #e8dfce;
+  color: #282720;
+  font-family: var(--font-be-vietnam-pro), sans-serif;
+  overflow: clip;
+  position: relative;
+}
+.header {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 30px 4%;
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  border-bottom: 1px solid #51493633;
+}
+.header > a:first-child {
+  margin-right: auto;
+  letter-spacing: 0.18em;
+  font-size: 20px;
+}
+.header span {
+  font: 9px monospace;
+  letter-spacing: 0.16em;
+  display: inline-block;
+  max-width: 150px;
+  padding-left: 20px;
+}
+.lab a {
+  color: inherit;
+  text-decoration: none;
+}
+.lab a:focus-visible,
+.lab button:focus-visible {
+  outline: 3px solid #943f2c;
+  outline-offset: 7px;
+}
+.skip {
+  position: absolute;
+  top: -100px;
+  left: 30px;
+  z-index: 20;
+  padding: 15px;
+  background: #fff;
+}
+.skip:focus {
+  top: 15px;
+}
+.scrollRoot {
+  position: relative;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  pointer-events: none;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+.canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fallback {
+  position: absolute;
+  right: 6%;
+  top: 40%;
+  max-width: 32%;
+  padding: 40px 24px;
+  border-left: 1px solid #716244;
+  font:
+    italic 30px var(--font-newsreader),
+    serif;
+}
+.beat {
+  min-height: 125svh;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 100px 5%;
+}
+.copy {
+  width: min(440px, 37vw);
+  padding: 25px 22px 25px 0;
+  text-shadow: 0 1px 16px #e8dfce88;
+}
+.kicker {
+  font: 10px monospace !important;
+  letter-spacing: 0.18em;
+  margin-bottom: 30px !important;
+}
+.copy h1,
+.copy h2 {
+  font:
+    400 clamp(64px, 6.4vw, 112px)/0.94 var(--font-newsreader),
+    serif;
+  letter-spacing: -0.055em;
+  margin: 0 0 28px;
+}
+.copy em {
+  font-weight: 400;
+}
+.copy p {
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 340px;
+  margin-bottom: 26px;
+}
+.copy > a,
+.copy button {
+  font: 11px monospace;
+  letter-spacing: 0.06em;
+  border: 1px solid #51493680;
+  padding: 16px 20px;
+  display: inline-block;
+  background: #e8dfcede;
+  color: #282720;
+  cursor: pointer;
+}
+.copy button:hover,
+.copy > a:hover {
+  background: #302e29;
+  color: #fff4df;
+}
+.notes {
+  background: #eee5d5ee;
+  padding: 18px;
+  margin-top: 18px;
+  border-left: 2px solid #943f2c;
+}
+.notes h3 {
+  font:
+    26px var(--font-newsreader),
+    serif;
+  margin: 0 0 10px;
+}
+.notes p {
+  font-size: 12px;
+}
+.notes a {
+  font-size: 12px;
+  text-decoration: underline;
+}
+.navigation {
+  position: fixed;
+  bottom: 28px;
+  left: 5%;
+  display: flex;
+  gap: 20px;
+  z-index: 8;
+  background: #eee5d5eb;
+  padding: 14px 22px;
+  border: 1px solid #54493640;
+  font: 11px monospace;
+}
+.navigation a {
+  padding: 5px;
+}
+.navigation span {
+  margin-left: 7px;
+}
+.footer {
+  position: relative;
+  z-index: 2;
+  padding: 40px 5% 95px;
+  font: 10px monospace;
+  letter-spacing: 0.12em;
+  background: #e8dfce;
+}
+.beat:target .kicker {
+  color: #7b3526;
+}
+@media (max-width: 800px) {
+  .header {
+    padding: 22px 6%;
+    font-size: 12px;
+    gap: 20px;
+  }
+  .header span {
+    display: none;
+  }
+  .header > a:first-child {
+    font-size: 18px;
+  }
+  .beat {
+    align-items: flex-start;
+    padding: 130px 7% 85px;
+    min-height: 125svh;
+  }
+  .copy {
+    width: 85%;
+    padding: 22px;
+    background: linear-gradient(110deg, #eee5d5ed, #eee5d5a0 80%, transparent);
+  }
+  .copy h1,
+  .copy h2 {
+    font-size: 66px;
+  }
+  .copy p {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .navigation {
+    bottom: 18px;
+    left: 7%;
+    right: 7%;
+    justify-content: space-between;
+    padding: 10px 14px;
+    gap: 5px;
+  }
+  .navigation span {
+    font-size: 10px;
+  }
+  .fallback {
+    top: 62%;
+    right: 10%;
+    font-size: 20px;
+    max-width: 60%;
+  }
+  .copy h1 {
+    font-size: 72px;
+  }
+  .footer {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab {
+    scroll-behavior: auto;
+  }
+}
+
+/* LAB1 correction: retain text contrast as the WebGL background changes. */
+.copy {
+  background: #eee5d5f0;
+  padding: 28px;
+  text-shadow: none;
+  border-left: 1px solid #71624455;
+}
+.header {
+  background: #e8dfceeb;
+}
