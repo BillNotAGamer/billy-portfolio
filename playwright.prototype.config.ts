@@ -1,0 +1,14 @@
+import { defineConfig, devices } from "@playwright/test";
+
+export default defineConfig({
+  testDir: "./tests/e2e",
+  workers: 1,
+  retries: 0,
+  reporter: [["list"]],
+  use: {
+    ...devices["Desktop Chrome"],
+    channel: "chrome",
+    baseURL: "http://127.0.0.1:3210",
+    trace: "retain-on-failure",
+  },
+});

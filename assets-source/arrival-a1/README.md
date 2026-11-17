@@ -1,0 +1,7 @@
+# Original A1 painted atlas — version a1-1
+
+Authored by OpenAI Codex for Billy Museum, 2026-11-16. No external texture/model, portrait, confidential media or concept pixels used. `paint-regions.json` is the source artwork: finite explicitly positioned washes, tooling strokes, pores and regional masks, not randomized noise. `compose.py` composites those sources offline with existing Python3.12.3/Pillow11.2.1/NumPy2.2.4. Run from the repository root; no application runtime executes this compositor.
+
+Sources/project: JSON, compositor and channel proof sheet here. Derivatives: six512² PNGs in `public/prototype-assets/arrival-a1/`. Preserve reviewed derivatives before regeneration. Albedo sRGB; roughness/normal/AO non-color. Normal convention tangent-space RGB, Y derived for the local XY mapping. Roughness and AO are independently authored channels. AO is an artistic contact mask, not a mesh bake. Regional edge mask is retained for review but not loaded. Runtime bronze map affects only two existing contact fins. UVs normalize the existing wing's local XY extent; no tiling, seam-aware unwrap or new GLB.
+
+No Blender or desktop texture-authoring application was located in the checked environment. Installed Three GLTFLoader is available but unused. This workflow establishes offline atlas authoring/loading only; **premium fidelity NOT VALIDATED**. Do not mistake these derivatives for professional scanned/PBR or baked 3D assets. Refer to the A1 report and raw browser comparison before any reuse/expansion.

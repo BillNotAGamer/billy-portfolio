@@ -1,0 +1,28 @@
+{
+  "version": "a1-1",
+  "description": "Original hand-positioned ivory mineral washes and tooling strokes. Coordinates are on a non-tiling 512px atlas. AO is an artistic contact mask, not ray-baked lighting.",
+  "washes": [
+    [34, 42, 285, 218, 8],
+    [216, 166, 479, 410, -6],
+    [54, 338, 244, 490, 5]
+  ],
+  "strokes": [
+    [40, 95, 224, 87, 2],
+    [80, 210, 322, 201, 1],
+    [251, 285, 453, 277, 2],
+    [52, 422, 204, 413, 1],
+    [333, 84, 465, 79, 1]
+  ],
+  "pores": [
+    [53, 83, 2],
+    [178, 141, 1],
+    [331, 99, 2],
+    [402, 172, 1],
+    [121, 310, 2],
+    [290, 344, 1],
+    [455, 398, 2],
+    [73, 468, 1]
+  ],
+  "edgeWidth": 7,
+  "notch": [210, 160, 470, 178]
+}
