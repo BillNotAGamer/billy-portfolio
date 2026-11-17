@@ -1,0 +1,58 @@
+[
+  {
+    "file": "00_four_frame_storyboard.jpg",
+    "source": "F:\\Coding\\Web development\\Personal Portfolio\\billy-portfolio-museum-2a\\docs\\art-direction\\the-light-court\\v1\\00_four_frame_storyboard.jpg",
+    "accessible_path": "F:\\Coding\\Web development\\Personal Portfolio\\_billy_museum_checkpoints\\RC1_20261117_213642\\active-art\\light-court-v1\\00_four_frame_storyboard.jpg",
+    "sha256": "4f2594174bd15642c4812369c43504814d88201e1bb5da15bd7dbe0a98c48753",
+    "status": "REFERENCE METADATA"
+  },
+  {
+    "file": "01_exterior_arrival_APPROVED.png",
+    "source": "F:\\Coding\\Web development\\Personal Portfolio\\billy-portfolio-museum-2a\\docs\\art-direction\\the-light-court\\v1\\01_exterior_arrival_APPROVED.png",
+    "accessible_path": "F:\\Coding\\Web development\\Personal Portfolio\\_billy_museum_checkpoints\\RC1_20261117_213642\\active-art\\light-court-v1\\01_exterior_arrival_APPROVED.png",
+    "sha256": "fcd0b81a64e92a9742964aa06ff662f37ff9fc855dbdcedb21fa6b55f203ccb6",
+    "status": "APPROVED ART ONLY"
+  },
+  {
+    "file": "02_courtyard_approach_PROPOSED.png",
+    "source": "F:\\Coding\\Web development\\Personal Portfolio\\billy-portfolio-museum-2a\\docs\\art-direction\\the-light-court\\v1\\02_courtyard_approach_PROPOSED.png",
+    "accessible_path": "F:\\Coding\\Web development\\Personal Portfolio\\_billy_museum_checkpoints\\RC1_20261117_213642\\active-art\\light-court-v1\\02_courtyard_approach_PROPOSED.png",
+    "sha256": "046e1fc6205dc2e6c2e84172f390c1023cfa3e88175156635cf46cd06d85cbbe",
+    "status": "PROPOSED ART"
+  },
+  {
+    "file": "03_eclipse_threshold_PROPOSED.png",
+    "source": "F:\\Coding\\Web development\\Personal Portfolio\\billy-portfolio-museum-2a\\docs\\art-direction\\the-light-court\\v1\\03_eclipse_threshold_PROPOSED.png",
+    "accessible_path": "F:\\Coding\\Web development\\Personal Portfolio\\_billy_museum_checkpoints\\RC1_20261117_213642\\active-art\\light-court-v1\\03_eclipse_threshold_PROPOSED.png",
+    "sha256": "50811aa0e4357bf1c507af9176802f411d16ffb662a5936d93b6497d434101e1",
+    "status": "PROPOSED ART"
+  },
+  {
+    "file": "04_gallery_reveal_PROPOSED.png",
+    "source": "F:\\Coding\\Web development\\Personal Portfolio\\billy-portfolio-museum-2a\\docs\\art-direction\\the-light-court\\v1\\04_gallery_reveal_PROPOSED.png",
+    "accessible_path": "F:\\Coding\\Web development\\Personal Portfolio\\_billy_museum_checkpoints\\RC1_20261117_213642\\active-art\\light-court-v1\\04_gallery_reveal_PROPOSED.png",
+    "sha256": "4c0724099d6b6f0234c208daad6f0bedae07874802dee3bf87a3f35cf8380b8a",
+    "status": "PROPOSED ART"
+  },
+  {
+    "file": "README.md",
+    "source": "F:\\Coding\\Web development\\Personal Portfolio\\billy-portfolio-museum-2a\\docs\\art-direction\\the-light-court\\v1\\README.md",
+    "accessible_path": "F:\\Coding\\Web development\\Personal Portfolio\\_billy_museum_checkpoints\\RC1_20261117_213642\\active-art\\light-court-v1\\README.md",
+    "sha256": "28a893cb4fb7876a0ce3a41511091c2c95e44f5db4f6deb38b999c5a0de59bf2",
+    "status": "REFERENCE METADATA"
+  },
+  {
+    "file": "SCENE_CONTINUITY_CONTRACT.md",
+    "source": "F:\\Coding\\Web development\\Personal Portfolio\\billy-portfolio-museum-2a\\docs\\art-direction\\the-light-court\\v1\\SCENE_CONTINUITY_CONTRACT.md",
+    "accessible_path": "F:\\Coding\\Web development\\Personal Portfolio\\_billy_museum_checkpoints\\RC1_20261117_213642\\active-art\\light-court-v1\\SCENE_CONTINUITY_CONTRACT.md",
+    "sha256": "597ad66dd34ddd8577c260e5ae624d37d63bb47da8edf72ddb47018e6c519802",
+    "status": "REFERENCE METADATA"
+  },
+  {
+    "file": "MANIFEST_SHA256.json",
+    "source": "F:\\Coding\\Web development\\Personal Portfolio\\billy-portfolio-museum-2a\\docs\\art-direction\\the-light-court\\v1\\MANIFEST_SHA256.json",
+    "accessible_path": "F:\\Coding\\Web development\\Personal Portfolio\\_billy_museum_checkpoints\\RC1_20261117_213642\\active-art\\light-court-v1\\MANIFEST_SHA256.json",
+    "sha256": "ed4fe15bd910122848b6683e7e11fe227094d6962b1ce1c8a0328d9199561c2e",
+    "status": "REFERENCE METADATA"
+  }
+]

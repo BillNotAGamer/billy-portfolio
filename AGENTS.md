@@ -10,6 +10,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Billy Museum repository rules
 
+Read `docs/ACTIVE_PROJECT_CONTEXT.md` first for the current owner direction and worktree boundaries. Historical reports are supporting evidence, not current implementation authorities.
+
 ## Mission and authority
 
 - Build **Billy — The Museum of Built Worlds** as an immersive museum, a truthful professional archive, and a private, secure content-managed product.

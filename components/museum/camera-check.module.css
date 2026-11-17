@@ -1,0 +1,87 @@
+.main {
+  max-width: 80rem;
+  margin: auto;
+  padding: 2rem;
+  color: #24231e;
+  background: #f4efe5;
+}
+.main h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.1;
+}
+.main p {
+  max-width: 44rem;
+  line-height: 1.7;
+}
+.main a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.main nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-block: 1rem;
+}
+.main :focus-visible {
+  outline: 3px solid #7f3526;
+  outline-offset: 4px;
+}
+.main button {
+  padding: 0.6rem 1rem;
+  border: 1px solid;
+  cursor: pointer;
+}
+.stage {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+}
+.preview {
+  position: sticky;
+  top: 1rem;
+  height: fit-content;
+  min-width: 0;
+}
+.canvas {
+  height: 55vh;
+  min-height: 12rem;
+  background: #e8dfce;
+}
+.canvas canvas {
+  display: block;
+  max-width: 100%;
+}
+.steps {
+  min-width: 0;
+}
+.steps section {
+  min-height: 80vh;
+  padding-block: 2rem;
+  scroll-margin-top: 2rem;
+}
+@media (max-width: 800px) {
+  .main {
+    padding: 1rem;
+  }
+  .stage {
+    display: block;
+  }
+  .preview {
+    top: 0;
+    background: #f4efe5;
+    z-index: 1;
+    padding-bottom: 0.5rem;
+  }
+  .canvas {
+    height: 30vh;
+  }
+  .steps section {
+    scroll-margin-top: 50vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .main {
+    scroll-behavior: auto;
+  }
+}
