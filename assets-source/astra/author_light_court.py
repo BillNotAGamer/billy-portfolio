@@ -120,6 +120,9 @@ def leaf_atlas(n=512, count=15, seed=4):
     img.filepath_raw = str(SRC / "light-court-leaves.png")
     img.file_format = "PNG"
     img.save()
+    # Portable link: the open file (museum.blend) and the saved light-court.blend both live in SRC,
+    # so a blend-relative path resolves on any checkout.
+    img.filepath = "//" + "light-court-leaves.png"
     return img
 
 

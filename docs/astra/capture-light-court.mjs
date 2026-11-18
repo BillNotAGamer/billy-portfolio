@@ -25,6 +25,14 @@ const SHOTS = {
   "diag-low": { p: 0, view: [-2, 1.7, 46, 9, 12, 14], hideUi: true },
   mobile: { p: 0, mobile: true },
   "mobile-vi": { p: 0, mobile: true, locale: "vi" },
+  "mobile-clean": { p: 0, mobile: true, hideUi: true },
+  "mobile-mid": { p: 0.065, mobile: true },
+  "mobile-approach": { p: 0.13, mobile: true },
+  "mobile-entrance": { p: 0.2, mobile: true },
+  "mobile-eclipse": { p: 0.36, mobile: true },
+  "mobile-gallery": { p: 0.47, mobile: true },
+  "mobile-360": { p: 0, mobile: [360, 800] },
+  "mobile-360-vi": { p: 0, mobile: [360, 800], locale: "vi" },
   eclipse: { p: 0.36 },
   gallery: { p: 0.47 },
   freight: { p: 0.6 },
@@ -39,7 +47,9 @@ for (const name of asked.length ? asked : ["hero"]) {
   const context = await browser.newContext(
     shot.mobile
       ? {
-          viewport: { width: 390, height: 844 },
+          viewport: Array.isArray(shot.mobile)
+            ? { width: shot.mobile[0], height: shot.mobile[1] }
+            : { width: 390, height: 844 },
           deviceScaleFactor: 2,
           isMobile: true,
           hasTouch: true,
@@ -51,7 +61,12 @@ for (const name of asked.length ? asked : ["hero"]) {
   page.on("console", (m) => {
     if (m.type() === "error") report.errors.push(name + ": " + m.text());
   });
-  const query = shot.view ? "?lcview=" + shot.view.join(",") : "";
+  const view = process.env.LC_VIEW?.split(",").map(Number) ?? shot.view;
+  const query = view
+    ? "?lcview=" +
+      view.join(",") +
+      (process.env.LC_FOV ? "&lcfov=" + process.env.LC_FOV : "")
+    : "";
   await page.goto(base + "/" + (shot.locale ?? "en") + "/museum" + query);
   await page.waitForSelector('[data-state="ready"]', { timeout: 90000 });
   await page.addStyleTag({ content: "nextjs-portal{display:none!important}" });

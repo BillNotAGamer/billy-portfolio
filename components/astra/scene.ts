@@ -12,7 +12,11 @@ export type Handle = {
   interact: (i: number, on: boolean) => void;
   dispose: () => void;
 };
-const { positions, targets, stops } = journey;
+const { positions, targets, stops, portrait } = journey;
+// Narrow viewports use their own opening keys (journey.portrait) and rejoin the shared path after them.
+const isPortrait = () => innerWidth < portrait.maxWidth;
+const key = (list: number[][], own: number[][], i: number) =>
+  isPortrait() && i < own.length ? own[i] : list[i];
 const ASSET = "/museum/astra/light-court.glb";
 const LIGHTMAP = "/museum/astra/" + court.lightmap.file;
 
@@ -243,6 +247,10 @@ export async function mount(
     ?.split(",")
     .map(Number);
   const fixed = view?.length === 6 && view.every(Number.isFinite) ? view : null;
+  // Diagnostic lens override for the debug camera only (?lcview=...&lcfov=...).
+  const lens = fixed
+    ? Number(new URLSearchParams(location.search).get("lcfov"))
+    : 0;
   const renderer = new T.WebGLRenderer({ canvas, context: gl });
   renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -708,13 +716,13 @@ export async function mount(
     composer.setPixelRatio(ratio);
     composer.setSize(host.clientWidth, host.clientHeight);
     camera.aspect = host.clientWidth / host.clientHeight;
-    camera.fov = innerWidth < 800 ? 58 : 48;
+    camera.fov = lens > 0 ? lens : isPortrait() ? portrait.fov : 48;
     if (fixed) camera.clearViewOffset();
     else
       camera.setViewOffset(
         host.clientWidth,
         host.clientHeight,
-        -host.clientWidth * (innerWidth < 800 ? 0 : 0.16),
+        -host.clientWidth * (isPortrait() ? 0 : 0.16),
         0,
         host.clientWidth,
         host.clientHeight,
@@ -727,19 +735,19 @@ export async function mount(
     while (k < stops.length - 2 && p > stops[k + 1]) k++;
     let t = T.MathUtils.clamp((p - stops[k]) / (stops[k + 1] - stops[k]), 0, 1);
     t = t * t * (3 - 2 * t);
-    a.fromArray(positions[k]);
-    b.fromArray(positions[k + 1]);
+    a.fromArray(key(positions, portrait.positions, k));
+    b.fromArray(key(positions, portrait.positions, k + 1));
     camera.position.lerpVectors(a, b, t);
-    a.fromArray(targets[k]);
-    b.fromArray(targets[k + 1]);
+    a.fromArray(key(targets, portrait.targets, k));
+    b.fromArray(key(targets, portrait.targets, k + 1));
     look.lerpVectors(a, b, t);
-    if (innerWidth < 800 && p < 0.25) {
-      // Portrait framing: step back and aim at the bridge and canopy.
-      const w = 1 - p / 0.25;
-      camera.position.x += 5 * w;
-      camera.position.z += 12 * w;
-      look.x -= 3 * w;
-      look.y += 3 * w;
+    if (isPortrait() && !fixed) {
+      const f = (i: number) => portrait.fovs[i] ?? portrait.fov;
+      const fov = T.MathUtils.lerp(f(k), f(k + 1), t);
+      if (Math.abs(camera.fov - fov) > 1e-4) {
+        camera.fov = fov;
+        camera.updateProjectionMatrix();
+      }
     }
     if (fixed) {
       camera.position.set(fixed[0], fixed[1], fixed[2]);

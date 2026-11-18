@@ -24,5 +24,19 @@
     [-7, 3, -52],
     [0, 2, -67]
   ],
-  "stops": [0, 0.13, 0.25, 0.36, 0.47, 0.6, 0.72, 0.84, 1]
+  "stops": [0, 0.13, 0.25, 0.36, 0.47, 0.6, 0.72, 0.84, 1],
+  "portrait": {
+    "note": "Viewports narrower than maxWidth use these opening keys (0..n-1) with per-key vertical FOVs, then rejoin the shared keys at key n with the base FOV. Desktop keys are unchanged.",
+    "maxWidth": 800,
+    "fov": 58,
+    "fovs": [66, 62],
+    "positions": [
+      [-2, 1.7, 68],
+      [-4.6, 2.4, 32.8]
+    ],
+    "targets": [
+      [11.5, 9, 10],
+      [-0.4, 7.9, 0]
+    ]
+  }
 }

@@ -317,6 +317,35 @@
   }
 }
 
+/* Mobile arrival: architecture holds the upper frame, a compact title block sits on the dark court below. */
+@media (max-width: 799px) {
+  .journey[data-state="ready"][data-beat="0"] .shade {
+    background: linear-gradient(
+      0deg,
+      rgba(10, 19, 17, 0.94),
+      rgba(10, 19, 17, 0.72) 26%,
+      transparent 50%
+    );
+  }
+  .journey[data-state="ready"][data-beat="0"] .editorial {
+    bottom: 72px;
+  }
+  .journey[data-state="ready"][data-beat="0"] .eyebrow {
+    margin-bottom: 10px;
+  }
+  .journey[data-state="ready"][data-beat="0"] .billy {
+    font-size: clamp(68px, 21vw, 100px);
+  }
+  .journey[data-state="ready"][data-beat="0"] h2 {
+    font-size: 23px;
+    margin: 10px 0 8px;
+  }
+  .journey[data-state="ready"][data-beat="0"] .editorial button {
+    margin-top: 16px;
+    padding: 14px 20px;
+  }
+}
+
 .skip {
   position: fixed;
   z-index: 20;
