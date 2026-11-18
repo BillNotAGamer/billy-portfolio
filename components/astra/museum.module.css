@@ -295,6 +295,28 @@
   text-decoration: none;
 }
 
+/* Arrival in daylight: ink on warm light, as in the approved Light Court frame. */
+@media (min-width: 800px) {
+  .journey[data-state="ready"][data-beat="0"] .header > a,
+  .journey[data-state="ready"][data-beat="0"] .editorial {
+    color: #1c1915;
+  }
+  .journey[data-state="ready"][data-beat="0"] .shade {
+    background:
+      linear-gradient(0deg, rgba(24, 18, 12, 0.5), transparent 13%),
+      linear-gradient(
+        90deg,
+        rgba(247, 234, 214, 0.66),
+        rgba(247, 234, 214, 0.3) 28%,
+        transparent 50%
+      );
+  }
+  .journey[data-state="ready"][data-beat="0"] .editorial button {
+    background: #1c1915;
+    color: #f5eddc;
+  }
+}
+
 .skip {
   position: fixed;
   z-index: 20;

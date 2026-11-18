@@ -1,7 +1,7 @@
 import { chromium, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdir, writeFile } from "node:fs/promises";
-const out = "docs/astra/evidence/claude-recovery";
+const out = process.env.LC_OUT ?? "docs/astra/evidence/claude-recovery";
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome" });
 const result = {
@@ -238,7 +238,7 @@ for (const locale of ["en", "vi"]) {
 }
 {
   const { c, p } = await page();
-  await p.route("**/museum/astra/museum.glb", (r) =>
+  await p.route("**/museum/astra/light-court.glb", (r) =>
     r.fulfill({ status: 503, body: "unavailable" }),
   );
   await check("asset-failure-cleanup", async () => {

@@ -1,14 +1,230 @@
 import * as T from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { Sky } from "three/examples/jsm/objects/Sky.js";
+import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
+import journey from "@/assets-source/astra/journey.json";
+import court from "@/assets-source/astra/light-court.json";
 export type Handle = {
   seek: (p: number) => void;
   interact: (i: number, on: boolean) => void;
   dispose: () => void;
 };
-import journey from "@/assets-source/astra/journey.json";
 const { positions, targets, stops } = journey;
+const ASSET = "/museum/astra/light-court.glb";
+const LIGHTMAP = "/museum/astra/" + court.lightmap.file;
+
+// Original tileable mineral detail: R veining, G pores, B grain. Generated, not downloaded.
+function mineralDetail() {
+  const n = 512,
+    data = new Uint8Array(n * n * 4);
+  let seed = 90317;
+  const rand = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const lattice = (w: number, h: number) => {
+    const g = new Float32Array(w * h);
+    for (let i = 0; i < g.length; i++) g[i] = rand();
+    return { g, w, h };
+  };
+  const sample = (l: ReturnType<typeof lattice>, u: number, v: number) => {
+    const x = u * l.w,
+      y = v * l.h,
+      x0 = Math.floor(x),
+      y0 = Math.floor(y);
+    let fx = x - x0,
+      fy = y - y0;
+    fx = fx * fx * (3 - 2 * fx);
+    fy = fy * fy * (3 - 2 * fy);
+    const at = (i: number, j: number) => l.g[(j % l.h) * l.w + (i % l.w)];
+    const a = at(x0, y0) + (at(x0 + 1, y0) - at(x0, y0)) * fx,
+      b = at(x0, y0 + 1) + (at(x0 + 1, y0 + 1) - at(x0, y0 + 1)) * fx;
+    return a + (b - a) * fy;
+  };
+  const veinA = lattice(3, 40),
+    veinB = lattice(7, 110),
+    cloud = lattice(5, 5),
+    warp = lattice(6, 6),
+    pore = lattice(70, 190);
+  for (let j = 0; j < n; j++)
+    for (let i = 0; i < n; i++) {
+      const u = i / n,
+        v = j / n,
+        w = (sample(warp, u, v) - 0.5) * 0.05;
+      const tone =
+        0.5 * sample(veinA, u, v + w) +
+        0.3 * sample(veinB, u, v + w * 0.6) +
+        0.2 * sample(cloud, u, v);
+      const p = sample(pore, u, v + w);
+      const k = (j * n + i) * 4;
+      data[k] = Math.max(0, Math.min(255, (tone - 0.5) * 2.2 * 255 + 128));
+      data[k + 1] = Math.max(0, Math.min(255, (p - 0.8) * 9 * 255));
+      data[k + 2] = 96 + rand() * 159;
+      data[k + 3] = 255;
+    }
+  const t = new T.DataTexture(data, n, n, T.RGBAFormat);
+  t.wrapS = t.wrapT = T.RepeatWrapping;
+  t.magFilter = T.LinearFilter;
+  t.minFilter = T.LinearMipmapLinearFilter;
+  t.generateMipmaps = true;
+  t.needsUpdate = true;
+  return t;
+}
+
+const MINERAL_PARS = /* glsl */ `
+uniform sampler2D lcDetail;
+uniform vec4 lcWall;  // panel width, panel height, bump metres, pore strength
+uniform vec4 lcFloor; // paver width, paver depth, bond, joint strength
+uniform vec4 lcLook;  // vein contrast, tone spread, gloss from veins, detail scale
+varying vec3 vLcPos;
+varying vec3 vLcNrm;
+float lcHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+vec4 lcPlane(vec2 p, vec2 size, float bond, out float tone) {
+  vec2 q = p / size;
+  float row = floor(q.y);
+  q.x += bond * (0.5 * mod(row, 2.0) + lcHash(vec2(row, 7.0)) * 0.37);
+  vec2 id = floor(q), f = fract(q);
+  vec2 dd = min(f, 1.0 - f) * size;
+  float d = min(dd.x, dd.y);
+  float aa = fwidth(d) + 1e-4;
+  float line = (1.0 - smoothstep(0.005, 0.005 + aa, d)) * clamp(0.014 / aa, 0.0, 1.0);
+  tone = lcHash(id);
+  vec4 t = texture2D(lcDetail, p * lcLook.w + vec2(tone * 13.7, tone * 5.3));
+  return vec4(t.rgb, line);
+}
+`;
+const MINERAL_MAP = /* glsl */ `
+vec3 lcN = normalize(vLcNrm);
+vec3 lcW = pow(abs(lcN), vec3(8.0));
+lcW /= lcW.x + lcW.y + lcW.z;
+float lcTx, lcTy, lcTz;
+vec4 lcSx = lcPlane(vLcPos.zy, lcWall.xy, 1.0, lcTx);
+vec4 lcSz = lcPlane(vLcPos.xy, lcWall.xy, 1.0, lcTz);
+vec4 lcSy = lcPlane(vLcPos.xz, lcFloor.xy, lcFloor.z, lcTy);
+vec4 lcS = lcSx * lcW.x + lcSy * lcW.y + lcSz * lcW.z;
+float lcTone = lcTx * lcW.x + lcTy * lcW.y + lcTz * lcW.z;
+float lcMacro = texture2D(lcDetail, vLcPos.xz * 0.023 + vLcPos.y * 0.031).r;
+float lcJoint = lcS.a * lcFloor.w;
+vec3 lcCol = diffuseColor.rgb;
+lcCol *= 1.0 + (lcTone - 0.5) * lcLook.y;
+lcCol *= 1.0 + (lcS.r - 0.5) * lcLook.x;
+lcCol *= 0.9 + 0.2 * lcMacro;
+lcCol = mix(lcCol, lcCol * vec3(0.5, 0.44, 0.4), lcS.g * lcWall.w);
+lcCol *= 1.0 - 0.6 * lcJoint;
+diffuseColor.rgb = lcCol;
+float lcHeight = lcS.r * 0.4 + lcS.b * 0.3 - lcS.g * 2.0 * lcWall.w - lcJoint * 2.5;
+`;
+const MINERAL_BUMP = /* glsl */ `
+{
+  vec3 lcPx = dFdx(-vViewPosition), lcPy = dFdy(-vViewPosition);
+  float lcFade = clamp(1.4 - length(vViewPosition) / 70.0, 0.15, 1.0);
+  vec2 lcDh = vec2(dFdx(lcHeight), dFdy(lcHeight)) * lcWall.z * lcFade;
+  vec3 lcR1 = cross(lcPy, normal), lcR2 = cross(normal, lcPx);
+  float lcDet = dot(lcPx, lcR1);
+  normal = normalize(abs(lcDet) * normal - sign(lcDet) * (lcDh.x * lcR1 + lcDh.y * lcR2));
+}
+`;
+const NO_IBL_DIFFUSE = T.ShaderChunk.lights_fragment_maps.replace(
+  "iblIrradiance += getIBLIrradiance( geometryNormal );",
+  "",
+);
+type Mineral = {
+  color: [number, number, number];
+  roughness: number;
+  wall?: [number, number, number, number];
+  floor?: [number, number, number, number];
+  look?: [number, number, number, number];
+  env?: number;
+  metalness?: number;
+};
+function mineral(
+  name: string,
+  o: Mineral,
+  detail: T.Texture,
+  lightMap: T.Texture,
+) {
+  const m = new T.MeshStandardMaterial({
+    name,
+    color: new T.Color().setRGB(...o.color),
+    roughness: o.roughness,
+    metalness: o.metalness ?? 0,
+    lightMap,
+    lightMapIntensity: court.lightmap.range,
+    envMapIntensity: o.env ?? 0.5,
+  });
+  m.onBeforeCompile = (s) => {
+    s.uniforms.lcDetail = { value: detail };
+    s.uniforms.lcWall = {
+      value: new T.Vector4(...(o.wall ?? [2.4, 1.2, 0.004, 0.5])),
+    };
+    s.uniforms.lcFloor = {
+      value: new T.Vector4(...(o.floor ?? [2.4, 1.2, 1, 1])),
+    };
+    s.uniforms.lcLook = {
+      value: new T.Vector4(...(o.look ?? [0.3, 0.2, 0.12, 0.9])),
+    };
+    s.vertexShader = s.vertexShader
+      .replace(
+        "#include <common>",
+        "#include <common>\nvarying vec3 vLcPos;\nvarying vec3 vLcNrm;",
+      )
+      .replace(
+        "#include <project_vertex>",
+        "#include <project_vertex>\nvLcPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvLcNrm = normalize(mat3(modelMatrix) * objectNormal);",
+      );
+    s.fragmentShader = s.fragmentShader
+      .replace("#include <common>", "#include <common>\n" + MINERAL_PARS)
+      .replace("#include <map_fragment>", MINERAL_MAP)
+      .replace(
+        "#include <roughnessmap_fragment>",
+        "#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + (lcS.b - 0.5) * 0.22 + lcS.g * 0.3 + lcJoint * 0.4 - (lcS.r - 0.5) * lcLook.z, 0.06, 1.0);",
+      )
+      .replace(
+        "#include <normal_fragment_maps>",
+        "#include <normal_fragment_maps>\n" + MINERAL_BUMP,
+      )
+      .replace("#include <lights_fragment_maps>", NO_IBL_DIFFUSE);
+  };
+  return m;
+}
+
+const SKY_VERTEX = /* glsl */ `
+varying vec3 vDir;
+void main() {
+  vDir = normalize(position);
+  vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  gl_Position = p.xyww;
+}`;
+const SKY_FRAGMENT = /* glsl */ `
+uniform vec3 uZenith, uMid, uHorizon, uGround, uSun, uSunColor;
+varying vec3 vDir;
+float h21(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
+float vnoise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y);
+}
+float fbm(vec2 p) {
+  float a = 0.5, s = 0.0;
+  for (int i = 0; i < 5; i++) { s += a * vnoise(p); p = p * 2.03 + 17.1; a *= 0.5; }
+  return s;
+}
+void main() {
+  vec3 d = normalize(vDir);
+  float h = d.y;
+  vec3 col = mix(uHorizon, uMid, smoothstep(0.0, 0.22, h));
+  col = mix(col, uZenith, smoothstep(0.12, 0.8, h));
+  float sd = max(dot(d, normalize(uSun)), 0.0);
+  col += uSunColor * (pow(sd, 5.0) * 0.3 + pow(sd, 48.0) * 1.2);
+  vec2 cp = d.xz / (h + 0.16) * 1.15;
+  float c = fbm(cp * vec2(1.0, 1.9) + vec2(2.3, 5.1));
+  c = smoothstep(0.5, 0.78, c) * smoothstep(0.03, 0.3, h);
+  vec3 cloud = mix(uHorizon * 1.05, vec3(1.35, 1.12, 0.95), smoothstep(0.0, 0.5, h));
+  col = mix(col, cloud, c * 0.62);
+  col = mix(col, uGround, smoothstep(0.0, -0.06, h));
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
 export async function mount(
   host: HTMLElement,
   signal: AbortSignal,
@@ -16,108 +232,321 @@ export async function mount(
 ): Promise<Handle> {
   const start = performance.now(),
     canvas = document.createElement("canvas"),
-    gl = canvas.getContext("webgl2", { antialias: true });
+    gl = canvas.getContext("webgl2", {
+      antialias: false,
+      powerPreference: "high-performance",
+    });
   if (!gl) throw Error("WebGL unavailable");
-  const renderer = new T.WebGLRenderer({
-    canvas,
-    context: gl,
-    antialias: true,
-  });
+  const compact = innerWidth < 800;
+  const view = new URLSearchParams(location.search)
+    .get("lcview")
+    ?.split(",")
+    .map(Number);
+  const fixed = view?.length === 6 && view.every(Number.isFinite) ? view : null;
+  const renderer = new T.WebGLRenderer({ canvas, context: gl });
   renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.info.autoReset = false;
+  const geos = new Set<T.BufferGeometry>(),
+    mats = new Set<T.Material>(),
+    textures = new Set<T.Texture>(),
+    extras: { dispose: () => void }[] = [];
   const scene = new T.Scene();
-  scene.background = new T.Color("#d9cfb9");
-  scene.fog = new T.FogExp2("#d9cfb9", 0.004);
-  const camera = new T.PerspectiveCamera(48, 1, 0.1, 200);
-  const sky = new Sky();
-  sky.scale.setScalar(190);
-  sky.material.uniforms.turbidity.value = 3.5;
-  sky.material.uniforms.rayleigh.value = 1.2;
-  sky.material.uniforms.sunPosition.value.set(-25, 35, 22);
-  sky.material.uniforms.cloudCoverage.value = 0.28;
-  sky.material.uniforms.showSunDisc.value = false;
-  const envScene = new T.Scene();
-  envScene.add(sky);
-  const pmrem = new T.PMREMGenerator(renderer),
-    environment = pmrem.fromScene(envScene, 0.05, 0.1, 300);
-  scene.environment = environment.texture;
-  scene.environmentIntensity = 0.035;
-  scene.add(sky);
-  pmrem.dispose();
-  const sun = new T.DirectionalLight("#fff1d1", 3.7);
-  sun.position.set(-25, 35, 22);
-  sun.target.position.set(0, 0, 0);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, {
-    left: -45,
-    right: 45,
-    top: 45,
-    bottom: -45,
-    near: 0.1,
-    far: 130,
+  const haze = new T.Color().setRGB(
+      court.sky.horizon[0] * 0.9,
+      court.sky.horizon[1] * 0.9,
+      court.sky.horizon[2] * 0.9,
+    ),
+    night = new T.Color("#141b1b"),
+    air = haze.clone();
+  scene.background = air;
+  const fog = new T.FogExp2(air, 0.0032);
+  scene.fog = fog;
+  const camera = new T.PerspectiveCamera(48, 1, 0.3, 1400);
+  const sunDir = new T.Vector3().fromArray(court.sun.direction).normalize();
+  const skyMaterial = new T.ShaderMaterial({
+    uniforms: {
+      uZenith: { value: new T.Vector3().fromArray(court.sky.zenith) },
+      uMid: { value: new T.Vector3().fromArray(court.sky.mid) },
+      uHorizon: { value: new T.Vector3().fromArray(court.sky.horizon) },
+      uGround: { value: new T.Vector3().fromArray(court.sky.ground) },
+      uSun: { value: sunDir },
+      uSunColor: { value: new T.Vector3().fromArray(court.sun.color) },
+    },
+    vertexShader: SKY_VERTEX,
+    fragmentShader: SKY_FRAGMENT,
+    side: T.BackSide,
+    depthWrite: false,
+    fog: false,
   });
-  sun.shadow.normalBias = 0.04;
-  sun.shadow.bias = -0.0001;
+  const skyGeometry = new T.SphereGeometry(1, 48, 24);
+  const sky = new T.Mesh(skyGeometry, skyMaterial);
+  sky.scale.setScalar(1000);
+  sky.frustumCulled = false;
+  sky.renderOrder = -1;
+  geos.add(skyGeometry);
+  mats.add(skyMaterial);
+  // Reflection environment: the same sky over a warm mineral ground.
+  const envScene = new T.Scene(),
+    envSky = new T.Mesh(skyGeometry, skyMaterial),
+    envGroundGeometry = new T.CircleGeometry(900, 24).rotateX(-Math.PI / 2),
+    envGroundMaterial = new T.MeshBasicMaterial({
+      color: new T.Color().setRGB(0.5, 0.39, 0.27),
+    }),
+    envGround = new T.Mesh(envGroundGeometry, envGroundMaterial);
+  envSky.scale.setScalar(1000);
+  envGround.position.y = -2;
+  envScene.add(envSky, envGround);
+  geos.add(envGroundGeometry);
+  mats.add(envGroundMaterial);
+  const pmrem = new T.PMREMGenerator(renderer),
+    environment = pmrem.fromScene(envScene, 0, 0.1, 2000);
+  pmrem.dispose();
+  extras.push(environment);
+  scene.environment = environment.texture;
+  scene.add(sky);
+  const sun = new T.DirectionalLight(
+    new T.Color().setRGB(
+      court.sun.color[0],
+      court.sun.color[1],
+      court.sun.color[2],
+    ),
+    court.sun.strength,
+  );
+  const focus = new T.Vector3(-4, 0, 28);
+  sun.position.copy(focus).addScaledVector(sunDir, 150);
+  sun.target.position.copy(focus);
+  sun.castShadow = true;
+  sun.shadow.mapSize.setScalar(compact ? 2048 : 4096);
+  // Fit the shadow frustum to the whole site so the gallery roof also shades its interior.
+  {
+    const shadowCamera = sun.shadow.camera,
+      fit = new T.Box3(),
+      corner = new T.Vector3();
+    shadowCamera.position.copy(sun.position);
+    shadowCamera.lookAt(focus);
+    shadowCamera.updateMatrixWorld();
+    const inverse = shadowCamera.matrixWorld.clone().invert();
+    for (const x of [-74, 34])
+      for (const y of [0, 42])
+        for (const z of [-78, 80])
+          fit.expandByPoint(corner.set(x, y, z).applyMatrix4(inverse));
+    Object.assign(shadowCamera, {
+      left: fit.min.x,
+      right: fit.max.x,
+      bottom: fit.min.y,
+      top: fit.max.y,
+      near: Math.max(1, -fit.max.z - 5),
+      far: -fit.min.z + 5,
+    });
+  }
+  sun.shadow.normalBias = 0.06;
+  sun.shadow.bias = -0.0002;
+  sun.shadow.radius = 2.2;
   scene.add(sun, sun.target);
-  const hemi = new T.HemisphereLight("#dce7eb", "#82705b", 1.3);
+  extras.push({ dispose: () => sun.shadow.dispose() });
+  const hemi = new T.HemisphereLight("#dce7eb", "#82705b", 0.12);
   scene.add(hemi);
-  const fill = new T.DirectionalLight("#dce9fa", 0.22);
-  fill.position.set(20, 12, -20);
-  scene.add(fill);
-  const lights: T.Light[] = [];
+  const galleryLights: T.PointLight[] = [];
   for (const [x, y, z] of [
     [-8, 8, -29],
     [7, 8, -41],
     [-7, 8, -52],
     [0, 8, -66],
-    [0, 4, -8],
   ]) {
     const l = new T.PointLight("#ffe2b7", 180, 23, 2);
     l.position.set(x, y, z);
     scene.add(l);
-    lights.push(l);
+    galleryLights.push(l);
+  }
+  let active = true,
+    raf = 0;
+  function release() {
+    geos.forEach((g) => g.dispose());
+    mats.forEach((m) => m.dispose());
+    textures.forEach((t) => {
+      t.dispose();
+      if (
+        typeof ImageBitmap !== "undefined" &&
+        t.source.data instanceof ImageBitmap
+      )
+        t.source.data.close();
+    });
+    extras.forEach((e) => e.dispose());
+    renderer.dispose();
+    renderer.forceContextLoss();
+    canvas.remove();
+    host.dataset.disposed = "true";
   }
   let bytes: ArrayBuffer;
   let asset: Awaited<ReturnType<GLTFLoader["parseAsync"]>>;
+  let lightMap: T.Texture;
   try {
-    const response = await fetch("/museum/astra/museum.glb", { signal });
+    const [response, lm] = await Promise.all([
+      fetch(ASSET, { signal }),
+      new T.TextureLoader().loadAsync(LIGHTMAP),
+    ]);
+    lightMap = lm;
+    textures.add(lightMap);
     if (!response.ok) throw Error("Museum unavailable");
     bytes = await response.arrayBuffer();
     signal.throwIfAborted();
     asset = await new GLTFLoader().parseAsync(bytes, "");
-    if (signal.aborted) {
-      const abandonedTextures = new Set<T.Texture>();
-      asset.scene.traverse((o) => {
-        if (!(o instanceof T.Mesh)) return;
-        o.geometry.dispose();
-        for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
-          for (const value of Object.values(m))
-            if (value instanceof T.Texture) abandonedTextures.add(value);
-          m.dispose();
-        }
-      });
-      abandonedTextures.forEach((t) => t.dispose());
-      signal.throwIfAborted();
-    }
+    asset.scene.traverse((o) => {
+      if (!(o instanceof T.Mesh)) return;
+      geos.add(o.geometry);
+      for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+        mats.add(m);
+        for (const value of Object.values(m))
+          if (value instanceof T.Texture) textures.add(value);
+      }
+    });
+    signal.throwIfAborted();
   } catch (error) {
-    sky.geometry.dispose();
-    sky.material.dispose();
-    environment.dispose();
-    sun.shadow.dispose();
-    renderer.dispose();
-    renderer.forceContextLoss();
-    host.dataset.disposed = "true";
+    release();
     throw error;
   }
+  lightMap.flipY = false;
+  lightMap.colorSpace = T.SRGBColorSpace;
+  lightMap.channel = 0;
+  lightMap.anisotropy = 4;
+  const detail = mineralDetail();
+  detail.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  textures.add(detail);
   scene.add(asset.scene);
-  const geos = new Set<T.BufferGeometry>(),
-    mats = new Set<T.Material>(),
-    textures = new Set<T.Texture>();
-  const glazing = new T.MeshPhysicalMaterial({
+
+  // ---- The Light Court material library (exterior). Astra's interior keeps its own.
+  const M = (name: string, o: Mineral) => mineral(name, o, detail, lightMap);
+  const leafSource = [...mats].find((m) => m.name === "LC_Leaf") as
+    T.MeshStandardMaterial | undefined;
+  const glass = new T.MeshPhysicalMaterial({
+    name: "LC_Glass",
+    color: new T.Color().setRGB(0.05, 0.065, 0.06),
+    roughness: 0.03,
+    metalness: 0,
+    transparent: true,
+    opacity: 0.46,
+    depthWrite: false,
+    side: T.DoubleSide,
+    envMapIntensity: 1.5,
+  });
+  glass.onBeforeCompile = (s) => {
+    s.fragmentShader = s.fragmentShader.replace(
+      "#include <opaque_fragment>",
+      "float lcFresnel = pow(1.0 - clamp(abs(dot(normalize(vViewPosition), normal)), 0.0, 1.0), 2.6);\ndiffuseColor.a = mix(diffuseColor.a, 0.94, lcFresnel);\n#include <opaque_fragment>",
+    );
+  };
+  const library: Record<string, T.Material> = {
+    LC_Stone: M("LC_Stone", {
+      color: [0.66, 0.52, 0.36],
+      roughness: 0.74,
+      look: [0.3, 0.24, 0.12, 0.9],
+    }),
+    LC_Paving: M("LC_Paving", {
+      color: [0.33, 0.275, 0.21],
+      roughness: 0.36,
+      wall: [2.4, 1.2, 0.0025, 0.25],
+      floor: [2.4, 1.2, 1, 0.55],
+      look: [0.2, 0.16, 0.2, 0.7],
+      env: 0.55,
+    }),
+    LC_Oxide: M("LC_Oxide", {
+      color: [0.44, 0.07, 0.025],
+      roughness: 0.5,
+      wall: [1.6, 3.2, 0.003, 0.3],
+      look: [0.22, 0.22, 0.3, 1.1],
+      metalness: 0.15,
+    }),
+    LC_Interior: M("LC_Interior", {
+      color: [0.66, 0.54, 0.4],
+      roughness: 0.8,
+      wall: [3.6, 4.6, 0.001, 0.1],
+      floor: [400, 400, 0, 0],
+      look: [0.12, 0.08, 0, 0.3],
+      env: 0.2,
+    }),
+    LC_InteriorFloor: M("LC_InteriorFloor", {
+      color: [0.2, 0.165, 0.13],
+      roughness: 0.35,
+      floor: [1.2, 1.2, 0, 0.6],
+      look: [0.2, 0.1, 0.1, 0.4],
+      env: 0.6,
+    }),
+    LC_Gravel: M("LC_Gravel", {
+      color: [0.36, 0.31, 0.25],
+      roughness: 0.95,
+      wall: [400, 400, 0.02, 1],
+      floor: [400, 400, 0, 0],
+      look: [0.5, 0, 0, 3.1],
+      env: 0.1,
+    }),
+    LC_Boulder: M("LC_Boulder", {
+      color: [0.56, 0.48, 0.38],
+      roughness: 0.88,
+      wall: [400, 400, 0.012, 0.9],
+      floor: [400, 400, 0, 0],
+      look: [0.55, 0, 0, 0.7],
+      env: 0.2,
+    }),
+    LC_Lawn: M("LC_Lawn", {
+      color: [0.14, 0.15, 0.06],
+      roughness: 1,
+      wall: [400, 400, 0.01, 0.4],
+      floor: [400, 400, 0, 0],
+      look: [0.6, 0, 0, 2.3],
+      env: 0.1,
+    }),
+    LC_Bronze: new T.MeshStandardMaterial({
+      name: "LC_Bronze",
+      color: new T.Color().setRGB(0.16, 0.11, 0.07),
+      metalness: 0.82,
+      roughness: 0.4,
+      envMapIntensity: 0.85,
+    }),
+    LC_Inlay: new T.MeshStandardMaterial({
+      name: "LC_Inlay",
+      color: new T.Color().setRGB(0.72, 0.5, 0.26),
+      metalness: 1,
+      roughness: 0.3,
+      envMapIntensity: 1,
+    }),
+    LC_Glow: new T.MeshBasicMaterial({
+      name: "LC_Glow",
+      color: new T.Color().setRGB(2.5, 1.2, 0.4),
+      fog: false,
+    }),
+    LC_Glass: glass,
+    LC_Bark: new T.MeshStandardMaterial({
+      name: "LC_Bark",
+      color: new T.Color().setRGB(0.085, 0.062, 0.045),
+      roughness: 0.92,
+      envMapIntensity: 0.35,
+    }),
+    LC_Leaf: new T.MeshStandardMaterial({
+      name: "LC_Leaf",
+      map: leafSource?.map ?? null,
+      emissiveMap: leafSource?.map ?? null,
+      emissive: new T.Color().setRGB(0.1, 0.075, 0.02),
+      color: new T.Color().setRGB(1, 0.95, 0.8),
+      alphaTest: 0.42,
+      side: T.DoubleSide,
+      roughness: 0.62,
+      envMapIntensity: 0.45,
+    }),
+    LC_Grass: new T.MeshStandardMaterial({
+      name: "LC_Grass",
+      color: new T.Color().setRGB(0.56, 0.46, 0.2),
+      emissive: new T.Color().setRGB(0.06, 0.045, 0.012),
+      side: T.DoubleSide,
+      roughness: 0.8,
+      envMapIntensity: 0.4,
+    }),
+  };
+  Object.values(library).forEach((m) => mats.add(m));
+  const unlit = new Set<T.Material>([library.LC_Glow, glass, library.LC_Inlay]);
+  const legacyGlass = new T.MeshPhysicalMaterial({
     name: "Architectural_glass",
     color: 0x99aaa3,
     metalness: 0.12,
@@ -127,48 +556,10 @@ export async function mount(
     opacity: 0.38,
     depthWrite: false,
     side: T.DoubleSide,
-    envMapIntensity: 1.3,
+    envMapIntensity: 0.045,
   });
-  mats.add(glazing);
-  const changes: { o: T.Object3D; p: T.Vector3 }[][] = [[], [], []];
-  asset.scene.traverse((o) => {
-    if (o instanceof T.Mesh) {
-      o.castShadow = true;
-      o.receiveShadow = true;
-      geos.add(o.geometry);
-      if (!Array.isArray(o.material) && o.material.name === "Glass") {
-        mats.add(o.material);
-        o.material = glazing;
-        o.castShadow = false;
-      }
-      const ms = Array.isArray(o.material) ? o.material : [o.material];
-      for (const m of ms) {
-        mats.add(m);
-        for (const v of Object.values(m))
-          if (v instanceof T.Texture) textures.add(v);
-        if (m instanceof T.MeshStandardMaterial) {
-          if (m.name === "Glass") {
-            m.transparent = true;
-            m.opacity = 0.32;
-            m.depthWrite = false;
-            m.side = T.DoubleSide;
-            m.envMapIntensity = 1.7;
-          }
-          if (m.name === "Travertine") m.color.set("#c6b9a4");
-          if (m.name === "Limestone") m.color.set("#a69c84");
-        }
-      }
-    }
-  });
-  for (const [i, n] of [
-    "Exhibit_Freight",
-    "Exhibit_Hospitality",
-    "Exhibit_Portal",
-  ].entries()) {
-    const g = asset.scene.getObjectByName(n);
-    g?.children.forEach((o) => changes[i].push({ o, p: o.position.clone() }));
-  }
-  // Original small mineral grain, no image-reference runtime use.
+  mats.add(legacyGlass);
+  // Original small mineral grain for Astra's interior stone.
   const data = new Uint8Array(128 * 128 * 4);
   let seed = 73;
   for (let i = 0; i < 128 * 128; i++) {
@@ -184,19 +575,49 @@ export async function mount(
   grain.generateMipmaps = true;
   grain.needsUpdate = true;
   textures.add(grain);
-  for (const m of mats)
-    if (
-      m instanceof T.MeshStandardMaterial &&
-      ["Travertine", "Limestone"].includes(m.name)
-    ) {
-      m.bumpMap = grain;
-      m.bumpScale = 0.008;
-      m.roughness = 0.72;
-      m.needsUpdate = true;
+  const changes: { o: T.Object3D; p: T.Vector3 }[][] = [[], [], []];
+  asset.scene.traverse((o) => {
+    if (!(o instanceof T.Mesh) || Array.isArray(o.material)) return;
+    const next = library[o.material.name];
+    if (next) {
+      o.material = next;
+      o.castShadow = !unlit.has(next);
+      o.receiveShadow = next !== library.LC_Glow;
+      return;
     }
+    o.castShadow = true;
+    o.receiveShadow = true;
+    const m = o.material;
+    if (m.name === "Glass") {
+      o.material = legacyGlass;
+      o.castShadow = false;
+    } else if (m instanceof T.MeshStandardMaterial) {
+      // Interior materials were authored against a very low environment level.
+      m.envMapIntensity = 0.035;
+      if (m.name === "Travertine") m.color.set("#c6b9a4");
+      if (m.name === "Limestone") m.color.set("#a69c84");
+      if (m.name === "Travertine" || m.name === "Limestone") {
+        m.bumpMap = grain;
+        m.bumpScale = 0.008;
+        m.roughness = 0.72;
+        m.needsUpdate = true;
+      }
+    }
+  });
+  for (const [i, n] of [
+    "Exhibit_Freight",
+    "Exhibit_Hospitality",
+    "Exhibit_Portal",
+  ].entries()) {
+    const g = asset.scene.getObjectByName(n);
+    g?.children.forEach((o) => changes[i].push({ o, p: o.position.clone() }));
+  }
   // Batch immobile architecture by material; exhibit children retain individual transforms.
   asset.scene.updateMatrixWorld(true);
-  const buckets = new Map<T.Material, T.BufferGeometry[]>();
+  const buckets = new Map<
+    T.Material,
+    { list: T.BufferGeometry[]; cast: boolean; receive: boolean }
+  >();
   const staticMeshes: T.Mesh[] = [];
   asset.scene.traverse((o) => {
     if (!(o instanceof T.Mesh) || Array.isArray(o.material)) return;
@@ -218,26 +639,58 @@ export async function mount(
         ),
       );
     g.applyMatrix4(o.matrixWorld);
-    const list = buckets.get(o.material) || [];
-    list.push(g);
-    buckets.set(o.material, list);
+    const bucket = buckets.get(o.material) || {
+      list: [],
+      cast: o.castShadow,
+      receive: o.receiveShadow,
+    };
+    bucket.list.push(g);
+    buckets.set(o.material, bucket);
     staticMeshes.push(o);
   });
-  for (const [material, list] of buckets) {
-    const merged = mergeGeometries(list, false);
-    if (!merged) throw Error("Architecture batching failed");
+  for (const [material, bucket] of buckets) {
+    const merged = mergeGeometries(bucket.list, false);
+    if (!merged) {
+      release();
+      throw Error("Architecture batching failed");
+    }
     geos.add(merged);
     const mesh = new T.Mesh(merged, material);
-    mesh.castShadow = material !== glazing;
-    mesh.receiveShadow = true;
+    mesh.castShadow = bucket.cast;
+    mesh.receiveShadow = bucket.receive;
     scene.add(mesh);
-    list.forEach((g) => g.dispose());
+    bucket.list.forEach((g) => g.dispose());
   }
   staticMeshes.forEach((o) => o.removeFromParent());
-  let active = true,
-    raf = 0,
-    current = 0,
-    target = 0,
+
+  // The Shadow Gallery takes no direct sun: an unseen lid shades its skylight slot.
+  const lidGeometry = new T.BoxGeometry(13, 0.2, 60),
+    lidMaterial = new T.MeshBasicMaterial({
+      colorWrite: false,
+      depthWrite: false,
+    }),
+    lid = new T.Mesh(lidGeometry, lidMaterial);
+  lid.position.set(0, 13.4, -43);
+  lid.castShadow = true;
+  scene.add(lid);
+  geos.add(lidGeometry);
+  mats.add(lidMaterial);
+
+  // ---- Image pipeline: HDR target, bloom on the warm light lines, filmic output.
+  const target = new T.WebGLRenderTarget(4, 4, {
+    type: T.HalfFloatType,
+    samples: compact ? 2 : 4,
+  });
+  const composer = new EffectComposer(renderer, target),
+    bloom = new UnrealBloomPass(new T.Vector2(4, 4), 0.28, 0.5, 1.05),
+    output = new OutputPass();
+  composer.addPass(new RenderPass(scene, camera));
+  composer.addPass(bloom);
+  composer.addPass(output);
+  extras.push(target, composer, bloom, output);
+
+  let current = 0,
+    goal = 0,
     last = 0,
     frames = 0;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -245,21 +698,27 @@ export async function mount(
     wanted = [0, 0, 0];
   const cpu: number[] = [],
     intervals: number[] = [];
+  const a = new T.Vector3(),
+    b = new T.Vector3(),
+    look = new T.Vector3();
   function size() {
-    renderer.setPixelRatio(
-      Math.min(devicePixelRatio, innerWidth < 800 ? 1.25 : 1.5),
-    );
+    const ratio = Math.min(devicePixelRatio, innerWidth < 800 ? 1.25 : 1.5);
+    renderer.setPixelRatio(ratio);
     renderer.setSize(host.clientWidth, host.clientHeight);
+    composer.setPixelRatio(ratio);
+    composer.setSize(host.clientWidth, host.clientHeight);
     camera.aspect = host.clientWidth / host.clientHeight;
     camera.fov = innerWidth < 800 ? 58 : 48;
-    camera.setViewOffset(
-      host.clientWidth,
-      host.clientHeight,
-      -host.clientWidth * (innerWidth < 800 ? 0 : 0.16),
-      0,
-      host.clientWidth,
-      host.clientHeight,
-    );
+    if (fixed) camera.clearViewOffset();
+    else
+      camera.setViewOffset(
+        host.clientWidth,
+        host.clientHeight,
+        -host.clientWidth * (innerWidth < 800 ? 0 : 0.16),
+        0,
+        host.clientWidth,
+        host.clientHeight,
+      );
     camera.updateProjectionMatrix();
     schedule();
   }
@@ -268,30 +727,37 @@ export async function mount(
     while (k < stops.length - 2 && p > stops[k + 1]) k++;
     let t = T.MathUtils.clamp((p - stops[k]) / (stops[k + 1] - stops[k]), 0, 1);
     t = t * t * (3 - 2 * t);
-    const a = new T.Vector3(...positions[k]),
-      b = new T.Vector3(...positions[k + 1]);
+    a.fromArray(positions[k]);
+    b.fromArray(positions[k + 1]);
     camera.position.lerpVectors(a, b, t);
+    a.fromArray(targets[k]);
+    b.fromArray(targets[k + 1]);
+    look.lerpVectors(a, b, t);
     if (innerWidth < 800 && p < 0.25) {
-      camera.position.x += 6 * (1 - p / 0.25);
-      camera.position.z += 7 * (1 - p / 0.25);
+      // Portrait framing: step back and aim at the bridge and canopy.
+      const w = 1 - p / 0.25;
+      camera.position.x += 5 * w;
+      camera.position.z += 12 * w;
+      look.x -= 3 * w;
+      look.y += 3 * w;
     }
-    const look = new T.Vector3(...targets[k]).lerp(
-      new T.Vector3(...targets[k + 1]),
-      t,
-    );
-    if (innerWidth < 800 && p < 0.25) look.y -= 3 * (1 - p / 0.25);
+    if (fixed) {
+      camera.position.set(fixed[0], fixed[1], fixed[2]);
+      look.set(fixed[3], fixed[4], fixed[5]);
+    }
     camera.lookAt(look);
     const dark = T.MathUtils.smoothstep(p, 0.25, 0.43);
-    scene.background = new T.Color("#d9cfb9").lerp(
-      new T.Color("#141b1b"),
-      dark,
-    );
-    scene.fog = new T.FogExp2(scene.background, 0.004 + dark * 0.007);
+    air.copy(haze).lerp(night, dark);
+    fog.density = 0.0032 + dark * 0.0078;
     sky.visible = p < 0.38;
-    hemi.intensity = 0.65 - dark * 0.48;
-    sun.intensity = 3.7 - dark * 3.3;
-    scene.environmentIntensity = 0.035 - dark * 0.028;
-    renderer.toneMappingExposure = 1.05 + dark * 0.12;
+    hemi.intensity = 0.12 + dark * 0.05;
+    // The gallery wakes as the visitor enters; from the court the passage stays dark and warm.
+    const inside = T.MathUtils.smoothstep(p, 0.14, 0.32);
+    for (const l of galleryLights) l.intensity = 180 * inside;
+    sun.intensity = court.sun.strength * (1 - dark) + 0.4 * dark;
+    scene.environmentIntensity = 1 - dark * 0.8;
+    renderer.toneMappingExposure = 0.62 + dark * 0.36;
+    bloom.strength = 0.28 - dark * 0.2;
   }
   function draw(now: number) {
     raf = 0;
@@ -300,11 +766,11 @@ export async function mount(
     if (last && intervals.length < 1000) intervals.push(now - last);
     last = now;
     current = motion.matches
-      ? target
-      : T.MathUtils.lerp(current, target, 1 - Math.exp(-dt * 9));
-    if (Math.abs(current - target) < 0.0001) current = target;
+      ? goal
+      : T.MathUtils.lerp(current, goal, 1 - Math.exp(-dt * 9));
+    if (Math.abs(current - goal) < 0.0001) current = goal;
     pose(current);
-    let moving = current !== target;
+    let moving = current !== goal;
     vals.forEach((v, i) => {
       vals[i] = motion.matches
         ? wanted[i]
@@ -319,7 +785,8 @@ export async function mount(
       });
     });
     const time = performance.now();
-    renderer.render(scene, camera);
+    renderer.info.reset();
+    composer.render();
     cpu.push(performance.now() - time);
     if (cpu.length > 120) cpu.shift();
     host.dataset.progress = current.toFixed(5);
@@ -351,24 +818,7 @@ export async function mount(
     document.removeEventListener("visibilitychange", visibility);
     canvas.removeEventListener("webglcontextlost", contextLost);
     signal.removeEventListener("abort", dispose);
-    geos.forEach((g) => g.dispose());
-    mats.forEach((m) => m.dispose());
-    textures.forEach((t) => {
-      t.dispose();
-      if (
-        typeof ImageBitmap !== "undefined" &&
-        t.source.data instanceof ImageBitmap
-      )
-        t.source.data.close();
-    });
-    sky.geometry.dispose();
-    sky.material.dispose();
-    environment.dispose();
-    sun.shadow.dispose();
-    renderer.dispose();
-    renderer.forceContextLoss();
-    canvas.remove();
-    host.dataset.disposed = "true";
+    release();
   }
   function contextLost(e: Event) {
     e.preventDefault();
@@ -392,6 +842,14 @@ export async function mount(
     await renderer.compileAsync(scene, camera);
     compileMs = performance.now() - c;
     signal.throwIfAborted();
+    // Reflections of the real court: capture the lit scene once from inside it.
+    const capture = new T.PMREMGenerator(renderer),
+      court3d = capture.fromScene(scene, 0, 0.5, 1400, {
+        position: new T.Vector3(-3, 5, 24),
+      });
+    capture.dispose();
+    extras.push(court3d);
+    scene.environment = court3d.texture;
     ready = performance.now() - start;
     addEventListener("resize", size);
     document.addEventListener("visibilitychange", visibility);
@@ -400,10 +858,10 @@ export async function mount(
     schedule();
     return {
       seek(p) {
-        target = T.MathUtils.clamp(p, 0, 1);
+        goal = T.MathUtils.clamp(p, 0, 1);
         if (motion.matches)
-          target = stops.reduce((a, b) =>
-            Math.abs(b - target) < Math.abs(a - target) ? b : a,
+          goal = stops.reduce((x, y) =>
+            Math.abs(y - goal) < Math.abs(x - goal) ? y : x,
           );
         schedule();
       },
