@@ -1,0 +1,1302 @@
+[
+  {
+    "name": "Mineral_Wing_Crown",
+    "type": "MESH",
+    "vertices": 164
+  },
+  {
+    "name": "Wing_outer_return",
+    "type": "MESH",
+    "vertices": 164
+  },
+  {
+    "name": "Wing_floor_0",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Glazing_0",
+    "type": "MESH",
+    "vertices": 4
+  },
+  {
+    "name": "Mullion",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Mullion.001",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Wing_floor_4",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Glazing_4",
+    "type": "MESH",
+    "vertices": 4
+  },
+  {
+    "name": "Mullion.002",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Mullion.003",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Wing_floor_8",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Glazing_8",
+    "type": "MESH",
+    "vertices": 4
+  },
+  {
+    "name": "Mullion.004",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Mullion.005",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Wing_floor_12",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Wing_pier_12",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Glazing_12",
+    "type": "MESH",
+    "vertices": 4
+  },
+  {
+    "name": "Mullion.006",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Mullion.007",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Wing_floor_16",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Glazing_16",
+    "type": "MESH",
+    "vertices": 4
+  },
+  {
+    "name": "Mullion.008",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Mullion.009",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Wing_floor_20",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Glazing_20",
+    "type": "MESH",
+    "vertices": 4
+  },
+  {
+    "name": "Mullion.010",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Mullion.011",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Wing_floor_24",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Glazing_24",
+    "type": "MESH",
+    "vertices": 4
+  },
+  {
+    "name": "Mullion.012",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Mullion.013",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Wing_floor_28",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Wing_pier_28",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Glazing_28",
+    "type": "MESH",
+    "vertices": 4
+  },
+  {
+    "name": "Mullion.014",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Mullion.015",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Wing_floor_32",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Glazing_32",
+    "type": "MESH",
+    "vertices": 4
+  },
+  {
+    "name": "Mullion.016",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Mullion.017",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Wing_floor_36",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Glazing_36",
+    "type": "MESH",
+    "vertices": 4
+  },
+  {
+    "name": "Mullion.018",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Mullion.019",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Low_counterwall",
+    "type": "MESH",
+    "vertices": 84
+  },
+  {
+    "name": "Left_abutment",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Bridge_soffit",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Bridge_mineral_cap",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Bridge_glass",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Oxide_bearing",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Bridge_mullion",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Bridge_mullion.001",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Bridge_mullion.002",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Bridge_mullion.003",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Bridge_mullion.004",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Bridge_mullion.005",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Bridge_mullion.006",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Bridge_mullion.007",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Bridge_mullion.008",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Bridge_mullion.009",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Bridge_mullion.010",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Court_ground",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.001",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.002",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.003",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.004",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.005",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.006",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.007",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.008",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.009",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.010",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.011",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.012",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.013",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.014",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.015",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.016",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.017",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.018",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.019",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.020",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.021",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.022",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.023",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.024",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.025",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Paving_joint.026",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Reflecting_basin",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Water_surface",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Threshold_left",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Threshold_right",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Threshold_roof",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Passage_portal_left",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Passage_light",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Passage_portal_left.001",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Passage_light.001",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Passage_portal_left.002",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Passage_light.002",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_floor",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_left",
+    "type": "MESH",
+    "vertices": 16
+  },
+  {
+    "name": "Gallery_right",
+    "type": "MESH",
+    "vertices": 16
+  },
+  {
+    "name": "Gallery_end",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_roof_left",
+    "type": "MESH",
+    "vertices": 16
+  },
+  {
+    "name": "Gallery_roof_right",
+    "type": "MESH",
+    "vertices": 16
+  },
+  {
+    "name": "Gallery_rib",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_uplight",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_rib.001",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_uplight.001",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_rib.002",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_uplight.002",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_rib.003",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_uplight.003",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_rib.004",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_uplight.004",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_rib.005",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_uplight.005",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_rib.006",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_uplight.006",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_rib.007",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_uplight.007",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_rib.008",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_uplight.008",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_rib.009",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_uplight.009",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_rib.010",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_uplight.010",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_rib.011",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_uplight.011",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_rib.012",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_uplight.012",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_rib.013",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_uplight.013",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_rib.014",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_uplight.014",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_rib.015",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_uplight.015",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Skylight_baffle",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Skylight_baffle.001",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Skylight_baffle.002",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Skylight_baffle.003",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Skylight_baffle.004",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Skylight_baffle.005",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Skylight_baffle.006",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Skylight_baffle.007",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Skylight_baffle.008",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Skylight_baffle.009",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Skylight_baffle.010",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Skylight_baffle.011",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Skylight_baffle.012",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Skylight_baffle.013",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Skylight_baffle.014",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Skylight_baffle.015",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Skylight_baffle.016",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Skylight_baffle.017",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Skylight_baffle.018",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Freight_plinth",
+    "type": "MESH",
+    "vertices": 128
+  },
+  {
+    "name": "Freight_light",
+    "type": "MESH",
+    "vertices": 128
+  },
+  {
+    "name": "Freight_top",
+    "type": "MESH",
+    "vertices": 128
+  },
+  {
+    "name": "Hospitality_plinth",
+    "type": "MESH",
+    "vertices": 128
+  },
+  {
+    "name": "Hospitality_light",
+    "type": "MESH",
+    "vertices": 128
+  },
+  {
+    "name": "Hospitality_top",
+    "type": "MESH",
+    "vertices": 128
+  },
+  {
+    "name": "Portal_plinth",
+    "type": "MESH",
+    "vertices": 128
+  },
+  {
+    "name": "Portal_light",
+    "type": "MESH",
+    "vertices": 128
+  },
+  {
+    "name": "Portal_top",
+    "type": "MESH",
+    "vertices": 128
+  },
+  {
+    "name": "Exhibit_Freight",
+    "type": "EMPTY",
+    "vertices": 0
+  },
+  {
+    "name": "Freight_dimension_0",
+    "type": "EMPTY",
+    "vertices": 0
+  },
+  {
+    "name": "Freight_layer_0",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Freight_record",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Freight_record.001",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Freight_record.002",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Freight_dimension_1",
+    "type": "EMPTY",
+    "vertices": 0
+  },
+  {
+    "name": "Freight_layer_1",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Freight_record.003",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Freight_record.004",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Freight_record.005",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Freight_dimension_2",
+    "type": "EMPTY",
+    "vertices": 0
+  },
+  {
+    "name": "Freight_layer_2",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Freight_record.006",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Freight_record.007",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Freight_record.008",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Freight_dimension_3",
+    "type": "EMPTY",
+    "vertices": 0
+  },
+  {
+    "name": "Freight_layer_3",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Freight_record.009",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Freight_record.010",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Freight_record.011",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Freight_dimension_4",
+    "type": "EMPTY",
+    "vertices": 0
+  },
+  {
+    "name": "Freight_layer_4",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Freight_record.012",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Freight_record.013",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Freight_record.014",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Exhibit_Hospitality",
+    "type": "EMPTY",
+    "vertices": 0
+  },
+  {
+    "name": "Hospitality_ribbon",
+    "type": "MESH",
+    "vertices": 324
+  },
+  {
+    "name": "Hospitality_ribbon.001",
+    "type": "MESH",
+    "vertices": 324
+  },
+  {
+    "name": "Exhibit_Portal",
+    "type": "EMPTY",
+    "vertices": 0
+  },
+  {
+    "name": "Portal_frame",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Portal_glass",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Portal_signal",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Portal_signal.001",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Portal_signal.002",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Portal_signal.003",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Portal_signal.004",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Portal_signal.005",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Portal_frame.001",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Portal_glass.001",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Portal_signal.006",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Portal_signal.007",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Portal_signal.008",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Portal_signal.009",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Portal_signal.010",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Portal_signal.011",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Maker_table",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Maker_support",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Maker_support.001",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Maker_halo",
+    "type": "MESH",
+    "vertices": 768
+  },
+  {
+    "name": "Inclined_wing_buttress",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_front_left",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_front_right",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Gallery_front_header",
+    "type": "MESH",
+    "vertices": 8
+  },
+  {
+    "name": "Tree_trunk",
+    "type": "MESH",
+    "vertices": 128
+  },
+  {
+    "name": "Foliage",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.001",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.002",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.003",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.004",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.005",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.006",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.007",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.008",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.009",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.010",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.011",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.012",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.013",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.014",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.015",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.016",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.017",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.018",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.019",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.020",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.021",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.022",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.023",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.024",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.025",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.026",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.027",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.028",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.029",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.030",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.031",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.032",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.033",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Foliage.034",
+    "type": "MESH",
+    "vertices": 12
+  },
+  {
+    "name": "Arrival_camera",
+    "type": "CAMERA",
+    "vertices": 0
+  },
+  {
+    "name": "Sun",
+    "type": "LIGHT",
+    "vertices": 0
+  },
+  {
+    "name": "Journey_positions",
+    "type": "CURVE",
+    "vertices": 0
+  },
+  {
+    "name": "Journey_targets",
+    "type": "CURVE",
+    "vertices": 0
+  }
+]

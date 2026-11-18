@@ -1,0 +1,55 @@
+{
+  "nonmanifold": [
+    {
+      "object": "Glazing_0",
+      "nonmanifoldEdges": 4,
+      "expected": true
+    },
+    {
+      "object": "Glazing_4",
+      "nonmanifoldEdges": 4,
+      "expected": true
+    },
+    {
+      "object": "Glazing_8",
+      "nonmanifoldEdges": 4,
+      "expected": true
+    },
+    {
+      "object": "Glazing_12",
+      "nonmanifoldEdges": 4,
+      "expected": true
+    },
+    {
+      "object": "Glazing_16",
+      "nonmanifoldEdges": 4,
+      "expected": true
+    },
+    {
+      "object": "Glazing_20",
+      "nonmanifoldEdges": 4,
+      "expected": true
+    },
+    {
+      "object": "Glazing_24",
+      "nonmanifoldEdges": 4,
+      "expected": true
+    },
+    {
+      "object": "Glazing_28",
+      "nonmanifoldEdges": 4,
+      "expected": true
+    },
+    {
+      "object": "Glazing_32",
+      "nonmanifoldEdges": 4,
+      "expected": true
+    },
+    {
+      "object": "Glazing_36",
+      "nonmanifoldEdges": 4,
+      "expected": true
+    }
+  ],
+  "notes": "Base editable geometry. Glazing sheets intentionally open; model is architectural visualization, not structural certification."
+}
