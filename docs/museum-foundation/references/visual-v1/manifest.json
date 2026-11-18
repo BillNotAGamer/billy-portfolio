@@ -1,0 +1,62 @@
+{
+  "version": "v1",
+  "verified_at": "2026-11-15",
+  "source_archive": "F:\\Coding\\Web development\\Personal Portfolio\\_billy_museum_refs_v1\\BILLY_MUSEUM_VISUAL_REFERENCE_PACKAGE_v1.zip",
+  "source_archive_sha256": "397042fe0176ac432e034236e62bc0267736d746b17f5a6683f60a2ce654c6c4",
+  "files": [
+    {
+      "scene": "Arrival",
+      "source_path": "concepts/01_arrival_editorial_sculptural.png",
+      "repository_path": "concepts/01_arrival_editorial_sculptural.png",
+      "bytes": 2767854,
+      "sha256": "e33e354b4bb91a1abfff95a38ba8dcbb5ddd4acc1a79f13243919a119bb7a1d7",
+      "repository_included": true,
+      "status": "approved visual concept reference"
+    },
+    {
+      "scene": "Eclipse",
+      "source_path": "concepts/02_eclipse_architectural_transition.png",
+      "repository_path": "concepts/02_eclipse_architectural_transition.png",
+      "bytes": 1941365,
+      "sha256": "b4464ba67f38b697ba204effab5517fb2ad88fc8232ecc1c38cc062508ceb355",
+      "repository_included": true,
+      "status": "approved visual concept reference"
+    },
+    {
+      "scene": "Shadow Gallery",
+      "source_path": "concepts/03_shadow_gallery.png",
+      "repository_path": "concepts/03_shadow_gallery.png",
+      "bytes": 2220577,
+      "sha256": "2ec229bb446b364be4e9974482bfc732df14c30556b30430646178f93ce67717",
+      "repository_included": true,
+      "status": "approved visual concept reference"
+    },
+    {
+      "scene": "Freight Unfold",
+      "source_path": "concepts/04_freight_unfold.png",
+      "repository_path": "concepts/04_freight_unfold.png",
+      "bytes": 2026638,
+      "sha256": "06396954d6d06fd1b58612ccb5488ee3502a196ad061c52f0bcc3754c715ad22",
+      "repository_included": true,
+      "status": "approved visual concept reference"
+    },
+    {
+      "scene": "The Maker / Commission",
+      "source_path": "concepts/05_the_maker_commission.png",
+      "repository_path": "concepts/05_the_maker_commission.png",
+      "bytes": 2526591,
+      "sha256": "02e2352359ae60677b416d83a505537fccfb08e2503125d74ceaac7f273dab96",
+      "repository_included": true,
+      "status": "approved visual concept reference; rendered likeness and signature are non-authoritative"
+    },
+    {
+      "scene": "Owner portrait source",
+      "source_path": "identity/billy_portrait_owner_supplied_original.png",
+      "repository_path": null,
+      "bytes": 1587837,
+      "sha256": "c54099cfef6017b198d217e95fafdf0810cd50e0352800724ae7f2f8e625b98b",
+      "repository_included": false,
+      "status": "personally identifiable owner media; archive-only pending explicit repository/publication approval"
+    }
+  ]
+}

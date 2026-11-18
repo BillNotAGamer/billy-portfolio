@@ -1,0 +1,53 @@
+# Creative journey and scene blueprint
+
+Task MUSEUM-P1D-CREATIVE-CONTRACT-001; 2026-11-16 Asia/Bangkok. Artistic targets APPROVED; taxonomy, geometry, timing and implementation designs PROPOSED. No rendered fidelity evidence exists from this task.
+
+## Small coherent taxonomy
+
+Four spatial scenes: arrival, shadow-gallery, encounter, maker-commission. Awakening/Folio Core is an Arrival interaction state; Eclipse is the spatial transition to Gallery; Anatomy/Method is selected Encounter analysis state; Artifact-to-Editorial is transition to an editorial detail state with canonical Work route. Signature Exhibit is a capability family, Freight Unfold/Hospitality Duality/Client Portal Signal are distinct reusable visual systems within Encounter, not additional worlds. All approved concepts remain represented.
+
+Cross-contract D-X01 PROPOSED: retain committed 1C seven SceneId values as version-1 journey labels/semantic anchors, mapped by code adapter below. Do not silently mutate accepted enum or add new CMS scene engine. A future scene-only enum would require explicit versioned 1C amendment, not authorized here. No new database table or DTO property required for prototype.
+
+| Phase 1C journey label | Spatial/state interpretation                    | Semantic destination         |
+| ---------------------- | ----------------------------------------------- | ---------------------------- |
+| arrival                | Arrival establishing frame                      | hero/entry                   |
+| awakening              | Arrival Folio Core awakening state              | short method statement       |
+| eclipse                | Arrival-to-Gallery occlusion transition         | Gallery heading              |
+| shadow-gallery         | Gallery curation frame                          | eligible Work list           |
+| signature-exhibits     | Encounter selection, then Anatomy/Method states | selected Work summary/method |
+| artifact-to-editorial  | selected artifact becomes editorial framing     | canonical Work detail        |
+| maker-commission       | Maker spatial/editorial ending                  | profile/contact              |
+
+Encounter and Anatomy/Method explicitly preserved through this mapping even though not current enum values. Scroll chapter labels remain accessible journey labels; implementation state machine is code-owned. Maker may follow return from detail; direct Archive access never requires cinematic completion.
+
+## Reference authority and shared art language
+
+Reference root: ../../museum-foundation/references/visual-v1/ relative paths in prose are repository-relative via docs/museum-foundation/references/visual-v1/. Exact names/hashes/provenance remain in [manifest](../../museum-foundation/02_CREATIVE_VISION_AND_REFERENCE_MANIFEST.md) (link resolves from this directory through corrected path below in acceptance). Ref 01 Arrival: serif name dominates left, assembled off-white slabs and glass right, sparse oxide-red inserts, low grounding shadow. Ref 02 Eclipse: close off-white vertical leaf left, large charcoal occluder right, narrow warm light seam and floor path. Ref 03 Gallery: Freight layered block left/front, Hospitality opposing curved forms center, cool bilingual glass right; dark bronze architectural canopy. Ref 04 Freight: separated vertical/planar layers and warm edge light, labels become editorial explanation. Ref 05 Maker: warm editorial typographic plane/portrait framing with red accent. Generated likeness/signature/copy/UI/security symbols are not verified owner/client data.
+
+Shared material palette PROPOSED: warm ivory paper/limestone, dark brown-black walls, low-sheen bronze, limited translucent glass and oxide vermilion accent. Candidate colors #E6D9C4, #211D19, #8B6B4E, #A9351E require browser comparison/contrast testing, not sampled fact. Existing Newsreader/Be Vietnam Pro typography should be evaluated first, no font replacement assumed. Typography is live DOM, never baked fictional UI text or distorted WebGL-only copy. Thin mono-style annotations can use existing font stack until licensing/type choice reviewed. Quiet negative space and asymmetric alignment are core, not optional decorative particles.
+
+## Scene A — Arrival / Awakening
+
+Purpose: establish monumental scale and human author, then reveal Folio Core as built-world metaphor. Composition reference 01: left 52–58% editorial type zone, right 42–48% sculpture crossing center only behind nonessential decoration; name baseline near middle, two clear entry links. Geometry: interlocking 6–10 ivory slabs, 2–3 thin glass sheets, 1–2 red ribs, stepped plinth; no generic room tour. Materials rough mineral/paper, restrained glass edges, bronze separators; one broad upper-left key casting long lower-right shadow, low warm fill, dark cavities. Serif heading 14–20vw desktop candidate, readable live role/subtitle and body. Camera A0 low three-quarter front, modest perspective 35–45 degree FOV candidate, no extreme wide-angle distortion.
+
+Entry is stable hero frame. Scroll awakening separates two leaves by a small fraction of slab width and reveals internal red spine; no unsolicited perpetual spin. Exit occluder grows from sculpture leaf into Eclipse. DTO: MuseumManifest scene copy, maker name/headline only if eligible; no full WorkDetail. Assets: reviewed procedural/slab model, mineral texture and soft environment lighting assets T1, all still missing production source. Responsive: mobile type above compact sculpture, no 3D behind body copy; two CTAs visible without interaction. Reduced motion uses A0 with discrete open-state button; no-WebGL live heading plus approved later static sculpture render/diagram (not the full concept image as pretend implementation). Actual reference PNG stays documentation-only.
+
+## Transition E — The Eclipse
+
+Purpose: cross from public editorial daylight to focused system inspection. Reference 02: a tall warm leaf passes close to camera; right-side dark mass occludes scene while a slim bright seam anchors direction. Geometry reuses Folio leaf and gallery portal, not black opacity fade alone. Light key narrows; scene behind changes only when occluded. Camera moves shallowly forward/sideways, never rolls. Scroll defined in contract 02. DOM chapter/nav remains operable and high contrast; no essential paragraph is visually obscured. Assets: same slabs + warm seam, no fog/particle substitute. DTO no new fields; transition code only. Mobile uses short architectural wipe/static cut; reduced motion immediate readable scene switch; no-WebGL ordinary next-section anchor. Entry A awakened, exit Gallery stable overview; backwards restores exact Arrival state without loading trap.
+
+## Scene G — Shadow Gallery
+
+Purpose: curated alternatives, distinct silhouettes and grounded professional archive. Reference 03: primary Freight left foreground ~45% image width, Hospitality middle, Portal right, overhead bronze arc framing light; dark floor subtly reflects plinth light, no mirror world. Geometry: three distinct artifact systems on low plinths, canopy/portal rails and curved floor guide; other eligible Works use controlled Standard plinth preset, not cloned signature geometry. Warm overhead pool/key, narrow amber floor-edge light, limited cool glass on Portal. Warm serif headings and restrained Work labels remain HTML; copy never competes with artwork.
+
+Camera G0 wide but human-height three-quarter establishing shot; selection G1 approaches chosen artifact while others recede, never orbiting uncontrolled. Scroll arrival into scene then normal vertical Work list/selection; hover only subtle emphasis, keyboard/touch equivalent selection. DTO: featured Exhibition placements, Work summaries, work-scoped tokens, effective layouts; no case study preload. Assets: three concept-matched silhouettes needed; prototype renders Freight only, other works remain honest semantic cards if geometry unimplemented. Entry at completed Eclipse, exit explicit inspect CTA to Encounter. Mobile one artifact/card at a time with normal vertical flow, no horizontal-scroll lock. Reduced motion static selected overview; no-WebGL server Work list with same summaries and links. Required/minimum Exhibition loss returns safe semantic Archive fallback, not ghost artifact/private label.
+
+## Scene X — Encounter / Anatomy–Method
+
+Purpose: let visitor inspect one system, then read actual contribution. Reference 04 for Freight; reference 03 for alternate signatures. Camera X0 frames artifact occupying left 60%, right 35% DOM label/summary/control stack. X1 controlled layer separation reveals depth along diagonal; X2 flattening aligns selected panel edge to editorial column while prose replaces spatial annotations. No camera through content planes or fictional product screen. Warm edge key, dark backdrop, red limited to active layer; materials retain Arrival language. Interaction states focus/unfold/respond and method lenses experience/system/evidence; semantic labels sourced from current DTO, conceptual art explicitly labeled.
+
+Entry selects eligible WorkSummary; load WorkDetail only on inspect intent, compare same-Work token, never compare Gallery aggregate token to Work token. Geometry system supplies bounded controls from contract 03. Exit Artifact-to-Editorial follows canonical href and preserves heading/focus. Assets: Freight layered model + conceptual diagram marks, no private screenshots. Mobile uses stepped stack with DOM accordion/radio controls; no overlapping text planes. Reduced motion directly switches layer states; no-WebGL existing editorial cross-section/sequence and WorkDetail. Optional deep dive absent => no dead link. Registry unavailable => semantic fallback only, not arbitrary renderer.
+
+## Scene M — Maker / Commission
+
+Purpose: return from abstract system scale to accountable individual/contact. Reference 05: large asymmetric heading left, warm planes behind right portrait zone, red punctuation and restrained CTA. Geometry sparse ivory wall/plinth with red inset; softer broad key, minimal camera drift, no uncanny synthetic person. Live display identity/headline/approved contact from PublicProfile; portrait null until explicit use approved. A typographic/paper empty portrait composition is honest fallback, not substitute face/signature. Entry returns from detail/next Gallery chapter, exit direct contact/Archive href. Asset requirements: later approved portrait derivative/rights and typography crop direction; blocked now. Mobile stacks text before optional portrait; reduced motion/no-WebGL ordinary semantic profile/contact. No contact details copied from concept art.

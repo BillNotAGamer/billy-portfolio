@@ -1,0 +1,1269 @@
+{
+  "source": "Evaluated Blender geometry, world-space BVH",
+  "samplesPerProfile": 401,
+  "near": 0.1,
+  "test": "Camera center and four near-plane corners nearest-surface distance; centerline segment ray intersections. This does not establish a swept-volume proof or full-frustum visibility.",
+  "profiles": [
+    {
+      "profile": "desktop",
+      "minimumSampledClearance": 1.561396837234497,
+      "closest": {
+        "p": 0.4225,
+        "object": "Threshold_roof"
+      },
+      "centerlineIntersections": []
+    },
+    {
+      "profile": "mobile",
+      "minimumSampledClearance": 1.5513331890106201,
+      "closest": {
+        "p": 0.4225,
+        "object": "Threshold_roof"
+      },
+      "centerlineIntersections": []
+    }
+  ],
+  "meshCount": 248,
+  "evaluatedMeshes": [
+    {
+      "name": "Mineral_Wing_Crown",
+      "vertices": 524,
+      "faces": 522
+    },
+    {
+      "name": "Wing_outer_return",
+      "vertices": 524,
+      "faces": 522
+    },
+    {
+      "name": "Wing_floor_0",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Glazing_0",
+      "vertices": 4,
+      "faces": 1
+    },
+    {
+      "name": "Mullion",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Mullion.001",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Wing_floor_4",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Glazing_4",
+      "vertices": 4,
+      "faces": 1
+    },
+    {
+      "name": "Mullion.002",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Mullion.003",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Wing_floor_8",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Glazing_8",
+      "vertices": 4,
+      "faces": 1
+    },
+    {
+      "name": "Mullion.004",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Mullion.005",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Wing_floor_12",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Wing_pier_12",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Glazing_12",
+      "vertices": 4,
+      "faces": 1
+    },
+    {
+      "name": "Mullion.006",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Mullion.007",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Wing_floor_16",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Glazing_16",
+      "vertices": 4,
+      "faces": 1
+    },
+    {
+      "name": "Mullion.008",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Mullion.009",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Wing_floor_20",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Glazing_20",
+      "vertices": 4,
+      "faces": 1
+    },
+    {
+      "name": "Mullion.010",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Mullion.011",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Wing_floor_24",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Glazing_24",
+      "vertices": 4,
+      "faces": 1
+    },
+    {
+      "name": "Mullion.012",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Mullion.013",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Wing_floor_28",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Wing_pier_28",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Glazing_28",
+      "vertices": 4,
+      "faces": 1
+    },
+    {
+      "name": "Mullion.014",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Mullion.015",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Wing_floor_32",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Glazing_32",
+      "vertices": 4,
+      "faces": 1
+    },
+    {
+      "name": "Mullion.016",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Mullion.017",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Wing_floor_36",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Glazing_36",
+      "vertices": 4,
+      "faces": 1
+    },
+    {
+      "name": "Mullion.018",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Mullion.019",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Low_counterwall",
+      "vertices": 284,
+      "faces": 282
+    },
+    {
+      "name": "Left_abutment",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Bridge_soffit",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Bridge_mineral_cap",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Bridge_glass",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Oxide_bearing",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Bridge_mullion",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Bridge_mullion.001",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Bridge_mullion.002",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Bridge_mullion.003",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Bridge_mullion.004",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Bridge_mullion.005",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Bridge_mullion.006",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Bridge_mullion.007",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Bridge_mullion.008",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Bridge_mullion.009",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Bridge_mullion.010",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Court_ground",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Paving_joint",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.001",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.002",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.003",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.004",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.005",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.006",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.007",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.008",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.009",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.010",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.011",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.012",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.013",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.014",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.015",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.016",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.017",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.018",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.019",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.020",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.021",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.022",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.023",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.024",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.025",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Paving_joint.026",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Reflecting_basin",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Water_surface",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Threshold_left",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Threshold_right",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Threshold_roof",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Passage_portal_left",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Passage_light",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Passage_portal_left.001",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Passage_light.001",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Passage_portal_left.002",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Passage_light.002",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Gallery_floor",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Gallery_left",
+      "vertices": 80,
+      "faces": 78
+    },
+    {
+      "name": "Gallery_right",
+      "vertices": 80,
+      "faces": 78
+    },
+    {
+      "name": "Gallery_end",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Gallery_roof_left",
+      "vertices": 80,
+      "faces": 78
+    },
+    {
+      "name": "Gallery_roof_right",
+      "vertices": 80,
+      "faces": 78
+    },
+    {
+      "name": "Gallery_rib",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Gallery_uplight",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Gallery_rib.001",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Gallery_uplight.001",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Gallery_rib.002",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Gallery_uplight.002",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Gallery_rib.003",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Gallery_uplight.003",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Gallery_rib.004",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Gallery_uplight.004",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Gallery_rib.005",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Gallery_uplight.005",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Gallery_rib.006",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Gallery_uplight.006",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Gallery_rib.007",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Gallery_uplight.007",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Gallery_rib.008",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Gallery_uplight.008",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Gallery_rib.009",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Gallery_uplight.009",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Gallery_rib.010",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Gallery_uplight.010",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Gallery_rib.011",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Gallery_uplight.011",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Gallery_rib.012",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Gallery_uplight.012",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Gallery_rib.013",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Gallery_uplight.013",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Gallery_rib.014",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Gallery_uplight.014",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Gallery_rib.015",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Gallery_uplight.015",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Skylight_baffle",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Skylight_baffle.001",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Skylight_baffle.002",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Skylight_baffle.003",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Skylight_baffle.004",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Skylight_baffle.005",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Skylight_baffle.006",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Skylight_baffle.007",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Skylight_baffle.008",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Skylight_baffle.009",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Skylight_baffle.010",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Skylight_baffle.011",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Skylight_baffle.012",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Skylight_baffle.013",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Skylight_baffle.014",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Skylight_baffle.015",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Skylight_baffle.016",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Skylight_baffle.017",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Skylight_baffle.018",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Freight_plinth",
+      "vertices": 384,
+      "faces": 322
+    },
+    {
+      "name": "Freight_light",
+      "vertices": 384,
+      "faces": 322
+    },
+    {
+      "name": "Freight_top",
+      "vertices": 384,
+      "faces": 322
+    },
+    {
+      "name": "Hospitality_plinth",
+      "vertices": 384,
+      "faces": 322
+    },
+    {
+      "name": "Hospitality_light",
+      "vertices": 384,
+      "faces": 322
+    },
+    {
+      "name": "Hospitality_top",
+      "vertices": 384,
+      "faces": 322
+    },
+    {
+      "name": "Portal_plinth",
+      "vertices": 384,
+      "faces": 322
+    },
+    {
+      "name": "Portal_light",
+      "vertices": 384,
+      "faces": 322
+    },
+    {
+      "name": "Portal_top",
+      "vertices": 384,
+      "faces": 322
+    },
+    {
+      "name": "Freight_layer_0",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Freight_record",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Freight_record.001",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Freight_record.002",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Freight_layer_1",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Freight_record.003",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Freight_record.004",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Freight_record.005",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Freight_layer_2",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Freight_record.006",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Freight_record.007",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Freight_record.008",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Freight_layer_3",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Freight_record.009",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Freight_record.010",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Freight_record.011",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Freight_layer_4",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Freight_record.012",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Freight_record.013",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Freight_record.014",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Hospitality_ribbon",
+      "vertices": 1004,
+      "faces": 1002
+    },
+    {
+      "name": "Hospitality_ribbon.001",
+      "vertices": 1004,
+      "faces": 1002
+    },
+    {
+      "name": "Portal_frame",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Portal_glass",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Portal_signal",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Portal_signal.001",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Portal_signal.002",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Portal_signal.003",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Portal_signal.004",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Portal_signal.005",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Portal_frame.001",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Portal_glass.001",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Portal_signal.006",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Portal_signal.007",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Portal_signal.008",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Portal_signal.009",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Portal_signal.010",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Portal_signal.011",
+      "vertices": 8,
+      "faces": 6
+    },
+    {
+      "name": "Maker_table",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Maker_support",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Maker_support.001",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Maker_halo",
+      "vertices": 768,
+      "faces": 768
+    },
+    {
+      "name": "Inclined_wing_buttress",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Gallery_front_left",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Gallery_front_right",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Gallery_front_header",
+      "vertices": 56,
+      "faces": 54
+    },
+    {
+      "name": "Tree_trunk",
+      "vertices": 384,
+      "faces": 322
+    },
+    {
+      "name": "Foliage",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.001",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.002",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.003",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.004",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.005",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.006",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.007",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.008",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.009",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.010",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.011",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.012",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.013",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.014",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.015",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.016",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.017",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.018",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.019",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.020",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.021",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.022",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.023",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.024",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.025",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.026",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.027",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.028",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.029",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.030",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.031",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.032",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.033",
+      "vertices": 12,
+      "faces": 20
+    },
+    {
+      "name": "Foliage.034",
+      "vertices": 12,
+      "faces": 20
+    }
+  ]
+}

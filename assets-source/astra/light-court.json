@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "note": "Shared art direction for THE LIGHT COURT exterior. Read by author_light_court.py (Blender bake) and components/astra/scene.ts (runtime). Axes: Three Y-up.",
+  "sun": {
+    "direction": [-0.548, 0.407, 0.731],
+    "color": [1.0, 0.76, 0.52],
+    "strength": 5.2
+  },
+  "sky": {
+    "zenith": [0.2, 0.28, 0.46],
+    "mid": [0.62, 0.6, 0.62],
+    "horizon": [1.1, 0.8, 0.54],
+    "ground": [0.34, 0.28, 0.21],
+    "strength": 0.7
+  },
+  "lightmap": {
+    "file": "light-court-lightmap.jpg",
+    "range": 8.0,
+    "gamma": 2.2
+  },
+  "diagnostic": {
+    "threeQuarter": {
+      "position": [-58, 34, 74],
+      "target": [4, 8, 6]
+    }
+  }
+}

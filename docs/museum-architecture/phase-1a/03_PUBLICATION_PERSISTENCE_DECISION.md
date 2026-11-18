@@ -1,0 +1,58 @@
+# Publication persistence decision P1A-001
+
+Status: PROPOSED recommendation, not accepted schema. Immutable public content and authenticated draft isolation are APPROVED outcomes.
+
+| Criterion              | A: mutable draft + immutable release snapshot + active pointer                         | B: all edits append revision records + active revision pointer              |
+| ---------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Correctness            | Separate tables isolate working state; pointer only references sanitized snapshots     | Requires careful distinction between working, approved and public revisions |
+| Transaction complexity | Copy one validated draft and dependency set; switch pointer                            | Insert revision per edit, manage current draft and publication pointers     |
+| Locale independence    | One draft/pointer per item/locale                                                      | Revision/pointer dimensions must include locale                             |
+| Recovery               | Aborted publish leaves old pointer; restore copies old release to a new reviewed draft | Rich edit history but more retention/reconstruction concerns                |
+| Operations             | Small model; no edit history beyond significant audits                                 | More writes/history/retention for single admin                              |
+| Public queries         | Pointer -> immutable release, no draft access                                          | Pointer -> revision with additional safety restrictions                     |
+| Migration              | Import resolved EN/VI objects into drafts                                              | Must invent initial revision history or import one revision                 |
+
+Recommend A. It retains publication history, not keystroke history. A published release is itself an immutable snapshot; the active pointer is a visibility mechanism, not a Git-like revision engine. Names Revision/PublicationRelease from Phase 0 are conceptual: the physical proposal uses content_draft/content_release/publication. WorkMedia is replaced by scoped media_usage and release_media; MediaApproval is approval metadata on usage; MediaVariant remains deferred.
+
+## Exact publish transaction
+
+1. Authenticate enabled singleton administrator close to mutation; validate payload and operation token before opening transaction. External file validation/preparation happens privately beforehand; no public delivery is enabled here.
+2. Begin a DB transaction with a consistent isolation strategy and row locking. All operations touching the same visibility graph acquire item/locale locks in deterministic ID/locale order; media/usage locks follow sorted IDs. Publish, unpublish, asset revocation and container publish MUST participate in the same lock protocol. Provider-specific isolation/serialization retry details await schema implementation review.
+3. Lock/create publication row; lock draft; compare expected draft version and publication generation. Claim operation receipt token under a unique key. Replayed same request returns prior result; changed digest rejects. Serialize number allocation under publication lock.
+4. Revalidate approval digest, required locale fields, claim provenance, active identity, credential status where relevant, code-owned presentation key and every intended relationship. A Work requires summary and case study, deep dive optional. Approvals and permissions refer to exact digest/scope; changing title/caption/relationship invalidates affected approval. Validate all permissions against locked asset/usage state, epoch, redaction, purpose and expiry at transaction time.
+5. Insert immutable sanitized release including private_claim_manifest and complete release_relation/release_media children using mandatory composite FKs. Recompute approval scope, reject retained revoked source versions, validate placement capabilities and reevaluate affected Exhibition composition. Atomically update publication pointer/generation, insert audit event and completed operation receipt. Commit once. Any failure rolls back ALL these rows; old pointer remains public. Never commit an empty placeholder release first.
+6. After commit request cache/delivery reconciliation. A crash here cannot grant delivery on its own: live database visibility/permission checks remain authoritative. Reliable external delivery and cache reconciliation are Phase 1B dependencies; no outbox/broker selected here.
+
+EN and VI may publish separately. Optional batch bilingual publish locks both, validates both and commits both pointers together; failure leaves both old versions. There is no fallback from a missing locale to another language or a working draft. A locale may legitimately remain unavailable; links and locale switch must reflect that in Phase 1C.
+
+## Relationships and atomic visibility
+
+For V1, simplify the write-lock protocol: every domain mutation first locks the singleton administrator row inside its transaction, then rechecks enabled status. This serializes the one administrator's writes (including background expiry/revocation cleanup) and prevents dependency discovery from racing a new container publication. It is intentionally proportional to personal-archive write volume. Item/asset locks and expected versions remain useful integrity checks, but no distributed lock service or graph-lock algorithm is required. Public reads remain concurrent and must use one query snapshot or a repeatable consistent read. If future multi-writer operation is approved, replace this protocol only after explicit concurrency tests and a new decision record.
+
+Containers resolve their frozen ordered target IDs through current same-locale Work publication pointers. A later eligible Work release replaces old content safely without republishing every container. A single public read snapshot sees coherent pointers, permissions and links. This provides current curated membership, not a historical museum archive of every target version.
+
+### R1-01: bounded dependency alternatives
+
+A: live eligibility filtering with release-approved composition rules. Omit optional card/link fragments and withdraw only an Exhibition whose required placement or minimum fails. B: atomically generate sanitized replacement container releases, or withdraw affected containers for curator edits. B freezes effective composition but either manufactures unreviewed narrative or causes unnecessary disappearance and release churn. Recommend A with targeted Exhibition withdrawal. Neither option mutates historical snapshots.
+
+Collection membership and Experience Work links are optional and their narrative must be independently valid. Business Systems with four Works retains three when one disappears. The owner's KIG Holding example is a scenario label only, not a new alias or assertion about repository content: unpublishing it never withdraws independent Experience or Collection narrative. Remove the complete optional card/caption/URL fragment so no stale link or private title survives. Zero-member Collection uses reviewed localized empty-state copy; zero-link Experience keeps its narrative.
+
+Featured Exhibition with three placements may retain two if the missing one is optional, its approved minimum is two, and compact layout remains supported. Every Exhibition declares minimum >=1 and required/optional placements. Missing required placement, count below minimum, empty composition or incompatible required presentation makes it ineligible. Optional-removal narrative and compact layout are reviewed on publish; no filler/substitute Work or automatic rewritten prose.
+
+Under the singleton writer lock, Work-unpublish clears requested same-locale pointer, discovers active reverse relations, reevaluates affected Exhibitions, clears ONLY Exhibition pointers whose explicit composition fails, and increments affected container generations for cache invalidation. Audit content.unpublished, relation.visibility_changed and exhibition.withdrawn with safe slot/release IDs. Container releases remain immutable. Global withdrawal performs both locale transitions in one transaction. Locale-specific withdrawal never changes the other locale. Live read eligibility applies the same policy before expiry cleanup, so cached cards must check current dependency generations/eligibility under the 1B contract.
+
+Republishing an eligible Work may restore optional links in still-active containers because their approved relationship points to current Work identity; audit visibility change. Withdrawn Exhibitions never auto-republish: curator approves a new release after reviewing composition. Work republish also reevaluates current presentation capability compatibility. Permanent member deletion/reorder/required-flag changes require an authored approved container release. Direct revocation of a container's OWN claim or media still withdraws it, regardless of optional Work links.
+
+On media revoke/reject/scope expiry, locate directly affected active releases through release_media/usage indexes and veto those item/locales. Source revocation locates direct dependents through immutable private_claim_manifest, never current drafts. Apply the relationship-specific rules above to any resulting Work withdrawal; no blanket Collection/Experience cascade. Persist source revocation event, pointer/generation changes, audit and receipt in the same transaction. Live expiry/source/media veto runs before cleanup. Historical snapshot bytes stay immutable; credential expiry retains reviewed neutral-wording/omission policy.
+
+Unpublish keeps historical release and draft, sets active pointer NULL and increments generation atomically. Restore copies a historical snapshot into a new private draft, rechecks current media/claim/locale permissions, and publishes a NEW release; old revoked permission cannot be revived by selecting an earlier pointer.
+
+## Limits and Phase 1B acceptance blockers
+
+Database transactions cannot revoke bytes already downloaded or atomically update external storage/CDNs. Physical delivery eligibility, bounded cache staleness, expiry clocks, redaction derivatives and external failure recovery must be specified in 1B before implementation approval. A public release can be DB-valid yet still unsafe to deliver if those contracts are missing. No production correctness claim is made from this paper design.
+
+Acceptance tests required later: two-tab draft conflict, publish/publish retry, stale approval, bilingual batch rollback, Work-unpublish/container-publish race, usage-approval/revoke race, missing blob, cache failure after commit, expired permission in cached projection, and restore of a release referencing revoked media. Failures deny publication/delivery rather than substitute unapproved content.
+
+## R1 publication acceptance cases
+
+Approval provenance survives draft deletion/edit: release manifest retains source version, approval scope and exact public claim digest. Revoke source S/version V, scan active manifests for both locales under singleton lock, withdraw exact direct releases and apply optional/required policy; restore with same revoked source is denied. Media FK rejects mismatched item/locale/use key/scope-record tuple; copied stale digest plus changed caption fails scope recomputation even when FKs structurally match. Removed registry key permits only reviewed semantic fallback, otherwise placement is ineligible; no code injection or draft access.

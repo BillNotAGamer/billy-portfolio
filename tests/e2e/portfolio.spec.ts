@@ -373,3 +373,16 @@ test("English homepage has no console errors and local links resolve", async ({
   }
   expect(errors).toEqual([]);
 });
+
+test("engineering route is disabled and rejected scene routes are absent", async ({
+  request,
+}) => {
+  for (const route of [
+    "/en/museum-engineering",
+    "/museum-lab/journey-01",
+    "/museum-lab/living-museum",
+    "/prototype/arrival",
+  ]) {
+    expect((await request.get(route)).status(), route).toBe(404);
+  }
+});
