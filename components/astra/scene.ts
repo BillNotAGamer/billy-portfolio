@@ -431,19 +431,27 @@ export async function mount(
     T.MeshStandardMaterial | undefined;
   const glass = new T.MeshPhysicalMaterial({
     name: "LC_Glass",
-    color: new T.Color().setRGB(0.05, 0.065, 0.06),
-    roughness: 0.03,
+    color: new T.Color().setRGB(0.035, 0.048, 0.048),
+    roughness: 0.035,
     metalness: 0,
+    ior: 1.56,
+    clearcoat: 0.75,
+    clearcoatRoughness: 0.035,
     transparent: true,
-    opacity: 0.46,
+    opacity: 0.3,
     depthWrite: false,
     side: T.DoubleSide,
-    envMapIntensity: 1.5,
+    envMapIntensity: 1.45,
   });
   glass.onBeforeCompile = (s) => {
     s.fragmentShader = s.fragmentShader.replace(
       "#include <opaque_fragment>",
-      "float lcFresnel = pow(1.0 - clamp(abs(dot(normalize(vViewPosition), normal)), 0.0, 1.0), 2.6);\ndiffuseColor.a = mix(diffuseColor.a, 0.94, lcFresnel);\n#include <opaque_fragment>",
+      `float lcNdotV = clamp(abs(dot(normalize(vViewPosition), normal)), 0.0, 1.0);
+float lcFresnel = pow(1.0 - lcNdotV, 2.8);
+diffuseColor.a = mix(diffuseColor.a, 0.9, lcFresnel);
+vec3 lcSpec = totalSpecular + (clearcoatSpecularDirect + clearcoatSpecularIndirect) * material.clearcoat;
+outgoingLight = totalDiffuse + lcSpec / max(diffuseColor.a, 0.32);
+#include <opaque_fragment>`,
     );
   };
   const library: Record<string, T.Material> = {
@@ -522,7 +530,7 @@ export async function mount(
     }),
     LC_Glow: new T.MeshBasicMaterial({
       name: "LC_Glow",
-      color: new T.Color().setRGB(2.5, 1.2, 0.4),
+      color: new T.Color().setRGB(2.15, 0.96, 0.28),
       fog: false,
     }),
     LC_Glass: glass,
@@ -690,7 +698,7 @@ export async function mount(
     samples: compact ? 2 : 4,
   });
   const composer = new EffectComposer(renderer, target),
-    bloom = new UnrealBloomPass(new T.Vector2(4, 4), 0.28, 0.5, 1.05),
+    bloom = new UnrealBloomPass(new T.Vector2(4, 4), 0.14, 0.28, 1.32),
     output = new OutputPass();
   composer.addPass(new RenderPass(scene, camera));
   composer.addPass(bloom);
@@ -765,7 +773,9 @@ export async function mount(
     sun.intensity = court.sun.strength * (1 - dark) + 0.4 * dark;
     scene.environmentIntensity = 1 - dark * 0.8;
     renderer.toneMappingExposure = 0.62 + dark * 0.36;
-    bloom.strength = 0.28 - dark * 0.2;
+    bloom.strength = T.MathUtils.lerp(0.14, 0.08, dark);
+    bloom.radius = T.MathUtils.lerp(0.28, 0.5, dark);
+    bloom.threshold = T.MathUtils.lerp(1.32, 1.05, dark);
   }
   function draw(now: number) {
     raf = 0;
