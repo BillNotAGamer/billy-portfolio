@@ -1,4 +1,5 @@
 import * as T from "three";
+import { createEclipse, loadEclipse } from "./eclipse";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
@@ -200,7 +201,8 @@ void main() {
   gl_Position = p.xyww;
 }`;
 const SKY_FRAGMENT = /* glsl */ `
-uniform vec3 uZenith, uMid, uHorizon, uGround, uSun, uSunColor;
+uniform vec3 uZenith, uMid, uHorizon, uGround, uSun, uSunColor, uAir;
+uniform float uFade;
 varying vec3 vDir;
 float h21(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
 float vnoise(vec2 p) {
@@ -226,6 +228,8 @@ void main() {
   vec3 cloud = mix(uHorizon * 1.05, vec3(1.35, 1.12, 0.95), smoothstep(0.0, 0.5, h));
   col = mix(col, cloud, c * 0.62);
   col = mix(col, uGround, smoothstep(0.0, -0.06, h));
+  // Inside the Eclipse the sky dissolves into the interior air instead of switching off.
+  if (uFade < 1.0) col = mix(uAir, col, uFade);
   gl_FragColor = vec4(col, 1.0);
 }`;
 
@@ -282,6 +286,8 @@ export async function mount(
       uGround: { value: new T.Vector3().fromArray(court.sky.ground) },
       uSun: { value: sunDir },
       uSunColor: { value: new T.Vector3().fromArray(court.sun.color) },
+      uAir: { value: new T.Vector3() },
+      uFade: { value: 1 },
     },
     vertexShader: SKY_VERTEX,
     fragmentShader: SKY_FRAGMENT,
@@ -391,13 +397,18 @@ export async function mount(
   let bytes: ArrayBuffer;
   let asset: Awaited<ReturnType<GLTFLoader["parseAsync"]>>;
   let lightMap: T.Texture;
+  let eclipseAsset: Awaited<ReturnType<typeof loadEclipse>>;
   try {
-    const [response, lm] = await Promise.all([
+    const [response, lm, ecl] = await Promise.all([
       fetch(ASSET, { signal }),
       new T.TextureLoader().loadAsync(LIGHTMAP),
+      loadEclipse(signal),
     ]);
     lightMap = lm;
     textures.add(lightMap);
+    eclipseAsset = ecl;
+    textures.add(ecl.daylight);
+    textures.add(ecl.light);
     if (!response.ok) throw Error("Museum unavailable");
     bytes = await response.arrayBuffer();
     signal.throwIfAborted();
@@ -692,6 +703,14 @@ outgoingLight = totalDiffuse + lcSpec / max(diffuseColor.a, 0.32);
   geos.add(lidGeometry);
   mats.add(lidMaterial);
 
+  // ---- The Eclipse: a baked mineral room inside the passage, lit by its own lightmaps.
+  const eclipse = createEclipse(eclipseAsset, (name, o) =>
+    mineral(name, o, detail, eclipseAsset.daylight),
+  );
+  eclipse.materials.forEach((m) => mats.add(m));
+  eclipse.geometry.forEach((g) => geos.add(g));
+  scene.add(eclipse.group);
+
   // ---- Image pipeline: HDR target, bloom on the warm light lines, filmic output.
   const target = new T.WebGLRenderTarget(4, 4, {
     type: T.HalfFloatType,
@@ -762,17 +781,21 @@ outgoingLight = totalDiffuse + lcSpec / max(diffuseColor.a, 0.32);
       look.set(fixed[3], fixed[4], fixed[5]);
     }
     camera.lookAt(look);
+    eclipse.update(p);
     const dark = T.MathUtils.smoothstep(p, 0.25, 0.43);
     air.copy(haze).lerp(night, dark);
     fog.density = 0.0032 + dark * 0.0078;
-    sky.visible = p < 0.38;
+    const fade = 1 - T.MathUtils.smoothstep(p, 0.3, 0.4);
+    skyMaterial.uniforms.uFade.value = fade;
+    skyMaterial.uniforms.uAir.value.set(air.r, air.g, air.b);
+    sky.visible = fade > 0;
     hemi.intensity = 0.12 + dark * 0.05;
     // The gallery wakes as the visitor enters; from the court the passage stays dark and warm.
     const inside = T.MathUtils.smoothstep(p, 0.14, 0.32);
     for (const l of galleryLights) l.intensity = 180 * inside;
     sun.intensity = court.sun.strength * (1 - dark) + 0.4 * dark;
     scene.environmentIntensity = 1 - dark * 0.8;
-    renderer.toneMappingExposure = 0.62 + dark * 0.36;
+    renderer.toneMappingExposure = (0.62 + dark * 0.36) * eclipse.grade(p);
     bloom.strength = T.MathUtils.lerp(0.14, 0.08, dark);
     bloom.radius = T.MathUtils.lerp(0.28, 0.5, dark);
     bloom.threshold = T.MathUtils.lerp(1.32, 1.05, dark);
@@ -816,6 +839,7 @@ outgoingLight = totalDiffuse + lcSpec / max(diffuseColor.a, 0.32);
       geometries: renderer.info.memory.geometries,
       textures: renderer.info.memory.textures,
       glbBytes: bytes.byteLength,
+      eclipseBytes: eclipseAsset.bytes,
       readyMs: ready,
       compileMs,
       dpr: renderer.getPixelRatio(),
@@ -860,12 +884,15 @@ outgoingLight = totalDiffuse + lcSpec / max(diffuseColor.a, 0.32);
     await renderer.compileAsync(scene, camera);
     compileMs = performance.now() - c;
     signal.throwIfAborted();
-    // Reflections of the real court: capture the lit scene once from inside it.
+    // Reflections of the real court: capture the lit scene once from inside it. The probe
+    // records the exterior only, so the interior Eclipse room is left out of this one capture.
+    eclipse.group.visible = false;
     const capture = new T.PMREMGenerator(renderer),
       court3d = capture.fromScene(scene, 0, 0.5, 1400, {
         position: new T.Vector3(-3, 5, 24),
       });
     capture.dispose();
+    eclipse.group.visible = true;
     extras.push(court3d);
     scene.environment = court3d.texture;
     ready = performance.now() - start;
