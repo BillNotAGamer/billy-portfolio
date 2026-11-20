@@ -26,9 +26,13 @@ SCENE = R / ARGS.get("scene", "assets-source/astra/light-court.blend")
 OUT = R / ARGS.get("out", "docs/astra/verification/light-court-geometry-camera.json")
 MIN_ARCH = float(ARGS.get("min_arch", "1.0"))  # metres from camera centre/near-plane corners to architecture
 MIN_EYE = float(ARGS.get("min_eye", "1.4"))  # metres above the floor
-SAMPLES = 801
+SAMPLES = int(ARGS.get("samples", "801"))
+NEAR = float(ARGS.get("near", "0.1"))  # runtime camera near plane is 0.3
+EXTRA = [R / e for e in ARGS.get("extra", "").split(",") if e]  # extra GLBs placed into the scene (read only)
 
 bpy.ops.wm.open_mainfile(filepath=str(SCENE))
+for glb in EXTRA:  # e.g. the Eclipse room; the opened blend is never saved
+    bpy.ops.import_scene.gltf(filepath=str(glb))
 J = json.loads((R / "assets-source/astra/journey.json").read_text())
 LEGACY = ARGS.get("legacy_portrait") == "1"
 if LEGACY:
@@ -59,6 +63,12 @@ ZONES = [
     ("planter", (-1.0, 13.0), (0.0, 1.6), (29.0, 43.0)),
     ("plinth and terrace", (-110.0, -12.0), (0.0, 3.3), (-31.0, 63.0)),
 ]
+if EXTRA:  # Eclipse room inside the passage shell (assets-source/eclipse/eclipse-r1.json)
+    ZONES[1:1] = [
+        ("Eclipse gate (circular aperture, oxide reveal)", (-5.7, 5.7), (0.0, 4.9), (-13.45, -12.35)),
+        ("Eclipse hall (fluted walls, soffit, cove, fold)", (-5.7, 5.7), (0.0, 4.9), (-12.35, -4.75)),
+        ("Eclipse threshold (linings, lintel, light seam)", (-5.7, 5.7), (0.0, 4.9), (-4.75, -2.25)),
+    ]
 
 
 def zone(p):
@@ -136,7 +146,8 @@ report = {
     "journey": "assets-source/astra/journey.json",
     "method": __doc__.strip().splitlines()[0],
     "samplesPerProfile": SAMPLES,
-    "near": 0.1,
+    "near": NEAR,
+    "extra": [e.relative_to(R).as_posix() for e in EXTRA],
     "thresholds": {"architectureClearance": MIN_ARCH, "eyeHeight": MIN_EYE},
     "profiles": [],
 }
@@ -151,9 +162,9 @@ for label, portrait, aspect, shift in PROFILES:
         f = (look - pos).normalized()
         right = f.cross(Vector((0, 0, 1))).normalized()
         up = right.cross(f)
-        h = 0.1 * math.tan(math.radians(fov) / 2)
+        h = NEAR * math.tan(math.radians(fov) / 2)
         w = h * aspect
-        centre = pos + f * 0.1 + right * (shift * w)
+        centre = pos + f * NEAR + right * (shift * w)
         probes = [pos] + [centre + right * x * w + up * y * h for x in (-1, 1) for y in (-1, 1)]
         if j % 8 == 0:
             near = min(bvh["arch"].find_nearest(v)[3] for v in probes)

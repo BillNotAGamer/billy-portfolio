@@ -1,0 +1,39 @@
+{
+  "method": "Geometric Gallery-visibility through the passage doorway, independent of lighting.",
+  "grid": [
+    120,
+    60
+  ],
+  "configs": {
+    "approved (no Eclipse)": {
+      "desktop Arrival (p 0)": 0.3075,
+      "portrait Arrival (p 0)": 0.5192,
+      "desktop Courtyard Approach (p 0.13)": 0.25,
+      "portrait Courtyard Approach (p 0.13)": 0.3254
+    },
+    "R1": {
+      "desktop Arrival (p 0)": 0.1235,
+      "portrait Arrival (p 0)": 0.1583,
+      "desktop Courtyard Approach (p 0.13)": 0.0808,
+      "portrait Courtyard Approach (p 0.13)": 0.099
+    },
+    "R2 option A": {
+      "desktop Arrival (p 0)": 0.1249,
+      "portrait Arrival (p 0)": 0.1594,
+      "desktop Courtyard Approach (p 0.13)": 0.0817,
+      "portrait Courtyard Approach (p 0.13)": 0.1
+    },
+    "R2 option B": {
+      "desktop Arrival (p 0)": 0.1436,
+      "portrait Arrival (p 0)": 0.196,
+      "desktop Courtyard Approach (p 0.13)": 0.0976,
+      "portrait Courtyard Approach (p 0.13)": 0.1212
+    },
+    "diagnostic: hall without gate": {
+      "desktop Arrival (p 0)": 0.2267,
+      "portrait Arrival (p 0)": 0.35,
+      "desktop Courtyard Approach (p 0.13)": 0.1667,
+      "portrait Courtyard Approach (p 0.13)": 0.2217
+    }
+  }
+}
