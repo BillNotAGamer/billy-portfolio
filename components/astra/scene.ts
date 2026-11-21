@@ -1,5 +1,7 @@
 import * as T from "three";
 import { createEclipse, loadEclipse } from "./eclipse";
+import { LEGACY_GALLERY, createGallery, loadGallery } from "./gallery";
+import gal from "@/assets-source/shadow-gallery/shadow-gallery.json";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
@@ -275,6 +277,10 @@ export async function mount(
     air = haze.clone();
   scene.background = air;
   const fog = new T.FogExp2(air, 0.0032);
+  const hallAir = new T.Color().setRGB(
+      ...(gal.runtime.fog.color as [number, number, number]),
+    ),
+    hallFog = gal.runtime.fog.range;
   scene.fog = fog;
   const camera = new T.PerspectiveCamera(48, 1, 0.3, 1400);
   const sunDir = new T.Vector3().fromArray(court.sun.direction).normalize();
@@ -398,17 +404,22 @@ export async function mount(
   let asset: Awaited<ReturnType<GLTFLoader["parseAsync"]>>;
   let lightMap: T.Texture;
   let eclipseAsset: Awaited<ReturnType<typeof loadEclipse>>;
+  let galleryAsset: Awaited<ReturnType<typeof loadGallery>>;
   try {
-    const [response, lm, ecl] = await Promise.all([
+    const [response, lm, ecl, sg] = await Promise.all([
       fetch(ASSET, { signal }),
       new T.TextureLoader().loadAsync(LIGHTMAP),
       loadEclipse(signal),
+      loadGallery(signal),
     ]);
     lightMap = lm;
     textures.add(lightMap);
     eclipseAsset = ecl;
     textures.add(ecl.daylight);
     textures.add(ecl.light);
+    galleryAsset = sg;
+    textures.add(sg.daylight);
+    textures.add(sg.light);
     if (!response.ok) throw Error("Museum unavailable");
     bytes = await response.arrayBuffer();
     signal.throwIfAborted();
@@ -640,17 +651,21 @@ outgoingLight = totalDiffuse + lcSpec / max(diffuseColor.a, 0.32);
     g?.children.forEach((o) => changes[i].push({ o, p: o.position.clone() }));
   }
   // Batch immobile architecture by material; exhibit children retain individual transforms.
+  // Astra's legacy gallery blockout is batched apart: it stays only for the one exterior
+  // reflection capture (so the approved court probe is unchanged), then the Shadow Gallery
+  // replaces it.
   asset.scene.updateMatrixWorld(true);
-  const buckets = new Map<
-    T.Material,
-    { list: T.BufferGeometry[]; cast: boolean; receive: boolean }
-  >();
+  type Bucket = { list: T.BufferGeometry[]; cast: boolean; receive: boolean };
+  const buckets = new Map<T.Material, Bucket>(),
+    legacyBuckets = new Map<T.Material, Bucket>();
   const staticMeshes: T.Mesh[] = [];
   asset.scene.traverse((o) => {
     if (!(o instanceof T.Mesh) || Array.isArray(o.material)) return;
-    let parent: T.Object3D | null = o;
+    let parent: T.Object3D | null = o,
+      legacy = false;
     while (parent) {
       if (parent.name.startsWith("Exhibit_")) return;
+      legacy ||= LEGACY_GALLERY.test(parent.name);
       parent = parent.parent;
     }
     const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
@@ -666,28 +681,35 @@ outgoingLight = totalDiffuse + lcSpec / max(diffuseColor.a, 0.32);
         ),
       );
     g.applyMatrix4(o.matrixWorld);
-    const bucket = buckets.get(o.material) || {
+    const target = legacy ? legacyBuckets : buckets;
+    const bucket = target.get(o.material) || {
       list: [],
       cast: o.castShadow,
       receive: o.receiveShadow,
     };
     bucket.list.push(g);
-    buckets.set(o.material, bucket);
+    target.set(o.material, bucket);
     staticMeshes.push(o);
   });
-  for (const [material, bucket] of buckets) {
-    const merged = mergeGeometries(bucket.list, false);
-    if (!merged) {
-      release();
-      throw Error("Architecture batching failed");
+  const legacyGallery = new T.Group();
+  for (const [into, map] of [
+    [scene, buckets],
+    [legacyGallery, legacyBuckets],
+  ] as const)
+    for (const [material, bucket] of map) {
+      const merged = mergeGeometries(bucket.list, false);
+      if (!merged) {
+        release();
+        throw Error("Architecture batching failed");
+      }
+      geos.add(merged);
+      const mesh = new T.Mesh(merged, material);
+      mesh.castShadow = bucket.cast;
+      mesh.receiveShadow = bucket.receive;
+      into.add(mesh);
+      bucket.list.forEach((g) => g.dispose());
     }
-    geos.add(merged);
-    const mesh = new T.Mesh(merged, material);
-    mesh.castShadow = bucket.cast;
-    mesh.receiveShadow = bucket.receive;
-    scene.add(mesh);
-    bucket.list.forEach((g) => g.dispose());
-  }
+  scene.add(legacyGallery);
   staticMeshes.forEach((o) => o.removeFromParent());
 
   // The Shadow Gallery takes no direct sun: an unseen lid shades its skylight slot.
@@ -703,13 +725,35 @@ outgoingLight = totalDiffuse + lcSpec / max(diffuseColor.a, 0.32);
   geos.add(lidGeometry);
   mats.add(lidMaterial);
 
+  // A chapter asset that breaks its contract (e.g. a stale GLB with unknown materials) throws
+  // here, after the context exists: release it before failing over to the fallback.
+  const built = <R>(make: () => R) => {
+    try {
+      return make();
+    } catch (error) {
+      release();
+      throw error;
+    }
+  };
   // ---- The Eclipse: a baked mineral room inside the passage, lit by its own lightmaps.
-  const eclipse = createEclipse(eclipseAsset, (name, o) =>
-    mineral(name, o, detail, eclipseAsset.daylight),
+  const eclipse = built(() =>
+    createEclipse(eclipseAsset, (name, o) =>
+      mineral(name, o, detail, eclipseAsset.daylight),
+    ),
   );
   eclipse.materials.forEach((m) => mats.add(m));
   eclipse.geometry.forEach((g) => geos.add(g));
   scene.add(eclipse.group);
+
+  // ---- The Shadow Gallery: a baked hall that replaces Astra's blockout around the exhibits.
+  const gallery = built(() =>
+    createGallery(galleryAsset, (name, o) =>
+      mineral(name, o, detail, galleryAsset.daylight),
+    ),
+  );
+  gallery.materials.forEach((m) => mats.add(m));
+  gallery.geometry.forEach((g) => geos.add(g));
+  scene.add(gallery.group);
 
   // ---- Image pipeline: HDR target, bloom on the warm light lines, filmic output.
   const target = new T.WebGLRenderTarget(4, 4, {
@@ -782,9 +826,15 @@ outgoingLight = totalDiffuse + lcSpec / max(diffuseColor.a, 0.32);
     }
     camera.lookAt(look);
     eclipse.update(p);
+    gallery.update(p);
     const dark = T.MathUtils.smoothstep(p, 0.25, 0.43);
     air.copy(haze).lerp(night, dark);
     fog.density = 0.0032 + dark * 0.0078;
+    // The fog keeps its approved daylight haze through the court and the Eclipse; once the
+    // visitor is through the gate (only the hall in view) it deepens to the hall's warm dark.
+    fog.color
+      .copy(haze)
+      .lerp(hallAir, T.MathUtils.smoothstep(p, hallFog[0], hallFog[1]));
     const fade = 1 - T.MathUtils.smoothstep(p, 0.3, 0.4);
     skyMaterial.uniforms.uFade.value = fade;
     skyMaterial.uniforms.uAir.value.set(air.r, air.g, air.b);
@@ -840,6 +890,7 @@ outgoingLight = totalDiffuse + lcSpec / max(diffuseColor.a, 0.32);
       textures: renderer.info.memory.textures,
       glbBytes: bytes.byteLength,
       eclipseBytes: eclipseAsset.bytes,
+      galleryBytes: galleryAsset.bytes,
       readyMs: ready,
       compileMs,
       dpr: renderer.getPixelRatio(),
@@ -885,16 +936,34 @@ outgoingLight = totalDiffuse + lcSpec / max(diffuseColor.a, 0.32);
     compileMs = performance.now() - c;
     signal.throwIfAborted();
     // Reflections of the real court: capture the lit scene once from inside it. The probe
-    // records the exterior only, so the interior Eclipse room is left out of this one capture.
+    // records the exterior only, so the interior Eclipse room and Shadow Gallery are left out of
+    // this one capture, which therefore matches the approved P2A probe exactly.
     eclipse.group.visible = false;
+    gallery.group.visible = false;
     const capture = new T.PMREMGenerator(renderer),
       court3d = capture.fromScene(scene, 0, 0.5, 1400, {
         position: new T.Vector3(-3, 5, 24),
       });
-    capture.dispose();
     eclipse.group.visible = true;
+    gallery.group.visible = true;
     extras.push(court3d);
     scene.environment = court3d.texture;
+    // The legacy blockout has served the court probe; the Shadow Gallery replaces it.
+    legacyGallery.removeFromParent();
+    legacyGallery.traverse((o) => {
+      if (!(o instanceof T.Mesh)) return;
+      o.geometry.dispose();
+      geos.delete(o.geometry);
+    });
+    // Reflections of the hall itself, captured once from inside it with its light awake.
+    pose(gal.runtime.probeAt);
+    const hall = capture.fromScene(scene, 0, 0.3, 200, {
+      position: new T.Vector3().fromArray(gal.runtime.probe),
+    });
+    capture.dispose();
+    extras.push(hall);
+    gallery.setProbe(hall.texture);
+    pose(current);
     ready = performance.now() - start;
     addEventListener("resize", size);
     document.addEventListener("visibilitychange", visibility);

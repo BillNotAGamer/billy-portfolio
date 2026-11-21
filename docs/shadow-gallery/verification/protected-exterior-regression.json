@@ -1,0 +1,176 @@
+[
+ {
+  "frame": "hero",
+  "region [x0,y0,x1,y1]": [
+   655,
+   555,
+   812,
+   642
+  ],
+  "maxDiff": 228,
+  "pixelsOver2": 1897,
+  "pixelsOver8": 1886,
+  "over8InsideRegion": 1886,
+  "over8OutsideRegion": 0,
+  "maxDiffOutsideRegion": 0,
+  "boxOver8 [x0,y0,x1,y1]": [
+   661,
+   579,
+   739,
+   633
+  ]
+ },
+ {
+  "frame": "clean",
+  "region [x0,y0,x1,y1]": [
+   655,
+   555,
+   812,
+   642
+  ],
+  "maxDiff": 231,
+  "pixelsOver2": 1897,
+  "pixelsOver8": 1889,
+  "over8InsideRegion": 1889,
+  "over8OutsideRegion": 0,
+  "maxDiffOutsideRegion": 0,
+  "boxOver8 [x0,y0,x1,y1]": [
+   661,
+   579,
+   739,
+   633
+  ]
+ },
+ {
+  "frame": "approach",
+  "region [x0,y0,x1,y1]": [
+   706,
+   504,
+   1077,
+   690
+  ],
+  "maxDiff": 211,
+  "pixelsOver2": 8566,
+  "pixelsOver8": 8421,
+  "over8InsideRegion": 8421,
+  "over8OutsideRegion": 0,
+  "maxDiffOutsideRegion": 0,
+  "boxOver8 [x0,y0,x1,y1]": [
+   774,
+   555,
+   941,
+   657
+  ]
+ },
+ {
+  "frame": "mobile",
+  "region [x0,y0,x1,y1]": [
+   8,
+   938,
+   236,
+   1042
+  ],
+  "maxDiff": 118,
+  "pixelsOver2": 4576,
+  "pixelsOver8": 4507,
+  "over8InsideRegion": 4507,
+  "over8OutsideRegion": 0,
+  "maxDiffOutsideRegion": 0,
+  "boxOver8 [x0,y0,x1,y1]": [
+   79,
+   964,
+   189,
+   1031
+  ]
+ },
+ {
+  "frame": "mobile-360",
+  "region [x0,y0,x1,y1]": [
+   0,
+   888,
+   214,
+   988
+  ],
+  "maxDiff": 118,
+  "pixelsOver2": 4058,
+  "pixelsOver8": 3948,
+  "over8InsideRegion": 3948,
+  "over8OutsideRegion": 0,
+  "maxDiffOutsideRegion": 0,
+  "boxOver8 [x0,y0,x1,y1]": [
+   34,
+   915,
+   170,
+   977
+  ]
+ },
+ {
+  "frame": "mobile-360-vi",
+  "region [x0,y0,x1,y1]": [
+   0,
+   888,
+   214,
+   988
+  ],
+  "maxDiff": 119,
+  "pixelsOver2": 4058,
+  "pixelsOver8": 3948,
+  "over8InsideRegion": 3948,
+  "over8OutsideRegion": 0,
+  "maxDiffOutsideRegion": 1,
+  "boxOver8 [x0,y0,x1,y1]": [
+   34,
+   915,
+   170,
+   977
+  ]
+ },
+ {
+  "frame": "diag",
+  "region [x0,y0,x1,y1]": null,
+  "maxDiff": 69,
+  "pixelsOver2": 15712,
+  "pixelsOver8": 15103,
+  "over8InsideRegion": 0,
+  "over8OutsideRegion": 15103,
+  "maxDiffOutsideRegion": 69,
+  "boxOver8 [x0,y0,x1,y1]": [
+   211,
+   294,
+   584,
+   376
+  ]
+ },
+ {
+  "frame": "diag-rear",
+  "region [x0,y0,x1,y1]": null,
+  "maxDiff": 72,
+  "pixelsOver2": 7943,
+  "pixelsOver8": 7616,
+  "over8InsideRegion": 0,
+  "over8OutsideRegion": 7616,
+  "maxDiffOutsideRegion": 72,
+  "boxOver8 [x0,y0,x1,y1]": [
+   844,
+   310,
+   1164,
+   373
+  ]
+ },
+ {
+  "frame": "diag-low",
+  "region [x0,y0,x1,y1]": null,
+  "maxDiff": 170,
+  "pixelsOver2": 5797,
+  "pixelsOver8": 5726,
+  "over8InsideRegion": 0,
+  "over8OutsideRegion": 5726,
+  "maxDiffOutsideRegion": 170,
+  "boxOver8 [x0,y0,x1,y1]": [
+   305,
+   712,
+   477,
+   791
+  ]
+ }
+]

@@ -1,0 +1,507 @@
+{
+  "browser": "157.0.8103.79",
+  "base": "http://127.0.0.1:3295",
+  "scenarios": [
+    {
+      "name": "abort-during-gallery-glb",
+      "pass": true,
+      "failures": [],
+      "contexts": 1,
+      "contextsLost": 1,
+      "gpuTextures": {
+        "created": 6,
+        "deleted": 2
+      },
+      "unhandled": [],
+      "disposed": "true",
+      "state": null,
+      "canvasesInHost": 0,
+      "lateImages": [],
+      "images": [
+        {
+          "src": "astra/light-court-lightmap.jpg",
+          "ms": 17
+        },
+        {
+          "src": "eclipse/a/eclipse-daylight.jpg",
+          "ms": 11
+        },
+        {
+          "src": "eclipse/a/eclipse-light.jpg",
+          "ms": 15
+        },
+        {
+          "src": "shadow-gallery/gallery-daylight.jpg",
+          "ms": 11
+        },
+        {
+          "src": "shadow-gallery/gallery-light.jpg",
+          "ms": 17
+        }
+      ],
+      "releasedMsAfterLeaving": 987,
+      "pageErrors": []
+    },
+    {
+      "name": "abort-while-lightmaps-pending",
+      "pass": false,
+      "failures": [
+        "abandoned mount held until the lightmaps arrived: 3411"
+      ],
+      "contexts": 1,
+      "contextsLost": 1,
+      "gpuTextures": {
+        "created": 6,
+        "deleted": 2
+      },
+      "unhandled": [],
+      "disposed": "true",
+      "state": null,
+      "canvasesInHost": 0,
+      "lateImages": [
+        "shadow-gallery/gallery-daylight.jpg",
+        "shadow-gallery/gallery-light.jpg"
+      ],
+      "images": [
+        {
+          "src": "astra/light-court-lightmap.jpg",
+          "ms": 17
+        },
+        {
+          "src": "eclipse/a/eclipse-daylight.jpg",
+          "ms": 14
+        },
+        {
+          "src": "eclipse/a/eclipse-light.jpg",
+          "ms": 14
+        },
+        {
+          "src": "shadow-gallery/gallery-daylight.jpg",
+          "ms": 2980
+        },
+        {
+          "src": "shadow-gallery/gallery-light.jpg",
+          "ms": 2990
+        }
+      ],
+      "releasedMsAfterLeaving": 3411,
+      "lightmapsHeldMs": 2500,
+      "pageErrors": []
+    },
+    {
+      "name": "glb-503-while-lightmaps-loading",
+      "pass": true,
+      "failures": [],
+      "contexts": 1,
+      "contextsLost": 1,
+      "gpuTextures": {
+        "created": 6,
+        "deleted": 2
+      },
+      "unhandled": [],
+      "disposed": "true",
+      "state": "fallback",
+      "canvasesInHost": 0,
+      "lateImages": [],
+      "images": [
+        {
+          "src": "astra/light-court-lightmap.jpg",
+          "ms": 15
+        },
+        {
+          "src": "eclipse/a/eclipse-daylight.jpg",
+          "ms": 15
+        },
+        {
+          "src": "eclipse/a/eclipse-light.jpg",
+          "ms": 15
+        },
+        {
+          "src": "shadow-gallery/gallery-daylight.jpg",
+          "ms": 1513
+        },
+        {
+          "src": "shadow-gallery/gallery-light.jpg",
+          "ms": 1515
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "one-lightmap-fails-other-late",
+      "pass": true,
+      "failures": [],
+      "contexts": 1,
+      "contextsLost": 1,
+      "gpuTextures": {
+        "created": 6,
+        "deleted": 2
+      },
+      "unhandled": [],
+      "disposed": "true",
+      "state": "fallback",
+      "canvasesInHost": 0,
+      "lateImages": [],
+      "images": [
+        {
+          "src": "astra/light-court-lightmap.jpg",
+          "ms": 19
+        },
+        {
+          "src": "eclipse/a/eclipse-daylight.jpg",
+          "ms": 18
+        },
+        {
+          "src": "eclipse/a/eclipse-light.jpg",
+          "ms": 19
+        },
+        {
+          "src": "shadow-gallery/gallery-daylight.jpg",
+          "ms": "error"
+        },
+        {
+          "src": "shadow-gallery/gallery-light.jpg",
+          "ms": 2014
+        }
+      ],
+      "arrivedAfterFallback": [
+        "shadow-gallery/gallery-light.jpg"
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "abort-at-gallery-parse",
+      "pass": true,
+      "failures": [],
+      "contexts": 1,
+      "contextsLost": 1,
+      "gpuTextures": {
+        "created": 34,
+        "deleted": 30
+      },
+      "unhandled": [],
+      "disposed": "true",
+      "state": null,
+      "canvasesInHost": 0,
+      "lateImages": [],
+      "images": [
+        {
+          "src": "astra/light-court-lightmap.jpg",
+          "ms": 18
+        },
+        {
+          "src": "eclipse/a/eclipse-daylight.jpg",
+          "ms": 18
+        },
+        {
+          "src": "eclipse/a/eclipse-light.jpg",
+          "ms": 18
+        },
+        {
+          "src": "shadow-gallery/gallery-daylight.jpg",
+          "ms": 19
+        },
+        {
+          "src": "shadow-gallery/gallery-light.jpg",
+          "ms": 26
+        }
+      ],
+      "releasedMsAfterLeaving": 3162,
+      "pageErrors": []
+    },
+    {
+      "name": "mismatched-gallery-glb",
+      "pass": false,
+      "failures": [
+        "live WebGL contexts 1 (expected 0)",
+        "host not disposed: null"
+      ],
+      "contexts": 1,
+      "contextsLost": 0,
+      "gpuTextures": {
+        "created": 6,
+        "deleted": 1
+      },
+      "unhandled": [],
+      "disposed": null,
+      "state": "fallback",
+      "canvasesInHost": 0,
+      "lateImages": [],
+      "images": [
+        {
+          "src": "astra/light-court-lightmap.jpg",
+          "ms": 24
+        },
+        {
+          "src": "eclipse/a/eclipse-daylight.jpg",
+          "ms": 23
+        },
+        {
+          "src": "eclipse/a/eclipse-light.jpg",
+          "ms": 27
+        },
+        {
+          "src": "shadow-gallery/gallery-daylight.jpg",
+          "ms": 26
+        },
+        {
+          "src": "shadow-gallery/gallery-light.jpg",
+          "ms": 32
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "failed-then-successful-remount",
+      "pass": true,
+      "failures": [],
+      "contexts": 2,
+      "contextsLost": 1,
+      "gpuTextures": {
+        "created": 40,
+        "deleted": 4
+      },
+      "unhandled": [],
+      "disposed": null,
+      "state": "ready",
+      "canvasesInHost": 1,
+      "lateImages": [
+        "astra/light-court-lightmap.jpg",
+        "eclipse/a/eclipse-daylight.jpg",
+        "eclipse/a/eclipse-light.jpg",
+        "shadow-gallery/gallery-daylight.jpg",
+        "shadow-gallery/gallery-light.jpg"
+      ],
+      "images": [
+        {
+          "src": "astra/light-court-lightmap.jpg",
+          "ms": 18
+        },
+        {
+          "src": "eclipse/a/eclipse-daylight.jpg",
+          "ms": 15
+        },
+        {
+          "src": "eclipse/a/eclipse-light.jpg",
+          "ms": 17
+        },
+        {
+          "src": "shadow-gallery/gallery-daylight.jpg",
+          "ms": 17
+        },
+        {
+          "src": "shadow-gallery/gallery-light.jpg",
+          "ms": 23
+        },
+        {
+          "src": "astra/light-court-lightmap.jpg",
+          "ms": 3
+        },
+        {
+          "src": "eclipse/a/eclipse-daylight.jpg",
+          "ms": 2
+        },
+        {
+          "src": "eclipse/a/eclipse-light.jpg",
+          "ms": 2
+        },
+        {
+          "src": "shadow-gallery/gallery-daylight.jpg",
+          "ms": 2
+        },
+        {
+          "src": "shadow-gallery/gallery-light.jpg",
+          "ms": 2
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "repeated-remount-with-abandoned-loads",
+      "pass": true,
+      "failures": [],
+      "contexts": 7,
+      "contextsLost": 6,
+      "gpuTextures": {
+        "created": 154,
+        "deleted": 98
+      },
+      "unhandled": [],
+      "disposed": null,
+      "state": "ready",
+      "canvasesInHost": 1,
+      "lateImages": [
+        "astra/light-court-lightmap.jpg",
+        "eclipse/a/eclipse-daylight.jpg",
+        "eclipse/a/eclipse-light.jpg",
+        "shadow-gallery/gallery-daylight.jpg",
+        "shadow-gallery/gallery-light.jpg",
+        "astra/light-court-lightmap.jpg",
+        "eclipse/a/eclipse-daylight.jpg",
+        "eclipse/a/eclipse-light.jpg",
+        "shadow-gallery/gallery-daylight.jpg",
+        "shadow-gallery/gallery-light.jpg"
+      ],
+      "images": [
+        {
+          "src": "astra/light-court-lightmap.jpg",
+          "ms": 16
+        },
+        {
+          "src": "eclipse/a/eclipse-daylight.jpg",
+          "ms": 16
+        },
+        {
+          "src": "eclipse/a/eclipse-light.jpg",
+          "ms": 16
+        },
+        {
+          "src": "shadow-gallery/gallery-daylight.jpg",
+          "ms": 21
+        },
+        {
+          "src": "shadow-gallery/gallery-light.jpg",
+          "ms": 21
+        },
+        {
+          "src": "astra/light-court-lightmap.jpg",
+          "ms": 6
+        },
+        {
+          "src": "eclipse/a/eclipse-daylight.jpg",
+          "ms": 6
+        },
+        {
+          "src": "eclipse/a/eclipse-light.jpg",
+          "ms": 6
+        },
+        {
+          "src": "shadow-gallery/gallery-daylight.jpg",
+          "ms": 5
+        },
+        {
+          "src": "shadow-gallery/gallery-light.jpg",
+          "ms": 5
+        },
+        {
+          "src": "astra/light-court-lightmap.jpg",
+          "ms": 2
+        },
+        {
+          "src": "eclipse/a/eclipse-daylight.jpg",
+          "ms": 2
+        },
+        {
+          "src": "eclipse/a/eclipse-light.jpg",
+          "ms": 2
+        },
+        {
+          "src": "shadow-gallery/gallery-daylight.jpg",
+          "ms": 2
+        },
+        {
+          "src": "shadow-gallery/gallery-light.jpg",
+          "ms": 2
+        },
+        {
+          "src": "astra/light-court-lightmap.jpg",
+          "ms": 5
+        },
+        {
+          "src": "eclipse/a/eclipse-daylight.jpg",
+          "ms": 4
+        },
+        {
+          "src": "eclipse/a/eclipse-light.jpg",
+          "ms": 4
+        },
+        {
+          "src": "shadow-gallery/gallery-daylight.jpg",
+          "ms": 4
+        },
+        {
+          "src": "shadow-gallery/gallery-light.jpg",
+          "ms": 4
+        },
+        {
+          "src": "astra/light-court-lightmap.jpg",
+          "ms": 2
+        },
+        {
+          "src": "eclipse/a/eclipse-daylight.jpg",
+          "ms": 2
+        },
+        {
+          "src": "eclipse/a/eclipse-light.jpg",
+          "ms": 2
+        },
+        {
+          "src": "shadow-gallery/gallery-daylight.jpg",
+          "ms": 2
+        },
+        {
+          "src": "shadow-gallery/gallery-light.jpg",
+          "ms": 2
+        },
+        {
+          "src": "astra/light-court-lightmap.jpg",
+          "ms": 5
+        },
+        {
+          "src": "eclipse/a/eclipse-daylight.jpg",
+          "ms": 5
+        },
+        {
+          "src": "eclipse/a/eclipse-light.jpg",
+          "ms": 5
+        },
+        {
+          "src": "shadow-gallery/gallery-daylight.jpg",
+          "ms": 4
+        },
+        {
+          "src": "shadow-gallery/gallery-light.jpg",
+          "ms": 4
+        },
+        {
+          "src": "astra/light-court-lightmap.jpg",
+          "ms": 2
+        },
+        {
+          "src": "eclipse/a/eclipse-daylight.jpg",
+          "ms": 2
+        },
+        {
+          "src": "eclipse/a/eclipse-light.jpg",
+          "ms": 2
+        },
+        {
+          "src": "shadow-gallery/gallery-daylight.jpg",
+          "ms": 2
+        },
+        {
+          "src": "shadow-gallery/gallery-light.jpg",
+          "ms": 2
+        }
+      ],
+      "perMountCounts": [
+        {
+          "geometries": 93,
+          "textures": 28
+        },
+        {
+          "geometries": 93,
+          "textures": 28
+        },
+        {
+          "geometries": 93,
+          "textures": 28
+        }
+      ],
+      "gpuTexturesCreatedTotal": 154,
+      "liveInFinalMount": 28,
+      "pageErrors": []
+    }
+  ],
+  "pass": false
+}

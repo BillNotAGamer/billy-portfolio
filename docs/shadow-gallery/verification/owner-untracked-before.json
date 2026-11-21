@@ -1,0 +1,3167 @@
+﻿[
+    {
+        "path":  "assets-source/eclipse/assembly.json",
+        "sha256":  "4925b13e66889aa90255bfea9ccedd6404960399676dfc72939cceb01d1d4c81",
+        "bytes":  3350
+    },
+    {
+        "path":  "assets-source/eclipse/author_eclipse.py",
+        "sha256":  "3c02a93c352aa205e90bb3e0ebca81f9288cbc30a6305afc0b026ccfabc09085",
+        "bytes":  1688
+    },
+    {
+        "path":  "assets-source/eclipse/eclipse-r1-inventory.json",
+        "sha256":  "76bfa3fc6dc8987a6e88104a09dd9089e2c8ff89e226e5fcf30ba6815a39b1cc",
+        "bytes":  360
+    },
+    {
+        "path":  "assets-source/eclipse/eclipse-r1.blend",
+        "sha256":  "edbdb735c591413a8612afa56329ae16325a4cf46dad53f51b01c800c91ef43d",
+        "bytes":  544496
+    },
+    {
+        "path":  "assets-source/eclipse/eclipse-r2-b-inventory.json",
+        "sha256":  "1a5c69ee9cc54ab51c12eda19c084ba9b42360b3bd6f7cfdf982321b5e58ccb4",
+        "bytes":  379
+    },
+    {
+        "path":  "assets-source/eclipse/eclipse-r2-b.blend",
+        "sha256":  "a8eb7ff2bd8dcc2121137347f21bff9cbb48677dd23d0a3d2030774e045c791c",
+        "bytes":  760686
+    },
+    {
+        "path":  "assets-source/eclipse/eclipse.blend",
+        "sha256":  "1034488dcba42d9a1a45dbe4c658598e6103097c8c70c75c38375228d20d2124",
+        "bytes":  97810
+    },
+    {
+        "path":  "assets-source/eclipse/eclipse.blend1",
+        "sha256":  "ae54f5d2b2d516fbbc7b08d72aeb1ce9addd7e0215303a024153fb1ac9c336da",
+        "bytes":  97821
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/SHA256SUMS.txt",
+        "sha256":  "0414f11b2b8a03b8b521d2709c463fee0defe15533f961e5ecc9c46007bdfd69",
+        "bytes":  14805
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/baseline/approach.png",
+        "sha256":  "9af7ec7eb651e62fe9f36ed8feee17f8d5a450286b64c14956bb89f85799a4af",
+        "bytes":  1315580
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/baseline/capture.json",
+        "sha256":  "b1a2651a618077510bcac0f49f96fd9a05023d90a0ea0a73af5602c939efb864",
+        "bytes":  5200
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/baseline/clean.png",
+        "sha256":  "7459cea251b6bd50285ff28b054c6b7d312ef15c2d924b6938fa93744571099b",
+        "bytes":  1293052
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/baseline/diag-low.png",
+        "sha256":  "3aa20ee72747250b2609a725dec18f55af9c532c0ae48eaf2d0dc536b90a5439",
+        "bytes":  1312982
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/baseline/diag.png",
+        "sha256":  "eb730b327d54fedf20d5c82ce3ecf9f054e9cc52f49a15a8f2110a3175113911",
+        "bytes":  1305296
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/baseline/eclipse.png",
+        "sha256":  "f7e12799a4a25e6f57cce2c7ebf73494fcb3b58e5bc8c4fe24d96075c415b1e4",
+        "bytes":  640297
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/baseline/entrance.png",
+        "sha256":  "6e9260b0ec21c932d2adb2f742204e44885c5e5984be4bb92bc1a72eaa60ef43",
+        "bytes":  1175164
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/baseline/hero.png",
+        "sha256":  "1cf2bb6586fb03f487ea065844060cd5cec621f6d0d4eae8575019440a0ff936",
+        "bytes":  1356762
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/baseline/mobile-360-vi.png",
+        "sha256":  "e0d8f0879ce42a8a87551f97b4c2677b9087e545ecb8cfc0173f8d9d143deef7",
+        "bytes":  758091
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/baseline/mobile-360.png",
+        "sha256":  "682e0e0daa93d3ddaee4b3887ed135fe47290ce9d7b66b11e5ea276131d135f4",
+        "bytes":  756864
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/baseline/mobile-approach.png",
+        "sha256":  "f787a871a590eddd153ea7c5c4fd77b5c480fbf37995c4dca5fb97da4f2e983c",
+        "bytes":  647371
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/baseline/mobile-clean.png",
+        "sha256":  "af3fc1c3d627b69e42df6769bf0e9633d03f9c1fba21ac5a8db775590c6a0c53",
+        "bytes":  1024953
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/baseline/mobile-eclipse.png",
+        "sha256":  "2059fd637f0b4d9b7afca87642e3e1b369bee4af1eec0afb592ce2f47243757e",
+        "bytes":  369177
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/baseline/mobile-entrance.png",
+        "sha256":  "c0017f664c38e49869d9172a5f203a531daba8fdc687da53d465e1eeb6e54d79",
+        "bytes":  592895
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/baseline/mobile-mid.png",
+        "sha256":  "85aa5ecfcfb94b05e6fac8592a55568a87c371dec9154e69106d894f91f2308e",
+        "bytes":  776194
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/baseline/mobile-vi.png",
+        "sha256":  "b4673e9018c233f8a427e2c6821233414869bc6e0276719363fb5d38e03bab31",
+        "bytes":  864132
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/baseline/mobile.png",
+        "sha256":  "8833144430550c7f8448272904fadd672abb3fda90f3271348d012529f56bb3d",
+        "bytes":  863516
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/comparisons/01-desktop-arrival-before-after.png",
+        "sha256":  "c12d5e522dcff750e7baec4cadd87b0e01d413e261bc060ba29a0f0cfe6635e7",
+        "bytes":  3063977
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/comparisons/02-approach-entrance-before-after.png",
+        "sha256":  "8e4cf7e2c918082dc7895015d1605019bc0b4c127bf3fd0bea488810105e1872",
+        "bytes":  2524149
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/comparisons/03-diagnostic-exterior-before-after.png",
+        "sha256":  "8c486c8bd0991e612507d14e7820869f9f19893e941a704f4fbc50dcf93b8912",
+        "bytes":  2748955
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/comparisons/04-mobile-before-after.png",
+        "sha256":  "ea1108e20d71db9deb70b05f98e71158e121672b8a39dcc95a4168232cde99d5",
+        "bytes":  1369996
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/comparisons/05-eclipse-interior-preserved.png",
+        "sha256":  "062e52f02a6d5125fffd139b3739fa2a760ff937cc587c5083eeb211525d57df",
+        "bytes":  726525
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/final/approach.png",
+        "sha256":  "986cbbf4db1452b593877e5d01106bad33a22fcd61a56ccb75fc577f72c1d599",
+        "bytes":  1308525
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/final/capture.json",
+        "sha256":  "ff6c87ba5d137ee317da705833ecca0e8f186dbc48531fc0f646741a14d6ccab",
+        "bytes":  5174
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/final/clean.png",
+        "sha256":  "338d5f04e777ac93701e71c03e1db13d074456066300ae8ebefd7ac2cc3cb047",
+        "bytes":  1317633
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/final/diag-low.png",
+        "sha256":  "52bc328739bb6b7fcbbed58b460fbcb832448de81ea0088e7e2b379405538ec5",
+        "bytes":  1316363
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/final/diag.png",
+        "sha256":  "fee0c8aec49f5f2039d5b5c94cdecf6d765c0e55dc179cc1d8efd28a627dd4fa",
+        "bytes":  1309993
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/final/eclipse.png",
+        "sha256":  "396a750e4c1978fcf18898ca9c3062efe66f2a52b97a807145044dc50e3d80e7",
+        "bytes":  635018
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/final/entrance.png",
+        "sha256":  "48225dc267b1e1176d96b006caf2391bae5fc36fffc1c8a6a54bb3517fc3ee3a",
+        "bytes":  1155931
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/final/hero.png",
+        "sha256":  "c9f3225c834b61ad312a64efc4813dba6ba4435b8ef10414d4e02661b52c547e",
+        "bytes":  1377621
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/final/mobile-360-vi.png",
+        "sha256":  "a0f8adacfe7177d19b149b2d79409d4f99480fd2a2696e199a614800f5c0b22b",
+        "bytes":  758554
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/final/mobile-360.png",
+        "sha256":  "7f32f781d43ac80f8b8db8474c417db03bed910618cc176a39f05912d92d7132",
+        "bytes":  757612
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/final/mobile-approach.png",
+        "sha256":  "11f26b3ebfc7994ae7f68e9cf986da42302b5e56a23a92bc9c24444b72581022",
+        "bytes":  634488
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/final/mobile-clean.png",
+        "sha256":  "accc0efa59d3615219461ee92d6ef75fd99da43922e9f4362fe178a8e346dac6",
+        "bytes":  1024995
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/final/mobile-eclipse.png",
+        "sha256":  "24fe9df331e1d5f50fb134b8946baaa0f44aba26f870684b98ecd86aaf744204",
+        "bytes":  364187
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/final/mobile-entrance.png",
+        "sha256":  "a23483725f2c5473e70c7b9b0681eebdccd5db89126fcb9e6334004c274c8f30",
+        "bytes":  568975
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/final/mobile-mid.png",
+        "sha256":  "d768e2ce865009ed4aa6f5ae6987f6ff41f2958f918966fbe76818600fb7d0d9",
+        "bytes":  773066
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/final/mobile-vi.png",
+        "sha256":  "05db953510b9d6f37acdd97499e398b660af762ccce90c1dfca9603ea3279255",
+        "bytes":  864148
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/final/mobile.png",
+        "sha256":  "c26a60844d74fd4ddd7ea708f4e285fb96d2fa40b7e9fa92b098698b133044ae",
+        "bytes":  863554
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-360-en-continuity.webm",
+        "sha256":  "cf24e7e5ec2bee42534d6ee0f4d0aff183a3bc44e697c2eb9f83a0f6a91cdfe5",
+        "bytes":  1445492
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-360-en-p000.png",
+        "sha256":  "7f32f781d43ac80f8b8db8474c417db03bed910618cc176a39f05912d92d7132",
+        "bytes":  757612
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-360-en-p050.png",
+        "sha256":  "a0561d39f35a7e88a15e5c06efab0072074b5ffce7ff4ae66791d443bbe8116b",
+        "bytes":  703446
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-360-en-p100.png",
+        "sha256":  "8016a4deb2135b84771e8557c87479833a227ba0c24a5106bc3e03bb13664f24",
+        "bytes":  594261
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-360-en-p130.png",
+        "sha256":  "761ee9d414d703a53355a8b59e168ee978051698aebec72e2415d64c9fd3daf2",
+        "bytes":  554857
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-360-en-p155.png",
+        "sha256":  "d292f690ac920b074527f51471a73afa3f7ad5782e4288881cc2a64fd27feff5",
+        "bytes":  552259
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-360-en-p170.png",
+        "sha256":  "335f6339cef859cca133e52314116018e6fe58fe71bdaf20b7ff9e29933e9360",
+        "bytes":  599220
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-360-en-p210.png",
+        "sha256":  "4ceb25470a994b310343e0317496cc4c9144912af85a1dc27e28a9bb4ed53a10",
+        "bytes":  484988
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-360-en-p250.png",
+        "sha256":  "6e5f13defae667f5cd5f0ca19a861b34cb94d53f712dca72f9ae08a5a7b41486",
+        "bytes":  372598
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-360-vi-p000.png",
+        "sha256":  "d34333ff0a4643ff41677b015003f078fbfa811e3e9ff81c5ce3c371fe41162b",
+        "bytes":  760386
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-360-vi-p050.png",
+        "sha256":  "1b2ce1cc5c63b15db3ad8ecad6f13fdbbf7b5370a1d370af6146d95876bdb343",
+        "bytes":  705752
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-360-vi-p100.png",
+        "sha256":  "8fe906a18e610ff4693bf81991028fad05f2a9f523bfc378b103b8fbb3fe51d9",
+        "bytes":  595036
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-360-vi-p130.png",
+        "sha256":  "3f07b69d7045e3cb1d205ad46eaebce11bb444a7e050c5067c904a85e18a91e1",
+        "bytes":  555984
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-360-vi-p155.png",
+        "sha256":  "22b7f02493e903270c77565859046ad423d3ce8f6b3c3daddeeeb128ccbafacd",
+        "bytes":  554380
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-360-vi-p170.png",
+        "sha256":  "cb65cd86467655aa855a4dd26abcf7629135853235fce0cf913ab495dcd11b70",
+        "bytes":  602733
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-360-vi-p210.png",
+        "sha256":  "d93cd3db3c5ac499276284be2f778390b243465e1dbd5cfd96fe56f6c77b7655",
+        "bytes":  486685
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-360-vi-p250.png",
+        "sha256":  "b7978d5a7371f1555d2e17e3670d34a48685677011a8da9bcf8187cbb2284a01",
+        "bytes":  372497
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-390-en-continuity.webm",
+        "sha256":  "0db7437b0c9765486f15b4cbf79eada7be268c817cbe46b89bb6356b05188fb5",
+        "bytes":  1608275
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-390-en-p000.png",
+        "sha256":  "c26a60844d74fd4ddd7ea708f4e285fb96d2fa40b7e9fa92b098698b133044ae",
+        "bytes":  863554
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-390-en-p050.png",
+        "sha256":  "dc37a3617ce40a7a59a0ab9f66e0782d6e847075b50f41f0b1e297989c3d8263",
+        "bytes":  800141
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-390-en-p100.png",
+        "sha256":  "2fab53f90d51816fae5d60ef4e5e6ae58ef12cddf64577c51a66840423d83525",
+        "bytes":  678772
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-390-en-p130.png",
+        "sha256":  "1fc859a4c8d9e4cfbb37658c9937fade322bcb8c8595853d517cbec610f9a3fe",
+        "bytes":  633055
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-390-en-p155.png",
+        "sha256":  "b18e0abe69bbbc387ada7b3e0fc488bedd9f5dc434b72cffec8d68f2efe5da92",
+        "bytes":  629547
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-390-en-p170.png",
+        "sha256":  "db94011fded471b741ab0527af214e2f5d58b4721ae503b733bf499320eea586",
+        "bytes":  678570
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-390-en-p210.png",
+        "sha256":  "76587847697b9698a5c6573194b37d35dc39b44586afb90f3be1dbf357eebd12",
+        "bytes":  546000
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-390-en-p250.png",
+        "sha256":  "bf2e3ae350a422bf476c8ae6dde568b4829eaf485c33fb9994e5547c8663611c",
+        "bytes":  425836
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-390-vi-p000.png",
+        "sha256":  "05db953510b9d6f37acdd97499e398b660af762ccce90c1dfca9603ea3279255",
+        "bytes":  864148
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-390-vi-p050.png",
+        "sha256":  "d9720dfe3285db3e09a3f4d72bbe72d7e59e27af9cbc91610d84f9637be2d6a8",
+        "bytes":  801546
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-390-vi-p100.png",
+        "sha256":  "5fc3cd5c4de770be8ed6a00f53fd9a965c6bb6f00f3a20b3c8150d9da5476f4e",
+        "bytes":  680265
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-390-vi-p130.png",
+        "sha256":  "c64f26a2af4c02307dcbe62661e26553a0f68f6fe236c2ac8c77530a403ea0b3",
+        "bytes":  634269
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-390-vi-p155.png",
+        "sha256":  "6cd866674f6b8e1558ea9a73a1c64560160ff44d95e77d76e2b1b4d3f1298b91",
+        "bytes":  631562
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-390-vi-p170.png",
+        "sha256":  "8fa9ce77a1e9ed0399829a487eddfa4c4e0216d3b53e6a3449280258f0c8000c",
+        "bytes":  680513
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-390-vi-p210.png",
+        "sha256":  "52b49c84d62785420ff7c418abfc212648ae868da546eed4cdd57e3d5281ac1a",
+        "bytes":  546138
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-390-vi-p250.png",
+        "sha256":  "ca22fdb84de0cddc2f70e0645ff460d6e4f9439eed24d562987465421b08320e",
+        "bytes":  426676
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion-final/mobile-continuity.json",
+        "sha256":  "569ff41d32f253241fbf6f856b73f8e9279e083c911adf0334d11d1afbfb58fe",
+        "bytes":  254030
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-360-en-continuity.webm",
+        "sha256":  "24b55a42c9557066fe5b9ff96e8289d83af2bb60f629cba3394402d24ea7eb2e",
+        "bytes":  1454536
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-360-en-p000.png",
+        "sha256":  "682e0e0daa93d3ddaee4b3887ed135fe47290ce9d7b66b11e5ea276131d135f4",
+        "bytes":  756864
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-360-en-p050.png",
+        "sha256":  "47cc95965e6752a2d9279e55fdc3fb39a4d1851dadc71d365a47b5c1dca2a92a",
+        "bytes":  698609
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-360-en-p100.png",
+        "sha256":  "ddd09e83286663648d535e1750a889571c17304cc8463df8891d3ff296fae604",
+        "bytes":  598690
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-360-en-p130.png",
+        "sha256":  "31d710a81721fb1d6c64c2d439bea1f00f05d8796a1741e88426d5819ce7aefe",
+        "bytes":  563970
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-360-en-p155.png",
+        "sha256":  "36f9683a74a9e1fae935e24f0a9c8f4e1d0ff628c5b960f2760b3ebacf231979",
+        "bytes":  565078
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-360-en-p170.png",
+        "sha256":  "b0d66f721a2b7cc63f7358c76e3c200ff1b53e3d47ff627453d0541e42d94da3",
+        "bytes":  612568
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-360-en-p210.png",
+        "sha256":  "a1653a004f2836ef8e924d516ea05965b86b26b062049323afbc0fca585a038c",
+        "bytes":  509391
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-360-en-p250.png",
+        "sha256":  "23c0f4b52833ebc6dac5a74e70caec795ba6077a3cfea5b331d01fec2e623aee",
+        "bytes":  374377
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-360-vi-p000.png",
+        "sha256":  "e0d8f0879ce42a8a87551f97b4c2677b9087e545ecb8cfc0173f8d9d143deef7",
+        "bytes":  758091
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-360-vi-p050.png",
+        "sha256":  "8a5637ae885fb3f1695a84dc776e720b9f9e7ac10d4e512bd5cc3769b1ffcf84",
+        "bytes":  700417
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-360-vi-p100.png",
+        "sha256":  "026de92d6edbfea56dac558206f6df5f3b87bafefb352e3df34dad93589d3780",
+        "bytes":  600111
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-360-vi-p130.png",
+        "sha256":  "84029da22ea7f2b3867e6c022437d20415e7d14d5c7bd4f1a459fee4f79b24d9",
+        "bytes":  564932
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-360-vi-p155.png",
+        "sha256":  "14dda45f706ce28de73093f842173554e2c4c5640e155a776f768f68ebf790cf",
+        "bytes":  566616
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-360-vi-p170.png",
+        "sha256":  "f559139c9220eed1e2dca3a240a476adddc49ea21ce0826871545c25104c7ebf",
+        "bytes":  614285
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-360-vi-p210.png",
+        "sha256":  "ce0ad6dd06d5af93d42de163c5cacfc3876d99e8c6c1c1a9ac5406e388122914",
+        "bytes":  508718
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-360-vi-p250.png",
+        "sha256":  "6389c86ba16081938346617c34692b3e1d8633e55a749d14dda4949a4480d364",
+        "bytes":  374767
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-390-en-continuity.webm",
+        "sha256":  "c2226415dc281af002e32ff90944dbe353688188435a026b5145ba9c9125a16e",
+        "bytes":  1661710
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-390-en-p000.png",
+        "sha256":  "8833144430550c7f8448272904fadd672abb3fda90f3271348d012529f56bb3d",
+        "bytes":  863516
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-390-en-p050.png",
+        "sha256":  "02e44943da7ec34f59c387c3a1db3dcd298f5687961e38d79751ff81f7207c60",
+        "bytes":  797874
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-390-en-p100.png",
+        "sha256":  "ec5d32ba672565bc06eeb128dd5b2e204e30654c33151cb32d692af95e43bf6f",
+        "bytes":  687854
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-390-en-p130.png",
+        "sha256":  "ec6279ab79026ba07f8f6e5c9b3d48a222a0f70b31d82ee39e4ea2ea5b29380c",
+        "bytes":  644187
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-390-en-p155.png",
+        "sha256":  "c2232e83c52a3713364085c10bcd947cef0153aea66d67482ec5317ad093274c",
+        "bytes":  644495
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-390-en-p170.png",
+        "sha256":  "144046a24c6c3bfa97ea30dde3652e2eebde1edd9e220b86bf03f694f02aaeb4",
+        "bytes":  693144
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-390-en-p210.png",
+        "sha256":  "ff6b15d80ddacd5b16f97015b3e29cc029a023f764158127e837817c59bf014f",
+        "bytes":  571583
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-390-en-p250.png",
+        "sha256":  "ef3194e1f7293a554a7291b60d4cdf6f87d586216d739f2019dd23246a89c8ae",
+        "bytes":  430599
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-390-vi-p000.png",
+        "sha256":  "b4673e9018c233f8a427e2c6821233414869bc6e0276719363fb5d38e03bab31",
+        "bytes":  864132
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-390-vi-p050.png",
+        "sha256":  "ed10d029b645d3c96bc9d85dcc1898aadfe1d4d45f9da68bf6729d07fe004256",
+        "bytes":  797898
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-390-vi-p100.png",
+        "sha256":  "f672e3079e4b784615aa5288a46b6c144e06328e13d8055306c7ec380038ea7c",
+        "bytes":  688331
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-390-vi-p130.png",
+        "sha256":  "4df83d7a7aaed704b416c32b599fcb3a02118bf6c2d632f6a78a66b908baed5a",
+        "bytes":  644948
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-390-vi-p155.png",
+        "sha256":  "978ff8c1ffd695c10b34752485c7c3c1dd290906caae1dea5a43822cc4261f01",
+        "bytes":  646255
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-390-vi-p170.png",
+        "sha256":  "46c872d094baa4602c22f0c9b4d46fd33938ccdd17e90cf088eaa3b1437ba8af",
+        "bytes":  695003
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-390-vi-p210.png",
+        "sha256":  "d22d6d3af3d9d2b1233f6c8d996f52185b471d14627d491710ede4ab144fc735",
+        "bytes":  572862
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-390-vi-p250.png",
+        "sha256":  "6268898a176d703abb343c21feea45257de35a0766d7c5788033f458bc395bd8",
+        "bytes":  431322
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/mobile-motion/mobile-continuity.json",
+        "sha256":  "85f8d7174b3e8b2c714df87b143fa30c4f0de3c7e4123825d864ba60dcb73be2",
+        "bytes":  253995
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/approach.png",
+        "sha256":  "02ec81afc399ddabecc7d65a77fe28fc4dc04d1bdceb3b28ac0f4261fc9d85ab",
+        "bytes":  938705
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/arrival.png",
+        "sha256":  "c9f3225c834b61ad312a64efc4813dba6ba4435b8ef10414d4e02661b52c547e",
+        "bytes":  1377621
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/eclipse.png",
+        "sha256":  "6a6ad25a909b151f03c7c1510e319d2d1d1f6eee21f7359ac72c55aea4a77010",
+        "bytes":  626892
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/freight-open.png",
+        "sha256":  "495165dd115fefb10b2b1bdbf1551460b4e1d1c78d05472620acf92222292974",
+        "bytes":  663369
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/freight.png",
+        "sha256":  "fbc8dae1235d864d1e1be8cd79322e4be2e68744905737bd279ec9db91e627c8",
+        "bytes":  686653
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/gallery.png",
+        "sha256":  "fd1dd1fbbae0163f9101269b1bccb2c1f35c4f265699a58d55b76ee071911bdb",
+        "bytes":  685142
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/hospitality-open.png",
+        "sha256":  "c6b6205d1e34e354860a98bec72e9776c2490e45de62886a975962c2c819cc4e",
+        "bytes":  650458
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/hospitality.png",
+        "sha256":  "b9a8672682d190cbd9f6f38b953125c5a874a769370ec8aafaa4a2c9e8b04893",
+        "bytes":  660190
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/maker.png",
+        "sha256":  "c56e80e428587c65b5ed67b78daadc92dd41d97ff94f686d8d71a43ecf14f2ab",
+        "bytes":  641630
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/mobile-en-arrival.png",
+        "sha256":  "6e3a830c20cd5d055db4f4c589ecbe2444a425f3c9db75d91e87119bd1e6e1fd",
+        "bytes":  302213
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/mobile-en-freight.png",
+        "sha256":  "047383af95e7873f15358883ae24ecff11eb87400f048dcdb9bf43866eca872f",
+        "bytes":  165605
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/mobile-en-gallery.png",
+        "sha256":  "bff12994767329305ff2ee3c546d12cb8a6117a0ad81e6637f64e62549800354",
+        "bytes":  131024
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/mobile-en-maker.png",
+        "sha256":  "c31d92ef37e8c28e8c00d120b30933de67ec873532035c75905ae191e54b5c43",
+        "bytes":  134768
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/mobile-vi-arrival.png",
+        "sha256":  "a61c2aca89704cb4ba5dc2fc9d7ec7a9a2a607d498edb333ab3961985da360da",
+        "bytes":  302543
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/mobile-vi-freight.png",
+        "sha256":  "8e183661d35d670b46356889c936d7f427867095ec6392956245ded37b9309ab",
+        "bytes":  165697
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/mobile-vi-gallery.png",
+        "sha256":  "0683073e141a3135dcf749221e42413ad4083c23d9bee2b7be9c3e98447996a6",
+        "bytes":  130503
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/mobile-vi-maker.png",
+        "sha256":  "aac632f956b8e82a91998bb91bbfdc1b643312a9c3ee26ea8e35e0623cd93706",
+        "bytes":  135891
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/no-javascript.png",
+        "sha256":  "00ca074c07d30776201232f6f9235651617a5c0e4c4c35228252be8e4a44e892",
+        "bytes":  380444
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/no-webgl.png",
+        "sha256":  "1378c4ee252c7bf719072034de930e543a3b489b4377213d58617c2336fa5577",
+        "bytes":  274537
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/portal-open.png",
+        "sha256":  "ee39528d9a15c397bfe907ab1180e8e9c98c2128c0d797297b24c784f0dc29a8",
+        "bytes":  612013
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/portal.png",
+        "sha256":  "f03fc9da148f75b8ae79d383c1f442d8582f6ac6480ed8e720d5a5f3c3aa992b",
+        "bytes":  623543
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/reduced-motion.png",
+        "sha256":  "7cd2f18c2b2e53481946d2215ca7552901340ff23db732baf4c322956a51fcd6",
+        "bytes":  685235
+    },
+    {
+        "path":  "docs/astra/evidence/p1b/review-package/receipts/verify-recovery/verification.json",
+        "sha256":  "a40cac3bd9a9d2ec86f76b1bfa7b1417ddab055940565742e218668cb5cee726",
+        "bytes":  130158
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/SHA256SUMS.txt",
+        "sha256":  "88936dd5aecf67e10ed3eda46caee270a925406feee19ce06be03a72124cb7ff",
+        "bytes":  6007
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/baseline/approach.png",
+        "sha256":  "986cbbf4db1452b593877e5d01106bad33a22fcd61a56ccb75fc577f72c1d599",
+        "bytes":  1308525
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/baseline/capture.json",
+        "sha256":  "49302d156f97943e0b781f9bdb445eb9d934ca79d2d28b5661d5946ea8938ebc",
+        "bytes":  2964
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/baseline/clean.png",
+        "sha256":  "338d5f04e777ac93701e71c03e1db13d074456066300ae8ebefd7ac2cc3cb047",
+        "bytes":  1317633
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/baseline/eclipse.png",
+        "sha256":  "396a750e4c1978fcf18898ca9c3062efe66f2a52b97a807145044dc50e3d80e7",
+        "bytes":  635018
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/baseline/gallery.png",
+        "sha256":  "dd30d6607ac7e18d8459572befbd9bd9c0059ee6f4149f96fada07756959dce0",
+        "bytes":  685251
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/baseline/hero.png",
+        "sha256":  "c9f3225c834b61ad312a64efc4813dba6ba4435b8ef10414d4e02661b52c547e",
+        "bytes":  1377621
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/baseline/mobile-360-vi.png",
+        "sha256":  "a0f8adacfe7177d19b149b2d79409d4f99480fd2a2696e199a614800f5c0b22b",
+        "bytes":  758554
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/baseline/mobile-360.png",
+        "sha256":  "7f32f781d43ac80f8b8db8474c417db03bed910618cc176a39f05912d92d7132",
+        "bytes":  757612
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/baseline/mobile-vi.png",
+        "sha256":  "05db953510b9d6f37acdd97499e398b660af762ccce90c1dfca9603ea3279255",
+        "bytes":  864148
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/baseline/mobile.png",
+        "sha256":  "c26a60844d74fd4ddd7ea708f4e285fb96d2fa40b7e9fa92b098698b133044ae",
+        "bytes":  863554
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/comparisons/01-desktop-arrival-approach-before-after.png",
+        "sha256":  "fad6afc3c51c7f7d841ca51aa5bdec8fec6019deba23c41cad43848ab4b6a285",
+        "bytes":  1668325
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/comparisons/02-eclipse-gallery-before-after.png",
+        "sha256":  "9cf297e2953156e24f9e22095198fb3fce62d5b0200c8f2a230bccdd04dc0779",
+        "bytes":  932667
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/comparisons/03-mobile-arrival-before-after.png",
+        "sha256":  "9bb53eea4d9e776ae94501d10917444b3fd528f1fd47b41bac59ea2b454714fb",
+        "bytes":  1323586
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/final/approach.png",
+        "sha256":  "986cbbf4db1452b593877e5d01106bad33a22fcd61a56ccb75fc577f72c1d599",
+        "bytes":  1308525
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/final/capture.json",
+        "sha256":  "98fa98d23bd622c0a79c63f730f6824890353c32ada22bb8098a4359b66bea32",
+        "bytes":  2939
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/final/clean.png",
+        "sha256":  "338d5f04e777ac93701e71c03e1db13d074456066300ae8ebefd7ac2cc3cb047",
+        "bytes":  1317633
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/final/eclipse.png",
+        "sha256":  "396a750e4c1978fcf18898ca9c3062efe66f2a52b97a807145044dc50e3d80e7",
+        "bytes":  635018
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/final/gallery.png",
+        "sha256":  "dd30d6607ac7e18d8459572befbd9bd9c0059ee6f4149f96fada07756959dce0",
+        "bytes":  685251
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/final/hero.png",
+        "sha256":  "c9f3225c834b61ad312a64efc4813dba6ba4435b8ef10414d4e02661b52c547e",
+        "bytes":  1377621
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/final/mobile-360-vi.png",
+        "sha256":  "a0f8adacfe7177d19b149b2d79409d4f99480fd2a2696e199a614800f5c0b22b",
+        "bytes":  758554
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/final/mobile-360.png",
+        "sha256":  "7f32f781d43ac80f8b8db8474c417db03bed910618cc176a39f05912d92d7132",
+        "bytes":  757612
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/final/mobile-vi.png",
+        "sha256":  "05db953510b9d6f37acdd97499e398b660af762ccce90c1dfca9603ea3279255",
+        "bytes":  864148
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/final/mobile.png",
+        "sha256":  "c26a60844d74fd4ddd7ea708f4e285fb96d2fa40b7e9fa92b098698b133044ae",
+        "bytes":  863554
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/npm-audit-after.json",
+        "sha256":  "d2ce8db865c6ef44093c05a701fbffcfbbda6f98e739955c16d432f1ae381956",
+        "bytes":  4458
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/npm-audit-before.json",
+        "sha256":  "c9e874496ba8ddc93ebf5780bc6d9923f338b34a66e9de171b55054d3bdb9c20",
+        "bytes":  5918
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/approach.png",
+        "sha256":  "1cac215781780b458f90d719bea04bdceeb77faef75d69aad5bbf4bd8dd280ea",
+        "bytes":  938624
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/arrival.png",
+        "sha256":  "c9f3225c834b61ad312a64efc4813dba6ba4435b8ef10414d4e02661b52c547e",
+        "bytes":  1377621
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/eclipse.png",
+        "sha256":  "98d1cee65fd26f9678ad584cbb133951b3081ab036ce6b26dd990173989b20ff",
+        "bytes":  626904
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/freight-open.png",
+        "sha256":  "1df18ccc1492f4bd9977f6b38d941fdc0aaa4eff57f7f9efac68c503e048eac2",
+        "bytes":  662939
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/freight.png",
+        "sha256":  "60286d910849ed819a207e52e580764d98e013b257b539098c70d3e63e1c42ec",
+        "bytes":  686714
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/gallery.png",
+        "sha256":  "b850a2740e164c56a86d4eeb8247d42590d12838b91c88ea3df30a6c6d684430",
+        "bytes":  685123
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/hospitality-open.png",
+        "sha256":  "c6b6205d1e34e354860a98bec72e9776c2490e45de62886a975962c2c819cc4e",
+        "bytes":  650458
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/hospitality.png",
+        "sha256":  "846fdd0aaf1283fb5a244def0959c6eba13f232dfe222fc8e01a8860a7e35c5a",
+        "bytes":  660202
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/maker.png",
+        "sha256":  "b59bd678c824ef4aac50f3fb5ba26e56d1f90cc332548fc55004e9d2c1fee346",
+        "bytes":  641437
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/mobile-en-arrival.png",
+        "sha256":  "6e3a830c20cd5d055db4f4c589ecbe2444a425f3c9db75d91e87119bd1e6e1fd",
+        "bytes":  302213
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/mobile-en-freight.png",
+        "sha256":  "105852cf1023501036193408f80dcfd0befd571eb9c9d56c71e8451e9b245b14",
+        "bytes":  165632
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/mobile-en-gallery.png",
+        "sha256":  "d6535393a9b92d089d523afcacb05ff788fd681063beb4c3bf32ca0506408786",
+        "bytes":  131017
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/mobile-en-maker.png",
+        "sha256":  "9025a7c51f8f31da92091a32c1e984e7b2f712009245906bc7fdf4362e8e4704",
+        "bytes":  134642
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/mobile-vi-arrival.png",
+        "sha256":  "a61c2aca89704cb4ba5dc2fc9d7ec7a9a2a607d498edb333ab3961985da360da",
+        "bytes":  302543
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/mobile-vi-freight.png",
+        "sha256":  "8e183661d35d670b46356889c936d7f427867095ec6392956245ded37b9309ab",
+        "bytes":  165697
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/mobile-vi-gallery.png",
+        "sha256":  "4d46946fea3b02be6d8b324f2811dfd2e89d4fbc6807282465bf5ba309c93878",
+        "bytes":  130479
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/mobile-vi-maker.png",
+        "sha256":  "74a3fee252fe889a2c8d7a3ae56c501131dc6cd59556f078d0f3ba9f13ee973a",
+        "bytes":  135890
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/no-javascript.png",
+        "sha256":  "00ca074c07d30776201232f6f9235651617a5c0e4c4c35228252be8e4a44e892",
+        "bytes":  380444
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/no-webgl.png",
+        "sha256":  "8ab123b16c0523a2438e31c7bb47d16938545efe6190a1e544b1498b91d31dc2",
+        "bytes":  273603
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/portal-open.png",
+        "sha256":  "a29e51e48d5c8b6d29d61bde275ad14da7b0fd466b7aaaca41a8c0b678d1aba9",
+        "bytes":  612020
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/portal.png",
+        "sha256":  "f03fc9da148f75b8ae79d383c1f442d8582f6ac6480ed8e720d5a5f3c3aa992b",
+        "bytes":  623543
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/reduced-motion.png",
+        "sha256":  "7cd2f18c2b2e53481946d2215ca7552901340ff23db732baf4c322956a51fcd6",
+        "bytes":  685235
+    },
+    {
+        "path":  "docs/astra/evidence/sec-01/review-package/receipts/verify-recovery/verification.json",
+        "sha256":  "b1ef9e29dc0f0d5a15f8c80ef88df54f388447ff3bc733f91eb6de256798a7be",
+        "bytes":  132266
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-later/capture.json",
+        "sha256":  "c12ad1fe90e13ec13becd78ebf44ec13c57b1898a10b80962d968e3bced0775f",
+        "bytes":  2205
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-later/d-0.6.png",
+        "sha256":  "3431fdf9a9cd8f772e9c4428c77d44446ee53078a489d2adfc7fe2eeac3f832d",
+        "bytes":  686956
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-later/d-0.72.png",
+        "sha256":  "b979f1d11f916562d7891d4eb3f3946e7664a89852e3cbd688583c9e6d869ce1",
+        "bytes":  660634
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-later/d-0.84.png",
+        "sha256":  "f21c382b536c325cf47a47c37f54b64778e6ebfdf0376948289dda24fd4a4edf",
+        "bytes":  623791
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-later/d-1.png",
+        "sha256":  "5182bbe1ee3b8e9da2885363f812bd844408baba6d9989d6901950e51b73fce1",
+        "bytes":  641506
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-later/m360-vi-1.png",
+        "sha256":  "6c2e3e9d0a84eade6b5114486865beff0feca925826b991fae6eda124e02507d",
+        "bytes":  307666
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-later/m390-0.6.png",
+        "sha256":  "d47606bd974f56931fb26460030d765dda05a9faee5aea15b930fd6ac282b102",
+        "bytes":  445116
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/capture.json",
+        "sha256":  "2419984d73612195c88fb68d66b9ae2c126b9efcab7202360bf573519969c235",
+        "bytes":  11744
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/clean.png",
+        "sha256":  "338d5f04e777ac93701e71c03e1db13d074456066300ae8ebefd7ac2cc3cb047",
+        "bytes":  1317633
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/d-0.13.png",
+        "sha256":  "986cbbf4db1452b593877e5d01106bad33a22fcd61a56ccb75fc577f72c1d599",
+        "bytes":  1308525
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/d-0.2.png",
+        "sha256":  "48225dc267b1e1176d96b006caf2391bae5fc36fffc1c8a6a54bb3517fc3ee3a",
+        "bytes":  1155931
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/d-0.214.png",
+        "sha256":  "4ca245720a306e5cda54ebd49122a4368e84348df68c1dcc672de2776d16ba99",
+        "bytes":  1081249
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/d-0.216.png",
+        "sha256":  "7620785011ab7f0ecd9a4c5b2fcc26319495d1e56dcf58790af3d70bd07a4637",
+        "bytes":  1073826
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/d-0.25.png",
+        "sha256":  "e7e413401f73dcbaebb05371e742b361533ddc616f7b783a623ad4fabebfb50e",
+        "bytes":  939214
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/d-0.27.png",
+        "sha256":  "29d5b1c9dc339e2041f41b0e33c8c5df0aee1be030d6f4f3e57621e38dabf879",
+        "bytes":  945342
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/d-0.3.png",
+        "sha256":  "8295c5894651123dc18d750d489f9d884155ad1bf3a7fcf5ba7e67d006012d8c",
+        "bytes":  843084
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/d-0.33.png",
+        "sha256":  "12c6045b8a0a56db91edc5a0ff5408c6e906f9cd31a6d0d3fc1ec3b69808bd43",
+        "bytes":  772249
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/d-0.36.png",
+        "sha256":  "396a750e4c1978fcf18898ca9c3062efe66f2a52b97a807145044dc50e3d80e7",
+        "bytes":  635018
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/d-0.379.png",
+        "sha256":  "d000e67fe27e9d6b85896ee988f786818208688ab4ae5e06778e00ccf2cda83a",
+        "bytes":  643974
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/d-0.381.png",
+        "sha256":  "19e6141acf6779aa26b6c0ab2738581a63485cd72fac330206123fb784ac1385",
+        "bytes":  627806
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/d-0.4.png",
+        "sha256":  "9a81b5c4001fcc21cf30156205b4d3923f7bad93e152ae8258400af86a2e6c92",
+        "bytes":  654011
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/d-0.43.png",
+        "sha256":  "8c17e92b25dce2404925c74f77b63a864cf52cf8d30199d7960a272558f95f0e",
+        "bytes":  670368
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/d-0.464.png",
+        "sha256":  "99d8f9ee568c9d700b454b44d67f4753b1f7a187d7bfaad182b7817437ca33b3",
+        "bytes":  687720
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/d-0.466.png",
+        "sha256":  "750fd3adbc3bcefff7799c8d4d9730ec3b78a73091c0c22593c0b84a43f1ef36",
+        "bytes":  685381
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/d-0.47.png",
+        "sha256":  "dd30d6607ac7e18d8459572befbd9bd9c0059ee6f4149f96fada07756959dce0",
+        "bytes":  685251
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/hero.png",
+        "sha256":  "c9f3225c834b61ad312a64efc4813dba6ba4435b8ef10414d4e02661b52c547e",
+        "bytes":  1377621
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/m360-hero.png",
+        "sha256":  "455a74dd4763765b37b1dcd71749007caf136cdac33ffa00c8d07d9b8563c69a",
+        "bytes":  759364
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/m360-vi-0.25.png",
+        "sha256":  "8b9db37a0dbaa29b2bd0393d7e1c8def90ed7fd318cc7e7d7fc3155bdb8d908b",
+        "bytes":  379032
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/m360-vi-0.3.png",
+        "sha256":  "66f7900f41881aa6d74395f60ccc165a7c67d4b6ed973e9df0d3c15335266b17",
+        "bytes":  397015
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/m360-vi-0.33.png",
+        "sha256":  "876641fd7ff35fbec00a2930dea45801096c80260a8c43bb0e4c0f5fd1e8c726",
+        "bytes":  380116
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/m360-vi-0.36.png",
+        "sha256":  "8d0fc64d0aedc2adc688aa7cac319871a2f6868315369c306b2548ddd5d6ce17",
+        "bytes":  319542
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/m360-vi-0.4.png",
+        "sha256":  "30db9aafe02ce326454b3f5e5ef646a4d93dca97ffed300233a41f28c2feb827",
+        "bytes":  292205
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/m360-vi-0.47.png",
+        "sha256":  "b8c2a3f5aae1696490c82cac6220aa6f6bd8fbbcb5575a1875c384dc3b6de8b3",
+        "bytes":  314190
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/m390-0.25.png",
+        "sha256":  "b121d7ca911747b538f11373a85aafa1e00fbbc89fa6478195e1721f6b638701",
+        "bytes":  427838
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/m390-0.3.png",
+        "sha256":  "a080080409bf372417fcd6ca2c31d7967b3eda9bd3e770782b4c8e235224d50e",
+        "bytes":  442772
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/m390-0.33.png",
+        "sha256":  "32f77e673ecc77d4cbddd6348c13bab850145c3d281377a90cc72cecf1fce65e",
+        "bytes":  424700
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/m390-0.36.png",
+        "sha256":  "b62503dd59269757c9ed92c3fbbd0d87b6c29afcfb4a51e11ff23afb53a22235",
+        "bytes":  364270
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/m390-0.4.png",
+        "sha256":  "17ba91e32019eee1e4c42a99bae37e5b8a5b510317fd72ca547815980c036e38",
+        "bytes":  332831
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/m390-0.47.png",
+        "sha256":  "458bf9aa7bbdcd7d5e0d026e2c6571ae902d948e9642dbfb23e1ce33e401f9c2",
+        "bytes":  353844
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/A-original/m390-hero.png",
+        "sha256":  "23be48b2fcb4fa767bb2a5161f53b46b038e054212522d8d7d7dfa123f4d1804",
+        "bytes":  863258
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-later/capture.json",
+        "sha256":  "921d505cee5170e8af74364332e1475e8dbb36d46ad12d00beaf394f6a58bc24",
+        "bytes":  2411
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-later/d-0.6.png",
+        "sha256":  "3431fdf9a9cd8f772e9c4428c77d44446ee53078a489d2adfc7fe2eeac3f832d",
+        "bytes":  686956
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-later/d-0.72.png",
+        "sha256":  "b979f1d11f916562d7891d4eb3f3946e7664a89852e3cbd688583c9e6d869ce1",
+        "bytes":  660634
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-later/d-0.84.png",
+        "sha256":  "f21c382b536c325cf47a47c37f54b64778e6ebfdf0376948289dda24fd4a4edf",
+        "bytes":  623791
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-later/d-1.png",
+        "sha256":  "5182bbe1ee3b8e9da2885363f812bd844408baba6d9989d6901950e51b73fce1",
+        "bytes":  641506
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-later/m360-vi-1.png",
+        "sha256":  "6c2e3e9d0a84eade6b5114486865beff0feca925826b991fae6eda124e02507d",
+        "bytes":  307666
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-later/m390-0.6.png",
+        "sha256":  "d47606bd974f56931fb26460030d765dda05a9faee5aea15b930fd6ac282b102",
+        "bytes":  445116
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/capture.json",
+        "sha256":  "dc12f0be56f10a7395faaf2c40613dd1ae1f3a2e4903a8252d68148eca7360eb",
+        "bytes":  16630
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/clean.png",
+        "sha256":  "ef609603e85d00936ead947be6fc315ed14b85bd8a902b5f210bbe3ae6b4760b",
+        "bytes":  1320848
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/d-0.13.png",
+        "sha256":  "8bc57724c6ec14985b9c8d6376cac39f9d4e67843998e3a3601dd99ea04f39b8",
+        "bytes":  1324691
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/d-0.2.png",
+        "sha256":  "ec625187c49d0efe2bfac39c14214804b1070365f0486ae3c26e973de85faa8f",
+        "bytes":  1193086
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/d-0.214.png",
+        "sha256":  "07d947439fc0c5a12c3bf6618e5e63063ca69c6825ff20ebe211b7469fbed1a0",
+        "bytes":  1136039
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/d-0.216.png",
+        "sha256":  "b4792803b5ae1c9eb826da3fbef0ed0569b1f7b44438c7c6cf8d6294af67d743",
+        "bytes":  1129837
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/d-0.25.png",
+        "sha256":  "9c7a6cf2808989d208dfb29842727a788150e2d931813a940061a736885a7c23",
+        "bytes":  1045165
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/d-0.27.png",
+        "sha256":  "139f5420dee9ca75cd77ad2890fe8a93e712e4c777efb6053335c8cedd1ac749",
+        "bytes":  1058639
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/d-0.3.png",
+        "sha256":  "e2762ecdb8acf8df2347c90c624327782f2ae4dd4ac1b5b8324503b1760ce9af",
+        "bytes":  1084644
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/d-0.33.png",
+        "sha256":  "ad3a31ad44d9a5cd46c6007e634abe6192f17bcf083f4b2adb583062034e7732",
+        "bytes":  976084
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/d-0.36.png",
+        "sha256":  "fce39634b0d7482870e98f759de26e48f82a89efb37f11c89a1c5a415f819ffc",
+        "bytes":  913747
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/d-0.379.png",
+        "sha256":  "329d6a8c7c4db29e98c081743ffe3dfe522239bbd1a367bcecc03319e209cf0a",
+        "bytes":  878412
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/d-0.381.png",
+        "sha256":  "e1844ea8e5ad712c425e3984523e3aed9b2c32d439163136c75ca4adea4b3ef1",
+        "bytes":  872806
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/d-0.4.png",
+        "sha256":  "a1d4e66548127e95e6c835aabbe345af13fd5c48af5687584730315b4f23e92c",
+        "bytes":  672940
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/d-0.43.png",
+        "sha256":  "1550d29b352b8df12b1fd9c29682ea06c140b2b9534daa1d40c31acd7e1f8a6d",
+        "bytes":  666622
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/d-0.464.png",
+        "sha256":  "99d8f9ee568c9d700b454b44d67f4753b1f7a187d7bfaad182b7817437ca33b3",
+        "bytes":  687720
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/d-0.466.png",
+        "sha256":  "750fd3adbc3bcefff7799c8d4d9730ec3b78a73091c0c22593c0b84a43f1ef36",
+        "bytes":  685381
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/d-0.47.png",
+        "sha256":  "dd30d6607ac7e18d8459572befbd9bd9c0059ee6f4149f96fada07756959dce0",
+        "bytes":  685251
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/hero.png",
+        "sha256":  "fc06a1dc53ab5de4099e34f755708c08913fa114f330691502d75be66f18bb7c",
+        "bytes":  1380194
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m360-0.25.png",
+        "sha256":  "941f7af5cf32755ad452974290e7f3fa3a817bed91b2d03eaf02f29ded912e2d",
+        "bytes":  484890
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m360-0.3.png",
+        "sha256":  "ca111da3ea3f845bc21a7a1160cd814cece76d38cba50aaf406730b6bd937626",
+        "bytes":  646336
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m360-0.33.png",
+        "sha256":  "b3eddabbe7234e7d4b3559b65a16062433181eba23cae54c2fa6aa52d25403de",
+        "bytes":  575126
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m360-0.36.png",
+        "sha256":  "d5d24e3933b9107c2ba4183498f9145947e2a46f65f38dc8f2d7b8c1b5c60cd0",
+        "bytes":  478954
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m360-0.4.png",
+        "sha256":  "96523abe54a27df1fb1e015adf58c9ab7bf07c2ae5c76f1ed052891bedc540e3",
+        "bytes":  288099
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m360-0.47.png",
+        "sha256":  "c853a12b8af777026277a8a06323abb43810a9e0e21bf8473635ebf02584858a",
+        "bytes":  313625
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m360-vi-0.25.png",
+        "sha256":  "94453b7f95fb25b5ccc2a80d66a4e716185162c834167549dccd8f47d84da1ab",
+        "bytes":  485001
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m360-vi-0.3.png",
+        "sha256":  "1682a84db7b214d8ac069c6b0e6afebbee53e4fc87505931fa90a0753b8ac9b7",
+        "bytes":  647043
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m360-vi-0.33.png",
+        "sha256":  "0e11397dfebc5d8464e254146944067f667e8a397a6967887fe71890b28667e3",
+        "bytes":  575665
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m360-vi-0.36.png",
+        "sha256":  "2c020b84fc0ae99dfc9bf43393192acff530ea25d0bc131dc0e74e54e36f600c",
+        "bytes":  479811
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m360-vi-0.4.png",
+        "sha256":  "04cca6e351d373ebef20fb0acb9b6e7f5c722e86f53285cb1e4e21467b511cba",
+        "bytes":  289062
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m360-vi-0.47.png",
+        "sha256":  "b8c2a3f5aae1696490c82cac6220aa6f6bd8fbbcb5575a1875c384dc3b6de8b3",
+        "bytes":  314190
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m390-0.25.png",
+        "sha256":  "7fc5e3d389cfc6f863dc05038ce1b6f68aa4b3c4c1aa7e0d60d2a8c0e6c296da",
+        "bytes":  551305
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m390-0.3.png",
+        "sha256":  "99b8f3b0f07d1cd7c6c6cdec5241be7b2a291106c3b4495f1c2034ac04530dbe",
+        "bytes":  725243
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m390-0.33.png",
+        "sha256":  "f58e25b533e47070a8a4fbef0477c2d42e364bd1c1685cde602ff09969b711d2",
+        "bytes":  654937
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m390-0.36.png",
+        "sha256":  "e4db827130869f4e9c065126740c8ef1b5b3cfde5760cc76a09c984c97dc4094",
+        "bytes":  546848
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m390-0.4.png",
+        "sha256":  "e3ffe046ea32220d9bc118d63c968bc2755da7fb92e6749bcad42c82fa2443ab",
+        "bytes":  328540
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m390-0.47.png",
+        "sha256":  "fbba45ef413ced52fd137485eb9dc14cfaa09e3d4a8ed2bda1aa043cf838ced2",
+        "bytes":  353826
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m390-vi-0.25.png",
+        "sha256":  "57dec3bffc1f948d62fbfb40712ce6722e8b057206d849076431778f0a95b2a3",
+        "bytes":  551613
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m390-vi-0.3.png",
+        "sha256":  "037dab9c7fb71337c0b37126d791fbfa9180d287fd128b0aa99875928d3016e2",
+        "bytes":  725455
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m390-vi-0.33.png",
+        "sha256":  "579f03ff89114dcc949ffa6d714346c655bda821dc000fe693cb42490ca1d381",
+        "bytes":  655254
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m390-vi-0.36.png",
+        "sha256":  "1675651176eab6b77aded0cd412a0759fa6b7f893beaa7e0195197492284736b",
+        "bytes":  547618
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m390-vi-0.4.png",
+        "sha256":  "402baac20c0cfd6130ae4805d3bcadd7fc1f09e7f6f284f62aebaf69cb01390b",
+        "bytes":  328655
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/C-r1/m390-vi-0.47.png",
+        "sha256":  "e43c4b278e2422a824e29bb5c547eb2610bcff8d48672d67c54e370157feaaa4",
+        "bytes":  353949
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/comparisons/01-ABC-compression-to-eclipse.png",
+        "sha256":  "e7f40b25cd06ab107aa23d45eee919c050a97d2fe60e9edf8d192ad6efe7e460",
+        "bytes":  2726901
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/comparisons/02-ABC-reveal-and-boundaries.png",
+        "sha256":  "2219f4940e02fcf8418b0ece6de4af95cca0da0ed3635b9bacba7f365796196b",
+        "bytes":  1773411
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/comparisons/03-ABC-exterior-context.png",
+        "sha256":  "208ee8498adfbebe5cb739b5ca9b7ff7140247f2f9fe99c45bb5badf3c933bd9",
+        "bytes":  1199791
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/comparisons/boundary-pairs-C.png",
+        "sha256":  "4b4443075ac827da9e90bb7e25a58e312f5ba64354baeb388859c832bef65178",
+        "bytes":  774340
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/comparisons/exterior-doorway-crops.png",
+        "sha256":  "434400a90a612003958d39c27461835da8a7baa15b4cbde4d832627da4f4986a",
+        "bytes":  1020471
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/comparisons/mobile-eclipse-C.png",
+        "sha256":  "92580fc15c20a7e08db2b3649650056ec9d7654582b3908c4332cb356a859faa",
+        "bytes":  466473
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/iter-1/capture.json",
+        "sha256":  "d1935ffc03f8d9736a637068df05d9143694466ad98d32e3656b5f632599dde6",
+        "bytes":  2732
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/iter-1/d-0.25.png",
+        "sha256":  "67bea08a65a02c3c43868ac665d0c31c55f7bb86e184331106cf940b393ac0ef",
+        "bytes":  1075969
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/iter-1/d-0.3.png",
+        "sha256":  "49d1b989c48a91ac57fdd86ab0d4c0b90e677430ef781cd60c9389deb0195599",
+        "bytes":  1210046
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/iter-1/d-0.33.png",
+        "sha256":  "dbdd43136b86fb3d3ff0f91925189de9fb276efc2ff3aa494891864e07cb1f7f",
+        "bytes":  1098089
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/iter-1/d-0.36.png",
+        "sha256":  "da9b4911a0e8a7e54753f8c0ff60f1923f333f501e6131e323259c85475b92dd",
+        "bytes":  1007853
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/iter-1/d-0.4.png",
+        "sha256":  "8a915b89f7990ba0e7432cbedf58a8afafdd1ad64beeda80782cf149f3275937",
+        "bytes":  758889
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/iter-1/d-0.43.png",
+        "sha256":  "8c17e92b25dce2404925c74f77b63a864cf52cf8d30199d7960a272558f95f0e",
+        "bytes":  670368
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/iter-1/hero.png",
+        "sha256":  "2aa5ea43bd54b65d10edf5cc85c4684e5f53d623d59e898967072dd2ba0021d4",
+        "bytes":  1380882
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/iter-2/capture.json",
+        "sha256":  "6ed49b5dad76bd6ed2944c69fe03081e21b61cf57f954cc9d374d3bcd65cce4f",
+        "bytes":  2068
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/iter-2/d-0.25.png",
+        "sha256":  "a6924441c67856f847ad2b71f23ab968752c7ab947dab7eae80be3af2c2931e4",
+        "bytes":  1033435
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/iter-2/d-0.3.png",
+        "sha256":  "3cb45a5fbf9ec810a564feba75b8e8a5ce4098d5ba965833c47d965be39a3813",
+        "bytes":  1102807
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/iter-2/d-0.33.png",
+        "sha256":  "6d0282abf75f6ee4cdb4ee3ec6d8ff8782f92e4ab348a3024eec1cef92fa178f",
+        "bytes":  1027604
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/iter-2/d-0.36.png",
+        "sha256":  "3845ebbc8bb9d025311cbc0ce567f7b076e770c3121050b23d13aee664a90754",
+        "bytes":  915735
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/iter-2/d-0.4.png",
+        "sha256":  "766fe43bcce6bb4f667e974753f59c4a9b07a50594bdcf7ef6bc68ec62d0e8d8",
+        "bytes":  751605
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/iter-3/capture.json",
+        "sha256":  "c86f3c6a4724687451e27922457fbf6ee657c5c883c6c55349c1109fdc347916",
+        "bytes":  2489
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/iter-3/d-0.27.png",
+        "sha256":  "be9ac4fba0eed36907b5ed9295420d5b015b5c5e8197aace4e125678af2516bb",
+        "bytes":  1053377
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/iter-3/d-0.3.png",
+        "sha256":  "5577333231587c6210211bfafd95d5a420a1f36dced03f803b7397c5eb98daf8",
+        "bytes":  1081627
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/iter-3/d-0.33.png",
+        "sha256":  "5efc525a03ea023f50985142cd9b582a73a192fb1c50492085ee6524b7857678",
+        "bytes":  973236
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/iter-3/d-0.36.png",
+        "sha256":  "20b011c6a7c3f094c5141f13cc8f04f42f27f82be95034e87c4fe19f13d2769f",
+        "bytes":  877968
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/iter-3/d-0.4.png",
+        "sha256":  "0b350133b0c62160e1cb019e7dab6e1e4a3042322a53f525552ebab7828175e8",
+        "bytes":  727886
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/iter-3/d-0.43.png",
+        "sha256":  "1550d29b352b8df12b1fd9c29682ea06c140b2b9534daa1d40c31acd7e1f8a6d",
+        "bytes":  666622
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/motion/eclipse-1440x900-en-forward-reverse.json",
+        "sha256":  "ec0f4a06f91a32cb4bf6f96d606bd604883de34fd28796251b81ce4e3adedbba",
+        "bytes":  11731
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/motion/eclipse-1440x900-en-forward-reverse.webm",
+        "sha256":  "9cf6b9b678a50133d482b11497bcf86752659689a459ce41e1551693b6e4b654",
+        "bytes":  11195835
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/motion/eclipse-390x844-vi-forward-reverse.json",
+        "sha256":  "42c76383981cb3de8c1f43613da1d630be929441214e627f65cdb7235a12d0cb",
+        "bytes":  17262
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/motion/eclipse-390x844-vi-forward-reverse.webm",
+        "sha256":  "166bafc4569d03e0ed2bbe411aeac4396a9420599132c57346d82f868804dec1",
+        "bytes":  3722654
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-A/approach.png",
+        "sha256":  "986cbbf4db1452b593877e5d01106bad33a22fcd61a56ccb75fc577f72c1d599",
+        "bytes":  1308525
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-A/capture.json",
+        "sha256":  "266fd90224f0317f86532f0ca64776a467aeab53fed16cb81030023798de893a",
+        "bytes":  5157
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-A/clean.png",
+        "sha256":  "338d5f04e777ac93701e71c03e1db13d074456066300ae8ebefd7ac2cc3cb047",
+        "bytes":  1317633
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-A/diag-low.png",
+        "sha256":  "52bc328739bb6b7fcbbed58b460fbcb832448de81ea0088e7e2b379405538ec5",
+        "bytes":  1316363
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-A/diag-rear.png",
+        "sha256":  "631a1b6bcc463b0607607abdfd23a0356ddee7633f233d30cae4ff052acf0416",
+        "bytes":  1120048
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-A/diag.png",
+        "sha256":  "fee0c8aec49f5f2039d5b5c94cdecf6d765c0e55dc179cc1d8efd28a627dd4fa",
+        "bytes":  1309993
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-A/entrance.png",
+        "sha256":  "48225dc267b1e1176d96b006caf2391bae5fc36fffc1c8a6a54bb3517fc3ee3a",
+        "bytes":  1155931
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-A/hero.png",
+        "sha256":  "c9f3225c834b61ad312a64efc4813dba6ba4435b8ef10414d4e02661b52c547e",
+        "bytes":  1377621
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-A/mid.png",
+        "sha256":  "f58d11389e5f55a5946ebc1c379dc5ee50ea72b283acf59564aac60445ca05e4",
+        "bytes":  1347692
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-A/mobile-360-vi.png",
+        "sha256":  "a0f8adacfe7177d19b149b2d79409d4f99480fd2a2696e199a614800f5c0b22b",
+        "bytes":  758554
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-A/mobile-360.png",
+        "sha256":  "455a74dd4763765b37b1dcd71749007caf136cdac33ffa00c8d07d9b8563c69a",
+        "bytes":  759364
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-A/mobile-approach.png",
+        "sha256":  "03f53e542eef25ebda3daa2a009a3842df1a54051470c06f1839f34c8c4364aa",
+        "bytes":  636309
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-A/mobile-clean.png",
+        "sha256":  "accc0efa59d3615219461ee92d6ef75fd99da43922e9f4362fe178a8e346dac6",
+        "bytes":  1024995
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-A/mobile-entrance.png",
+        "sha256":  "9931690b88665a9924ea4b99d462381f204be6a9f9515eeeaab8680a40b0a340",
+        "bytes":  568325
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-A/mobile-mid.png",
+        "sha256":  "8c0038c834518d71bde8d2b6fcb0ed11b57eda6e3410bfc4369971d9d8d94b30",
+        "bytes":  775577
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-A/mobile-vi.png",
+        "sha256":  "05db953510b9d6f37acdd97499e398b660af762ccce90c1dfca9603ea3279255",
+        "bytes":  864148
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-A/mobile.png",
+        "sha256":  "d0bed142b7ee8da3382c51a7cc873fb6d9df6d319818cefc8adf1b81a0769e8d",
+        "bytes":  865383
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-C/approach.png",
+        "sha256":  "8bc57724c6ec14985b9c8d6376cac39f9d4e67843998e3a3601dd99ea04f39b8",
+        "bytes":  1324691
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-C/capture.json",
+        "sha256":  "0381c8280d0333f323ba6b9019f9bbb92e5abdad752ec0904435de9c568b1c41",
+        "bytes":  5720
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-C/clean.png",
+        "sha256":  "ef609603e85d00936ead947be6fc315ed14b85bd8a902b5f210bbe3ae6b4760b",
+        "bytes":  1320848
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-C/diag-low.png",
+        "sha256":  "c9d0f07d966c31c501adc94bdc4fc58e1f457f89b715024ca88cf37cc356e9a2",
+        "bytes":  1324187
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-C/diag-rear.png",
+        "sha256":  "631a1b6bcc463b0607607abdfd23a0356ddee7633f233d30cae4ff052acf0416",
+        "bytes":  1120048
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-C/diag.png",
+        "sha256":  "2faf403e088b3bae1e8949231a97f42e16621774b1bd71557f10ad26a4c3405f",
+        "bytes":  1310156
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-C/entrance.png",
+        "sha256":  "ec625187c49d0efe2bfac39c14214804b1070365f0486ae3c26e973de85faa8f",
+        "bytes":  1193086
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-C/hero.png",
+        "sha256":  "fc06a1dc53ab5de4099e34f755708c08913fa114f330691502d75be66f18bb7c",
+        "bytes":  1380194
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-C/mid.png",
+        "sha256":  "79bd0b26e556cff13d7a2fcbf21387d28de3ee00e0751abecfe8203e9f64e1b8",
+        "bytes":  1354317
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-C/mobile-360-vi.png",
+        "sha256":  "d69b6f46c459908a5c8f0bf75c9bc1978fdbfe5e6f608d53c20ba13c6cc74e8b",
+        "bytes":  761333
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-C/mobile-360.png",
+        "sha256":  "dc08761a08a0e16297884ebd30d302d06d90c5c1ca6bd88f61bb2cd94773abe0",
+        "bytes":  760393
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-C/mobile-approach.png",
+        "sha256":  "56365598b6f047638942270a60ab3fa92ede63cba41ee22270a5c520b5ecdae4",
+        "bytes":  647675
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-C/mobile-clean.png",
+        "sha256":  "d8df7ee05a09def6528419a00a183b14e5494578d03c8ac0e8325fb26ec817a5",
+        "bytes":  1028439
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-C/mobile-entrance.png",
+        "sha256":  "2faef69deb48cf9ca398fed3991c0bc7e47cee876fa412ae8d053fda16634c4d",
+        "bytes":  629976
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-C/mobile-mid.png",
+        "sha256":  "a09729e2aed09e381d13923e3e180f77175dc274324d3c0f9a2eb8b75b2204e1",
+        "bytes":  779884
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-C/mobile-vi.png",
+        "sha256":  "3255a82f30fd1143063cb90cb1ddb5c7021b6b3a35f42a0ded6e8c45fc9e0507",
+        "bytes":  866948
+    },
+    {
+        "path":  "docs/eclipse-r1/evidence/protected-C/mobile.png",
+        "sha256":  "8a8c6c399fdd376d045b41dc81a10adf8542be2a8693ad65a49ceb380c1e2558",
+        "bytes":  868139
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/eclipse-interval-diff.json",
+        "sha256":  "f1ac6bb3b33eec2011b11a714f14e9488ecb8225e39142872668c2ea827a7819",
+        "bytes":  1075
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/gallery-chapter-diff.json",
+        "sha256":  "55c05ddda0fe28c1ca435665f7d7be417a4e034f008ca97dcc904a187989ba9a",
+        "bytes":  648
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/geometry-camera-r1.json",
+        "sha256":  "08bf2e877ac115e498a588f16ee54ec8a008ea018d7ef880a2b970e6795cdf84",
+        "bytes":  120777
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/later-chapters-diff.json",
+        "sha256":  "0a7dfeb1e6f734aefc323a6b19c8d8dbfd462950249311b03caba991c096c32b",
+        "bytes":  1102
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/protected-assets-after.json",
+        "sha256":  "c035f2bcbc92927ad6d42ad5b6b09b1ad07ebc0184d6434a2ee4f41e2a895195",
+        "bytes":  1362
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/protected-exterior-diff.json",
+        "sha256":  "93884db42cfb201862dd2a65babe7137497d51ac54e8ba6ccc74d55106de7cc0",
+        "bytes":  3749
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/approach.png",
+        "sha256":  "3f9bc6edbefe5838ce9e9cb45b82dbd001b1ae46b83db106226144563affa43b",
+        "bytes":  1045571
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/arrival.png",
+        "sha256":  "fc06a1dc53ab5de4099e34f755708c08913fa114f330691502d75be66f18bb7c",
+        "bytes":  1380194
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/eclipse.png",
+        "sha256":  "5b7441f97ff9946054c82a00d27dbf88093b6be9ecdf19971929948fe19cdc92",
+        "bytes":  913431
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/freight-open.png",
+        "sha256":  "baef4c7cbe2bae94286bb95901b69357f941a852390d570e26004f1f8387e0a6",
+        "bytes":  663010
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/freight.png",
+        "sha256":  "d5e29bc0be575966b367a9dcfd8ce03b2ef980d33c00456cb009e890679fc5fa",
+        "bytes":  686654
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/gallery.png",
+        "sha256":  "2219c887490105964c587f3630dcd60dedc4facef2c92e4220347b7a4ec8e822",
+        "bytes":  685214
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/hospitality-open.png",
+        "sha256":  "c0252314df070093759d55d48a0f15829696f648634ae3e0b30fd68e831a98b5",
+        "bytes":  650506
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/hospitality.png",
+        "sha256":  "77a2b393ab8c2683696f4f9c7f8f7fd142abfe5b61793a353e14fd5d2e1e725e",
+        "bytes":  660198
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/maker.png",
+        "sha256":  "df0fa9610b5535835d70161c99f38e843402e7ee2f8f1fbfcc86ea5f3dbcbce3",
+        "bytes":  641537
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/mobile-en-arrival.png",
+        "sha256":  "5b1ad5e61383dcc6e9a41d86c34c13bc18ccb4e47fc53b2ab50d938b769b1371",
+        "bytes":  303020
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/mobile-en-freight.png",
+        "sha256":  "32dcaef9cabf1b5ae7b9aeaf906d9438f732596788172866e357d9ccc1d016b0",
+        "bytes":  165620
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/mobile-en-gallery.png",
+        "sha256":  "d6535393a9b92d089d523afcacb05ff788fd681063beb4c3bf32ca0506408786",
+        "bytes":  131017
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/mobile-en-maker.png",
+        "sha256":  "9025a7c51f8f31da92091a32c1e984e7b2f712009245906bc7fdf4362e8e4704",
+        "bytes":  134642
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/mobile-vi-arrival.png",
+        "sha256":  "a85933968ce5879f451391b697f90e5b6c08dfd4b2768ec330802372917aa272",
+        "bytes":  303352
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/mobile-vi-freight.png",
+        "sha256":  "e6832a5e324bebebb820f16ec1e1f0c201ce22942b95877ab35aa2c73d38bcb1",
+        "bytes":  165711
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/mobile-vi-gallery.png",
+        "sha256":  "8f1ca2c6d1977e755fbf3dbe755086299fd8b35618469f10838cb7e98d7d098c",
+        "bytes":  130499
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/mobile-vi-maker.png",
+        "sha256":  "f34ca39e1a4285676e6bcfd847178825cd268fd502d31ffd1e2d92eaa0af3515",
+        "bytes":  135789
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/no-javascript.png",
+        "sha256":  "3db3c9c434e18c9b136f035d9498b19069385d1dec1110bd83bdbf48e0baf0dc",
+        "bytes":  380102
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/no-webgl.png",
+        "sha256":  "8ab123b16c0523a2438e31c7bb47d16938545efe6190a1e544b1498b91d31dc2",
+        "bytes":  273603
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/portal-open.png",
+        "sha256":  "7e09026988e19b685ebd646a1d20b950bf0ff109b0a59dbc27ffb236714e6603",
+        "bytes":  612065
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/portal.png",
+        "sha256":  "0bb30a98160bfedbba276f822967ee4008f46a9fb2b93442f533773cad1a853b",
+        "bytes":  623444
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/reduced-motion.png",
+        "sha256":  "f9a451248c0e0530bb84e998ca040f6c551db8c67d9b61b010dd7778be3520bc",
+        "bytes":  685211
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/recovery/verification.json",
+        "sha256":  "392e4393ced322d30f60d27be20695d15cb12bd7ebd6aff303734376a835aed2",
+        "bytes":  132750
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/sweep-A-original.json",
+        "sha256":  "d6af70103ab4dc9bc9ba87a815e49cbb16b480d3e64bafeef37f10e3aae17c07",
+        "bytes":  15029
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/sweep-C-r1-m390.json",
+        "sha256":  "b98984dba2f918757c0b584a6b069e3b38bed41ba947985d1996352bc092d609",
+        "bytes":  14922
+    },
+    {
+        "path":  "docs/eclipse-r1/verification/sweep-C-r1.json",
+        "sha256":  "21e4f244b877f7a0dca5e940e0eba097a195ac0f938550b3cf8aeabec3eb6183",
+        "bytes":  14947
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/comparisons/00-exterior-doorway-crops.png",
+        "sha256":  "58195b650596ee668bc3134e2975b0a19d6e816616591b8cc64e3387548542c7",
+        "bytes":  1779606
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/comparisons/01-exterior-desktop.png",
+        "sha256":  "722366d2e9458c486b5d6fbc778314c7a05e2cf108eced1b842455adf34905b0",
+        "bytes":  1174301
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/comparisons/02-exterior-mobile.png",
+        "sha256":  "eb2394421800da529274b62e17fbc136c1f890467949cf4da67b38b57dd1ebf5",
+        "bytes":  620849
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/comparisons/03-eclipse-compression.png",
+        "sha256":  "687c90978181f1494139915177044bf69acf76a1b149efe6a7b20a2e476e944e",
+        "bytes":  2631429
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/comparisons/04-eclipse-gate-and-reveal.png",
+        "sha256":  "744b865490c9fc8f270857d277491361d8e182534959c2e93b986b5b5efa777c",
+        "bytes":  1764585
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/comparisons/05-mobile-eclipse.png",
+        "sha256":  "1880c7c573de1460679311857b7c6cbaa0f612525a38038bfcb6ac6bd27003df",
+        "bytes":  1095004
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/iter-a/capture.json",
+        "sha256":  "d23cc936a52f66abe0f8233aa18e184746ce4a78abc2c0889f6adfe3e0a7e1ea",
+        "bytes":  1639
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/iter-a/d-0.33.png",
+        "sha256":  "a1869aeedc6554a100235f9c62af9b4a2e773146c1051a37eff06b78b74d3edd",
+        "bytes":  972398
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/iter-a/d-0.36.png",
+        "sha256":  "0f659099b90541cfda6044ded95114f43ff5f666479b58d766b167448f099821",
+        "bytes":  913722
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/iter-a/d-0.4.png",
+        "sha256":  "8f733cb057b99464af97675b96e751770d83d094a6a53a81a2b321af5a8b78a7",
+        "bytes":  663293
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/iter-a/m390-0.3.png",
+        "sha256":  "2789de035a5e901b873e65482f490d5843913b53a695b49ddbbcfd879860c48f",
+        "bytes":  724652
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/iter-ab.png",
+        "sha256":  "1d4e1b0be605f231baa9268a52e6f06e80ce6bf83f81384dcee9b73db9d7389f",
+        "bytes":  1734926
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/motion/eclipse-1440x900-en-forward-reverse.json",
+        "sha256":  "a43afc6c29305a6bb5170408f3aeebdbcaefad342e4f2b23a669482b6249af4f",
+        "bytes":  11740
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/motion/eclipse-1440x900-en-forward-reverse.webm",
+        "sha256":  "5bf4f254da1b2bf93f1f1e868e7f281580e1000567db04479aa2fe742bf59765",
+        "bytes":  11416480
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/motion/eclipse-390x844-vi-forward-reverse.json",
+        "sha256":  "f1c8eaca1330831ddcf3fa124db3473ae47294a94e7703d1ad906f98b1b66aa8",
+        "bytes":  17263
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/motion/eclipse-390x844-vi-forward-reverse.webm",
+        "sha256":  "191e92336d0e18e5ce1899efe062e3d1da6363a0761d5dc124b8f3568ed10d44",
+        "bytes":  3792058
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/capture.json",
+        "sha256":  "c80cf2dd1c4f2db75813799248c2f2c5f867f6715c836c5070528bf103f94d9a",
+        "bytes":  11292
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/d-0.13.png",
+        "sha256":  "ade614623d3da8040ed0acfdffb967e3165142df391605ca9d89fdc200778f38",
+        "bytes":  1324727
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/d-0.2.png",
+        "sha256":  "ed1ab8f1b0ce4e215aee54c60f0a739eb5f809db746b49558e11a556e8b6e6c5",
+        "bytes":  1192007
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/d-0.214.png",
+        "sha256":  "40702085a03ebd5c55089b508b71071715733d2f57336120529f57db5ee53dc4",
+        "bytes":  1134057
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/d-0.216.png",
+        "sha256":  "00913506ad41f6d54ca5890b04a4f1166e429b464b60e0524e3dadc98b2305ee",
+        "bytes":  1128303
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/d-0.25.png",
+        "sha256":  "a72d0b163957cc92b18ef5d6d745fc53ba6e85493c5a4dc7cdce924d3335b462",
+        "bytes":  1038741
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/d-0.27.png",
+        "sha256":  "9a910638ebae1e8257b8416461f296bd148f9c374a0dc6179bdd014412258f99",
+        "bytes":  1049927
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/d-0.3.png",
+        "sha256":  "a2788d3775d48dca25a72798aa3480598d9884735833e8b61769e924528ae348",
+        "bytes":  1072400
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/d-0.33.png",
+        "sha256":  "a1869aeedc6554a100235f9c62af9b4a2e773146c1051a37eff06b78b74d3edd",
+        "bytes":  972398
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/d-0.36.png",
+        "sha256":  "0f659099b90541cfda6044ded95114f43ff5f666479b58d766b167448f099821",
+        "bytes":  913722
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/d-0.379.png",
+        "sha256":  "50f1851dd22282e89e85a4f2209c8d772e430593afcd5d033009ffb202d6205e",
+        "bytes":  867064
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/d-0.381.png",
+        "sha256":  "b8a1b2b2fa2ee4bf45281940fd1cd0d5c4dc119c3ec1027f640d980639d88520",
+        "bytes":  855483
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/d-0.4.png",
+        "sha256":  "8f733cb057b99464af97675b96e751770d83d094a6a53a81a2b321af5a8b78a7",
+        "bytes":  663293
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/d-0.43.png",
+        "sha256":  "1550d29b352b8df12b1fd9c29682ea06c140b2b9534daa1d40c31acd7e1f8a6d",
+        "bytes":  666622
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/d-0.464.png",
+        "sha256":  "99d8f9ee568c9d700b454b44d67f4753b1f7a187d7bfaad182b7817437ca33b3",
+        "bytes":  687720
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/d-0.466.png",
+        "sha256":  "750fd3adbc3bcefff7799c8d4d9730ec3b78a73091c0c22593c0b84a43f1ef36",
+        "bytes":  685381
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/d-0.47.png",
+        "sha256":  "dd30d6607ac7e18d8459572befbd9bd9c0059ee6f4149f96fada07756959dce0",
+        "bytes":  685251
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/m360-vi-0.27.png",
+        "sha256":  "1db5880bf997d2b8a593f17b0aabbe802a13ab441f38ad0b420f013bdaa1d84a",
+        "bytes":  514201
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/m360-vi-0.3.png",
+        "sha256":  "a847fbeeee7fb08479e106410ffb38ece2011354b6160f837851092e5e2892d0",
+        "bytes":  646461
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/m360-vi-0.33.png",
+        "sha256":  "6e45b86436866e64558baf685b829ac1067414807d8b22803540d5b0706a1468",
+        "bytes":  571111
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/m360-vi-0.36.png",
+        "sha256":  "2e88c032a695a5ff0d2167948c4d19dd10ed79b249e2b3eed97c96cc88e4f4cf",
+        "bytes":  472366
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/m360-vi-0.4.png",
+        "sha256":  "f948c8cb819efd045857ae2315643f85b373ff005ca612077137dc31effa2941",
+        "bytes":  290333
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/m360-vi-0.47.png",
+        "sha256":  "947f16afd39295a59f0418368f47a99efa483dc1aa3954a8089c85038926fb98",
+        "bytes":  314230
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/m390-0.27.png",
+        "sha256":  "0cbcd70160a4e80ab4abe3092f3655a9a467b58db2a122d5e02e42d18d3bad31",
+        "bytes":  583142
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/m390-0.3.png",
+        "sha256":  "748f1d96e88a867e08b00d2aeef19e8024b941a55ceea0838fdc42564251df66",
+        "bytes":  724866
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/m390-0.33.png",
+        "sha256":  "67a8888c2c0e9b16a2833cef72f3fd1f937cd78e01463f8d606cda752391cdb1",
+        "bytes":  651986
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/m390-0.36.png",
+        "sha256":  "82a55e560c941e1cafe8d84d3455dbc347fc63af8541861b14eb683e7fe3eed4",
+        "bytes":  540022
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/m390-0.4.png",
+        "sha256":  "a2e3575d807495e4e17b218ae234a127c0c00e7e24d1de55d821e37b498db547",
+        "bytes":  330054
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/eclipse/m390-0.47.png",
+        "sha256":  "8cd21f7d0a8f59fb30a1d470232f30860f3ec45821df00d213f098f1aaf102c1",
+        "bytes":  353934
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/protected/approach.png",
+        "sha256":  "ade614623d3da8040ed0acfdffb967e3165142df391605ca9d89fdc200778f38",
+        "bytes":  1324727
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/protected/capture.json",
+        "sha256":  "c03365e7ef6ec9b492ac5ae0a7e37f4e5e20104bcbdd1d3e757caa079dec8ac7",
+        "bytes":  5697
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/protected/clean.png",
+        "sha256":  "829593a1eea8b5ee64c048d04554aa9be7e7e6906f852574cda63254414cf999",
+        "bytes":  1320756
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/protected/diag-low.png",
+        "sha256":  "a34321c932a19b12e4796f167b0095c3026786e59726443458024ff595f723d2",
+        "bytes":  1324255
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/protected/diag-rear.png",
+        "sha256":  "631a1b6bcc463b0607607abdfd23a0356ddee7633f233d30cae4ff052acf0416",
+        "bytes":  1120048
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/protected/diag.png",
+        "sha256":  "2edfa5a9c3e75025a97acf2c6c21089b7004ee8a53e3451ff0be39f87a7239c3",
+        "bytes":  1310123
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/protected/entrance.png",
+        "sha256":  "ed1ab8f1b0ce4e215aee54c60f0a739eb5f809db746b49558e11a556e8b6e6c5",
+        "bytes":  1192007
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/protected/hero.png",
+        "sha256":  "73cae696d1d9251a97ceae5eeb61a2141cba00ff8c32b35c7c860fb630e83065",
+        "bytes":  1380185
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/protected/mid.png",
+        "sha256":  "06f486e100345222f7d784f5c526266d26b3737932d4484cb0f4b3580f22033d",
+        "bytes":  1354193
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/protected/mobile-360-vi.png",
+        "sha256":  "fd33c8af251a9a68623f2ba87950d7a90746139db5199045aa0ed4961689354a",
+        "bytes":  761443
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/protected/mobile-360.png",
+        "sha256":  "0c2cfc918895a4dd56658796b735b0cf83e449355b7711a9e280bba40e512fa8",
+        "bytes":  760502
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/protected/mobile-approach.png",
+        "sha256":  "a88ec0df55d80b3b23ee37b90252de0f01fa815c76736a48518cb692897336a7",
+        "bytes":  647705
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/protected/mobile-clean.png",
+        "sha256":  "f3be46e96b859d66736bfa01ca29be4250311a190d405552c98bdf45b3566c94",
+        "bytes":  1028507
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/protected/mobile-entrance.png",
+        "sha256":  "bb322c3cd14ca92af415f6518d3ad4783d5901813d4cf511ebdf64d4d67003d3",
+        "bytes":  628642
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/protected/mobile-mid.png",
+        "sha256":  "db9725fee5bd43a0d0bb8b018e5aa1cc51825d7d30fa21a877b34a048fb410bd",
+        "bytes":  779857
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/protected/mobile-vi.png",
+        "sha256":  "562f2fbec1b512943ad4e4da70a5ae71348ee17c7f25c89820f13ac6a0e76280",
+        "bytes":  866927
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-a/protected/mobile.png",
+        "sha256":  "c7660e9d4a948d90b4a16513e16e0b63845f8c6e00b78605697ed9a4710ec1a7",
+        "bytes":  866285
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/capture.json",
+        "sha256":  "6e76e47d7201b0f1be51a0b46e5b9f9667a2ad866e9f082f99481e38d0079644",
+        "bytes":  11071
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/d-0.13.png",
+        "sha256":  "860ebade0ae3fe7ddb530d46919feaa83021a52b5589e5b467dd28aff410dabd",
+        "bytes":  1322267
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/d-0.2.png",
+        "sha256":  "44427c9e78ce8b435bb6698f62ae28376137d780edbd64c78b65a575564cb63c",
+        "bytes":  1188797
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/d-0.214.png",
+        "sha256":  "142af7417c8b217d8270e6ba2b5f1f47665e7573a87b612375d5faa963c00b8b",
+        "bytes":  1129967
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/d-0.216.png",
+        "sha256":  "b99c18d71deb65c5af37e19f1f2aac78ed95b8ea57bd554ada6654329c21d9e3",
+        "bytes":  1123594
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/d-0.25.png",
+        "sha256":  "3427661f55ec41a5172ddaf0943e33db018cc92b377f689efa4e5d41d7f6a60d",
+        "bytes":  1033070
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/d-0.27.png",
+        "sha256":  "3ccb127d99d98d0869caf568a92ed7711cd556f4d6e643fa1200f2b7c7baa2bf",
+        "bytes":  1043646
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/d-0.3.png",
+        "sha256":  "e6f15b752a72d3839ab15c7034dd9c5d93258146b83b48b4d28a8590b0e65e6c",
+        "bytes":  1061428
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/d-0.33.png",
+        "sha256":  "dbf3780411ad4c8a4051c17310d86ad32b5cb2aee618f9c0babd29617bea626f",
+        "bytes":  956162
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/d-0.36.png",
+        "sha256":  "f60ba6a8bf0397739d6a7fcce070c0d13587536a100371e555a70ff4ae05dc7d",
+        "bytes":  889098
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/d-0.379.png",
+        "sha256":  "4faa8933477520bd08b1cd72add1c3a5aede70c230f4dc7ddf0f296e888c4731",
+        "bytes":  811841
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/d-0.381.png",
+        "sha256":  "5008a105ec13ab56b109a8e604559634617a47155c3a6fcaa45c44a146d803ae",
+        "bytes":  800037
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/d-0.4.png",
+        "sha256":  "1e72c35b369fbe8e4a54f38bd3f39fba558ff9dfbd9ab8330e74b58c73ef2538",
+        "bytes":  650823
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/d-0.43.png",
+        "sha256":  "1550d29b352b8df12b1fd9c29682ea06c140b2b9534daa1d40c31acd7e1f8a6d",
+        "bytes":  666622
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/d-0.464.png",
+        "sha256":  "99d8f9ee568c9d700b454b44d67f4753b1f7a187d7bfaad182b7817437ca33b3",
+        "bytes":  687720
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/d-0.466.png",
+        "sha256":  "750fd3adbc3bcefff7799c8d4d9730ec3b78a73091c0c22593c0b84a43f1ef36",
+        "bytes":  685381
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/d-0.47.png",
+        "sha256":  "dd30d6607ac7e18d8459572befbd9bd9c0059ee6f4149f96fada07756959dce0",
+        "bytes":  685251
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/m360-vi-0.27.png",
+        "sha256":  "0f9c0c6ce51e943c6d70692c99e1eafd75c4bbf318d2f2a17654ca81454ad25e",
+        "bytes":  499815
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/m360-vi-0.3.png",
+        "sha256":  "b114041dddeed68edef484a1676808639055acdc45101ade9131743f91ae81bb",
+        "bytes":  633377
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/m360-vi-0.33.png",
+        "sha256":  "6b34ffe33e548aedae69b76de8fc202b0f1b3b1a3f72276a72bc09d4e29fefd6",
+        "bytes":  530955
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/m360-vi-0.36.png",
+        "sha256":  "9d2f8fd574bb15e554b6e1689ee129e235de5e4bf640d376ac0b070c1280b4c6",
+        "bytes":  455354
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/m360-vi-0.4.png",
+        "sha256":  "6a09ba9a41507ae74d8130f22da020f3c01f19717c6c9f2ce09a3cce4eaaea45",
+        "bytes":  288951
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/m360-vi-0.47.png",
+        "sha256":  "947f16afd39295a59f0418368f47a99efa483dc1aa3954a8089c85038926fb98",
+        "bytes":  314230
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/m390-0.27.png",
+        "sha256":  "e7482a45338da79a7596a7e2ea326d5442d78f52d03e15b7759aa451ed0bc13e",
+        "bytes":  566857
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/m390-0.3.png",
+        "sha256":  "969b3016e0932d2ec8ed2dfeb942e3c4347e0abe88fd65108a3c6c4db66c99eb",
+        "bytes":  709732
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/m390-0.33.png",
+        "sha256":  "3c95681d5491f49cdc0d43dd4719472ff43445e06bd6db5f5858dca9d3971775",
+        "bytes":  606025
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/m390-0.36.png",
+        "sha256":  "9d514c6cd8fec9d018abeed4680ecc1e8f0a6baad556f9410efb64c7dd0b1914",
+        "bytes":  519415
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/m390-0.4.png",
+        "sha256":  "82006a47dea3a90325e0e50673d97bb4721a3f41fcf965050ddd78d17ee1e04d",
+        "bytes":  330309
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/eclipse/m390-0.47.png",
+        "sha256":  "8cd21f7d0a8f59fb30a1d470232f30860f3ec45821df00d213f098f1aaf102c1",
+        "bytes":  353934
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/protected/approach.png",
+        "sha256":  "860ebade0ae3fe7ddb530d46919feaa83021a52b5589e5b467dd28aff410dabd",
+        "bytes":  1322267
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/protected/capture.json",
+        "sha256":  "12cd2f197b802edfe216fb277efe1ae13b2939523479e7b885f60cb5d67b8c0f",
+        "bytes":  5696
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/protected/clean.png",
+        "sha256":  "15535974a3eee2e613d16da16c3e4691c5640dc4d66be1127b6c98faa20706e5",
+        "bytes":  1320454
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/protected/diag-low.png",
+        "sha256":  "4b2b557e7e9ce49b7c4a9e8f471697118233a26670ce285c34e8543ce94d8b34",
+        "bytes":  1323421
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/protected/diag-rear.png",
+        "sha256":  "631a1b6bcc463b0607607abdfd23a0356ddee7633f233d30cae4ff052acf0416",
+        "bytes":  1120048
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/protected/diag.png",
+        "sha256":  "00df2d69a9f6558f25bf405ab781e22774e51b8b9d7cb388202db36610eb5aaa",
+        "bytes":  1310110
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/protected/entrance.png",
+        "sha256":  "44427c9e78ce8b435bb6698f62ae28376137d780edbd64c78b65a575564cb63c",
+        "bytes":  1188797
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/protected/hero.png",
+        "sha256":  "b705ce70f19a71751215c45ca3e64e0961801059a72139e1b6b20cd6c87e0fe7",
+        "bytes":  1379971
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/protected/mid.png",
+        "sha256":  "20e23127e99c21c7d50b3039a42f99a5019ca002a5965a6d6385cb3ad997245a",
+        "bytes":  1353038
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/protected/mobile-360-vi.png",
+        "sha256":  "4c1437d739b637a5d8b952be499c6ddfb27974de3d0568d95a2aa8749f213bac",
+        "bytes":  762664
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/protected/mobile-360.png",
+        "sha256":  "e150a7f800099d4ae6549759e9bb3aa4f9811d42f9f938c18d34264f38c2ce14",
+        "bytes":  759779
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/protected/mobile-approach.png",
+        "sha256":  "48b68091e49a101d38a422b7668a99ea272b3d1a6d8453ae44fb2ce12d1b024c",
+        "bytes":  647123
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/protected/mobile-clean.png",
+        "sha256":  "814b6b024832c17992881124386073eefb731027be4547d3fc04b446924014ac",
+        "bytes":  1027716
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/protected/mobile-entrance.png",
+        "sha256":  "e4dff6c651b57d676ae792d0e6e836d4b4dd4f367954438091eee99948cf4c58",
+        "bytes":  624991
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/protected/mobile-mid.png",
+        "sha256":  "2fb7fa51d683f60632ceaa7ca36269655c793e4a0d9d40ea7e5a9b47a45c8399",
+        "bytes":  778741
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/protected/mobile-vi.png",
+        "sha256":  "630db6261d5039b317f96e7b6c523757e989ffce1a3632454396a3ce7a60deeb",
+        "bytes":  867830
+    },
+    {
+        "path":  "docs/eclipse-r2/evidence/option-b/protected/mobile.png",
+        "sha256":  "2ebcb04a4bcc786af429df38fa7eee244b1e91bbd2a5e0610b9428d0f57e9842",
+        "bytes":  865704
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/gallery-key-diff-b.json",
+        "sha256":  "bd058c1a217de4c6bb53168eb78813931a2ed719e183dc617a43c3b97c9a579f",
+        "bytes":  186
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/geometry-camera-b.json",
+        "sha256":  "c4e9aca6c39c2791e84372e1258cba41d340f1717adb8c92f310db8402a71b87",
+        "bytes":  120787
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/protected-exterior-diff-b.json",
+        "sha256":  "f3309cdff1165282aad00e5dee6d2de78bbb34a5acd88085e4785fdc283d6604",
+        "bytes":  3745
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/approach.png",
+        "sha256":  "a6331cbc83df318ee653842aa418ca7db34d938801d29ceb3acc609dac068c64",
+        "bytes":  1039082
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/arrival.png",
+        "sha256":  "73cae696d1d9251a97ceae5eeb61a2141cba00ff8c32b35c7c860fb630e83065",
+        "bytes":  1380185
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/eclipse.png",
+        "sha256":  "e027bad3c2642c8a23578575d138a6a2eb9350e5a4f9decf706dc6673ff01346",
+        "bytes":  913541
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/freight-open.png",
+        "sha256":  "00ccdd359d0ef7c50f74835241f669917e33235d2286768b7dff569acd2a8b15",
+        "bytes":  663276
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/freight.png",
+        "sha256":  "33bd343b200c8d998147b3cb965828333632974ad32580777ce05b77f7e7962e",
+        "bytes":  686655
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/gallery.png",
+        "sha256":  "a2e464fbfe0fe461a9d2fab74cc181b10bbf69763a6651a2f8bf5587b96a44d2",
+        "bytes":  685424
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/hospitality-open.png",
+        "sha256":  "f28e136026205cf44ffe402cfabf020beea74de22b668ef8e25f8dae8eff7952",
+        "bytes":  650485
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/hospitality.png",
+        "sha256":  "9a0989f44882574fdb0602a610b9cbc8a95ff8e2e5e99d3718f14d1f12bfc063",
+        "bytes":  660253
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/maker.png",
+        "sha256":  "287c9d4e9b35d4715dd158635ad7bd733fbeb5bd5cbc397791761a60d6c99a68",
+        "bytes":  641439
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/mobile-en-arrival.png",
+        "sha256":  "70462159befb0aecd2ab938bbbb4b0065b2f62b5544dcca8e610fb99cfa4634c",
+        "bytes":  302994
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/mobile-en-freight.png",
+        "sha256":  "240ef89d281182230fc28f2c11330fcbcbab40ceac886b7b8b6f1b298d536fed",
+        "bytes":  165656
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/mobile-en-gallery.png",
+        "sha256":  "153db0b285b10418a32c456258531caeeda6f515a9c6757d37af3d1a05881251",
+        "bytes":  131017
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/mobile-en-maker.png",
+        "sha256":  "113bc5036c429175efcd97fe7278dd828be3efea25175fb83251c8b8a11adf2c",
+        "bytes":  134657
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/mobile-vi-arrival.png",
+        "sha256":  "547fa732fac5715aed842108152471e42c39402447ae3c5806ce087963ed5410",
+        "bytes":  303323
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/mobile-vi-freight.png",
+        "sha256":  "ecd514569c739bd07a87a1f0b753fbb1fe1d959d70a9666cd00803f5a5df4258",
+        "bytes":  165762
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/mobile-vi-gallery.png",
+        "sha256":  "1cff4dab764977607c0c844922313353d8e917899ef633dd7cc3f3312998e78b",
+        "bytes":  130498
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/mobile-vi-maker.png",
+        "sha256":  "ee4b18b525b97abaf8e10e9c5ae8c553df196099944ca2b871fbe5f2504dbe5c",
+        "bytes":  135909
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/no-javascript.png",
+        "sha256":  "6adcccac4a401aaec7a4b57fc821d93d41295d5baf25b9ee454cf0ebe3e36a6c",
+        "bytes":  379111
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/no-webgl.png",
+        "sha256":  "31a038c0226f8ee0bbefbb12a4c6ec655e3d1865df8f1e2045b0349aa0f5fc80",
+        "bytes":  274356
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/portal-open.png",
+        "sha256":  "043c79d632ecc0177fe1bb8f50fe8cbd428e850b5411e7c703e79c010d46260d",
+        "bytes":  611652
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/portal.png",
+        "sha256":  "710e254e598dd84faac0e4801ab59b5737d22dc1bbc907d0baa46ea62e257086",
+        "bytes":  623566
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/reduced-motion.png",
+        "sha256":  "7cd2f18c2b2e53481946d2215ca7552901340ff23db732baf4c322956a51fcd6",
+        "bytes":  685235
+    },
+    {
+        "path":  "docs/eclipse-r2/verification/recovery/verification.json",
+        "sha256":  "c6ac7ef71f534f0ffac8c9436f1bed5a5d59c894834aee177a2a0b7187a77c04",
+        "bytes":  131239
+    },
+    {
+        "path":  "docs/eclipse/BILLY_P2A_ECLIPSE_REVIEW_20261119_232143.zip",
+        "sha256":  "5dc52d4483a89e27624e0ed1b2e7da314a4244cfa4873fa8a9b89cfde4ed7591",
+        "bytes":  44292139
+    },
+    {
+        "path":  "docs/eclipse/BILLY_P2A_ECLIPSE_REVIEW_20261119_232143.zip.sha256",
+        "sha256":  "5fef0b8d2d6378de6341a00e05854a81901ed46b81f05f19a16ea4083952bd1d",
+        "bytes":  112
+    },
+    {
+        "path":  "docs/eclipse/REVIEW.html",
+        "sha256":  "2b671046f1b51c267363330adada0662f6254b9aa00bde535e3797fddd47bd2f",
+        "bytes":  1140
+    },
+    {
+        "path":  "docs/eclipse/capture-continuity.mjs",
+        "sha256":  "4d3aecf32786825dd9e08271d14113cce47bcf50712090dfac5e7a7e7a7e3d39",
+        "bytes":  1024
+    },
+    {
+        "path":  "docs/eclipse/capture.mjs",
+        "sha256":  "61753a1891b16d6a1d0bbb3a70d282ea1235e079e895b7ad1cc52f39274963ed",
+        "bytes":  4171
+    },
+    {
+        "path":  "docs/eclipse/evidence/before/approach.png",
+        "sha256":  "f07dfdd14ce5760f5de1bfe9dbdc873e44e42621103b85928d772022bdb17c98",
+        "bytes":  1308632
+    },
+    {
+        "path":  "docs/eclipse/evidence/before/capture.json",
+        "sha256":  "f40093a7cfa8469a3785269daae9e1eefc876181012b9399377f00deea5e45bc",
+        "bytes":  3846
+    },
+    {
+        "path":  "docs/eclipse/evidence/before/diag-low.png",
+        "sha256":  "52bc328739bb6b7fcbbed58b460fbcb832448de81ea0088e7e2b379405538ec5",
+        "bytes":  1316363
+    },
+    {
+        "path":  "docs/eclipse/evidence/before/eclipse.png",
+        "sha256":  "396a750e4c1978fcf18898ca9c3062efe66f2a52b97a807145044dc50e3d80e7",
+        "bytes":  635018
+    },
+    {
+        "path":  "docs/eclipse/evidence/before/entrance.png",
+        "sha256":  "48225dc267b1e1176d96b006caf2391bae5fc36fffc1c8a6a54bb3517fc3ee3a",
+        "bytes":  1155931
+    },
+    {
+        "path":  "docs/eclipse/evidence/before/freight.png",
+        "sha256":  "3431fdf9a9cd8f772e9c4428c77d44446ee53078a489d2adfc7fe2eeac3f832d",
+        "bytes":  686956
+    },
+    {
+        "path":  "docs/eclipse/evidence/before/gallery.png",
+        "sha256":  "dd30d6607ac7e18d8459572befbd9bd9c0059ee6f4149f96fada07756959dce0",
+        "bytes":  685251
+    },
+    {
+        "path":  "docs/eclipse/evidence/before/hero.png",
+        "sha256":  "819a6dd4917dbbbfb6ecb25923b031d1269bb84a9d62f655b91a41afbf899d14",
+        "bytes":  1377687
+    },
+    {
+        "path":  "docs/eclipse/evidence/before/maker.png",
+        "sha256":  "5182bbe1ee3b8e9da2885363f812bd844408baba6d9989d6901950e51b73fce1",
+        "bytes":  641506
+    },
+    {
+        "path":  "docs/eclipse/evidence/before/mobile-360-vi.png",
+        "sha256":  "4aba31ba844f0f68a202ce84e83d121576b185773b3cd99d8dd4b21dd3aaa9e2",
+        "bytes":  758638
+    },
+    {
+        "path":  "docs/eclipse/evidence/before/mobile-360.png",
+        "sha256":  "fbd64f5da53b52a5c5cc780e052e5ec6e59e6e288e8a492a0ffe168a5f335dd4",
+        "bytes":  757712
+    },
+    {
+        "path":  "docs/eclipse/evidence/before/mobile-vi.png",
+        "sha256":  "c425f061a1ff5fe17a64ecc3c3943c32b22d8afeea0a291a0cd69e7192751a97",
+        "bytes":  865524
+    },
+    {
+        "path":  "docs/eclipse/evidence/before/mobile.png",
+        "sha256":  "f9441abdd79ad66bf9f0cce0b6d730e002fff364f271a626d9797131ce748236",
+        "bytes":  863808
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/1440-en-0.214.png",
+        "sha256":  "4ca245720a306e5cda54ebd49122a4368e84348df68c1dcc672de2776d16ba99",
+        "bytes":  1081249
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/1440-en-0.216.png",
+        "sha256":  "adece59edd78833f7e2d8cf7ed6e3999b0d7e60dfecb3fce56dca389bf9c0c98",
+        "bytes":  1111448
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/1440-en-0.464.png",
+        "sha256":  "99d8f9ee568c9d700b454b44d67f4753b1f7a187d7bfaad182b7817437ca33b3",
+        "bytes":  687720
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/1440-en-0.466.png",
+        "sha256":  "750fd3adbc3bcefff7799c8d4d9730ec3b78a73091c0c22593c0b84a43f1ef36",
+        "bytes":  685381
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/360-en-0.27.png",
+        "sha256":  "37b6812c50200a245ee6b61c97d2875cb2e514bdb90cc97b12610ff3e0d51cfa",
+        "bytes":  167036
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/360-en-0.3.png",
+        "sha256":  "e948be279ce1bca5c56814c73438d409ea78ea656f3868939724497d696e474f",
+        "bytes":  172528
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/360-en-0.33.png",
+        "sha256":  "af80c0d7d25643df7440c06c764813a7d85bb8d03fe17b2f957b9368209c5906",
+        "bytes":  167281
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/360-en-0.4.png",
+        "sha256":  "a42c23abf9507f08ef16178d020f77e686cfcf3633f0380cfb85b6de2206345a",
+        "bytes":  115794
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/360-vi-0.27.png",
+        "sha256":  "525c00979ac54af249153697f8f78caed2261e8828dc5672dd5c8b81e2f2d242",
+        "bytes":  166948
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/360-vi-0.3.png",
+        "sha256":  "99dd5480d3668a39c1ab95e825cc175633075d7cd5b0134dc1ac356e97b83650",
+        "bytes":  172925
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/360-vi-0.33.png",
+        "sha256":  "10c4876494db790278c3f6016397fd7b36dc9fca58a3ee25ad5e31786f2a4b66",
+        "bytes":  167856
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/360-vi-0.4.png",
+        "sha256":  "806a862900fb9d30c747983b4ee1214bc75dd3b2c68343852122b02e83d5b305",
+        "bytes":  115785
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/390-en-0.27.png",
+        "sha256":  "5230424e591565633bc1bc48510dfe6f032d5d3baff9ca77324a11903a363ecc",
+        "bytes":  187105
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/390-en-0.3.png",
+        "sha256":  "3bc47397156a6fb5c38c730b8e11315c98a3483f31de01c33e09800e2698c4d9",
+        "bytes":  194555
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/390-en-0.33.png",
+        "sha256":  "bc04abb7b91e06b0b4a5c562e5ff4683979b32d62ab940361b8c291b04292867",
+        "bytes":  188387
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/390-en-0.4.png",
+        "sha256":  "dd6945009270b6ae10243d180145b1774d914d153776c5eeda8b9477c5921ea8",
+        "bytes":  129734
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/390-vi-0.27.png",
+        "sha256":  "17cbc9b61f1e41b6c89225821c94d3381f6f74834e01896a393dae02c7fb3c01",
+        "bytes":  187401
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/390-vi-0.3.png",
+        "sha256":  "b27c43aa69ddf1bee7c177ce4c3bb100216a5645226e61aa462488df4eeb07e3",
+        "bytes":  194453
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/390-vi-0.33.png",
+        "sha256":  "6e31354bc63c32a639800f3c9a9cb5a6e78e06cf9162a641726247b1e21eee5a",
+        "bytes":  188791
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/390-vi-0.4.png",
+        "sha256":  "9deef97ed6e44a358bbc698017c31c96018543fd53a91c03004ebffb28dda4bf",
+        "bytes":  129318
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/approach.png",
+        "sha256":  "986cbbf4db1452b593877e5d01106bad33a22fcd61a56ccb75fc577f72c1d599",
+        "bytes":  1308525
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/capture.json",
+        "sha256":  "a2f66f01d1ab57c2552f22ef5f9efee958c69cc6c46804bf1bf150d1487df470",
+        "bytes":  5890
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/compression.png",
+        "sha256":  "f933647b918aefce5a89c91e3e2599b4de3083a85b3d9a9e1c267f8063f4bce8",
+        "bytes":  1033840
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/diag-low.png",
+        "sha256":  "52bc328739bb6b7fcbbed58b460fbcb832448de81ea0088e7e2b379405538ec5",
+        "bytes":  1316363
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/eclipse.png",
+        "sha256":  "cc420d7c982bd4fb962581056a370c0ffdf57506df7e032c5d05bb3f941b7512",
+        "bytes":  815299
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/emergence.png",
+        "sha256":  "a367eb9904f2a474985f56db58ac2f3f01262510f019057de1e207dc064cacc9",
+        "bytes":  724005
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/enclosure.png",
+        "sha256":  "6b28cf23cc517f67a78ef48413edd9f58f3fa5fb86d71773aabb7584c1f2cfa2",
+        "bytes":  884814
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/entrance.png",
+        "sha256":  "48225dc267b1e1176d96b006caf2391bae5fc36fffc1c8a6a54bb3517fc3ee3a",
+        "bytes":  1155931
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/freight.png",
+        "sha256":  "3431fdf9a9cd8f772e9c4428c77d44446ee53078a489d2adfc7fe2eeac3f832d",
+        "bytes":  686956
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/gallery.png",
+        "sha256":  "dd30d6607ac7e18d8459572befbd9bd9c0059ee6f4149f96fada07756959dce0",
+        "bytes":  685251
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/hero.png",
+        "sha256":  "c9f3225c834b61ad312a64efc4813dba6ba4435b8ef10414d4e02661b52c547e",
+        "bytes":  1377621
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/maker.png",
+        "sha256":  "5182bbe1ee3b8e9da2885363f812bd844408baba6d9989d6901950e51b73fce1",
+        "bytes":  641506
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/mobile-360-vi.png",
+        "sha256":  "a0f8adacfe7177d19b149b2d79409d4f99480fd2a2696e199a614800f5c0b22b",
+        "bytes":  758554
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/mobile-360.png",
+        "sha256":  "7f32f781d43ac80f8b8db8474c417db03bed910618cc176a39f05912d92d7132",
+        "bytes":  757612
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/mobile-eclipse.png",
+        "sha256":  "7838dfbcbfd3e4a52a52fa44b45a10725b400b6bd3be078aa61ae5f4df1044ee",
+        "bytes":  424214
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/mobile-gallery.png",
+        "sha256":  "8cd21f7d0a8f59fb30a1d470232f30860f3ec45821df00d213f098f1aaf102c1",
+        "bytes":  353934
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/mobile-vi.png",
+        "sha256":  "05db953510b9d6f37acdd97499e398b660af762ccce90c1dfca9603ea3279255",
+        "bytes":  864148
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/mobile.png",
+        "sha256":  "c26a60844d74fd4ddd7ea708f4e285fb96d2fa40b7e9fa92b098698b133044ae",
+        "bytes":  863554
+    },
+    {
+        "path":  "docs/eclipse/evidence/final/shadow.png",
+        "sha256":  "4327d257cd54c2895b74a0e300552fdf422f105e970b3c5f018a7fd90112537e",
+        "bytes":  941569
+    },
+    {
+        "path":  "docs/eclipse/evidence/iteration-1/capture.json",
+        "sha256":  "41da82b340beb0232e483a2309b442069fc78063fdc16bcace0c0c4867df005f",
+        "bytes":  1046
+    },
+    {
+        "path":  "docs/eclipse/evidence/iteration-1/eclipse.png",
+        "sha256":  "a58c2279c25ff966a9e2962daff9e330e33004bafa32a4393e56b4fb7bf71a42",
+        "bytes":  1012123
+    },
+    {
+        "path":  "docs/eclipse/evidence/iteration-1/entrance.png",
+        "sha256":  "48225dc267b1e1176d96b006caf2391bae5fc36fffc1c8a6a54bb3517fc3ee3a",
+        "bytes":  1155931
+    },
+    {
+        "path":  "docs/eclipse/evidence/iteration-1/gallery.png",
+        "sha256":  "dd30d6607ac7e18d8459572befbd9bd9c0059ee6f4149f96fada07756959dce0",
+        "bytes":  685251
+    },
+    {
+        "path":  "docs/eclipse/evidence/iteration-2/capture.json",
+        "sha256":  "237b5780248cfbd75b7714fcd7077ed846c0b3310cca34df70a3934cf265703b",
+        "bytes":  1382
+    },
+    {
+        "path":  "docs/eclipse/evidence/iteration-2/compression.png",
+        "sha256":  "3166be23b52292491d4d49315deba37a869f8b58ef0b6f668d0209c36752a3fb",
+        "bytes":  1069974
+    },
+    {
+        "path":  "docs/eclipse/evidence/iteration-2/emergence.png",
+        "sha256":  "8428112a72e25fb393083bb3e0d60e9501fa0306d5eaf3ca311ff136d41f45bd",
+        "bytes":  826304
+    },
+    {
+        "path":  "docs/eclipse/evidence/iteration-2/enclosure.png",
+        "sha256":  "c0e43cc4c201905a76cce576251ab47086012f2ea1a83e200701117909d1cf56",
+        "bytes":  1041408
+    },
+    {
+        "path":  "docs/eclipse/evidence/iteration-2/shadow.png",
+        "sha256":  "8daac0bd09e440b1c4e07c9d01c7a4e585826918ce5ccb75a05049462375c102",
+        "bytes":  1084670
+    },
+    {
+        "path":  "docs/eclipse/evidence/motion/courtyard-to-gallery.webm",
+        "sha256":  "c3051853dc7cb6fe6609f9656a2f8fa13979adbea457c420ca12213f4aabc733",
+        "bytes":  8378349
+    },
+    {
+        "path":  "docs/eclipse/evidence/motion/receipt.json",
+        "sha256":  "57e6f05cf1466a43afd640036eb31a2d8d380a80c55f5c411798ddf9bf924257",
+        "bytes":  29940
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/approach.png",
+        "sha256":  "9b413af796d083593bea8f5c69477ad5f63900f9456ad1bcd5f795592bc5d092",
+        "bytes":  1010329
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/arrival.png",
+        "sha256":  "c9f3225c834b61ad312a64efc4813dba6ba4435b8ef10414d4e02661b52c547e",
+        "bytes":  1377621
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/eclipse.png",
+        "sha256":  "850ae04fd648de11669bf6fd37adcda8cc459ac404c3fd0363a5ca7d8eaea1a1",
+        "bytes":  814935
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/freight-open.png",
+        "sha256":  "5af07e660adf9a52557d47ea43793e4a4e519e5bfbdd68656246b1420a027fd9",
+        "bytes":  662934
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/freight.png",
+        "sha256":  "fc643d1ee3de88d5f7ef1fd562c1d0099be3a01da23b277a6bd680449119ba5a",
+        "bytes":  686737
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/gallery.png",
+        "sha256":  "4096e7e3ff5a6680adeb7e8c537de1ee0257fecae67dd511ab962b55aaf48d01",
+        "bytes":  685154
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/hospitality-open.png",
+        "sha256":  "f594a870f06b0f6c799b9f6099b141a89817e5bd0d8afd69a53ea15e26ef0391",
+        "bytes":  650438
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/hospitality.png",
+        "sha256":  "4f0324825e1f2f1071f219e84ec112a551d1c203287e311f905d7e23b40ad11c",
+        "bytes":  660199
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/maker.png",
+        "sha256":  "1c48cd02b64b10b343fc9df8597065d87149cf125ac7c569f04d33b7b9023b68",
+        "bytes":  641444
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/mobile-en-arrival.png",
+        "sha256":  "6e3a830c20cd5d055db4f4c589ecbe2444a425f3c9db75d91e87119bd1e6e1fd",
+        "bytes":  302213
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/mobile-en-freight.png",
+        "sha256":  "48dd4c191087b49e991319a3f54b3095374ce606f95593ffc89b32979cf420d3",
+        "bytes":  165646
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/mobile-en-gallery.png",
+        "sha256":  "930c417388ebbd5533a96b40f08b6feb5ceb42b4e43d4fe16fecc12f4425bbc2",
+        "bytes":  131028
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/mobile-en-maker.png",
+        "sha256":  "916c1adf9d3f2f7f3264a28635421515b0a808b356f9c57971b9e9dadc6601c2",
+        "bytes":  134739
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/mobile-vi-arrival.png",
+        "sha256":  "a61c2aca89704cb4ba5dc2fc9d7ec7a9a2a607d498edb333ab3961985da360da",
+        "bytes":  302543
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/mobile-vi-freight.png",
+        "sha256":  "8c83bc8402a09226b6ec6d913c15b21e9567c94591e39f4521c113f563d8280f",
+        "bytes":  165610
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/mobile-vi-gallery.png",
+        "sha256":  "2f7c2ff3b0d68961389523370454ef5cc32b0cfe27ad66c589477f22f85603d0",
+        "bytes":  130500
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/mobile-vi-maker.png",
+        "sha256":  "776ca272e732334a176dde3c13d37f8aca66ff012a16e7f87b923af3db9642d4",
+        "bytes":  135901
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/no-javascript.png",
+        "sha256":  "32ff568231dc228bded309411ee64049fafb52a5adf7dd48fbc794b43ad2fa5e",
+        "bytes":  376856
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/no-webgl.png",
+        "sha256":  "0504e5084892bcfde53c3472bbb52e69bc9d98572167e0efea9fe6624eba08fa",
+        "bytes":  273289
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/portal-open.png",
+        "sha256":  "7e09026988e19b685ebd646a1d20b950bf0ff109b0a59dbc27ffb236714e6603",
+        "bytes":  612065
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/portal.png",
+        "sha256":  "c0ce36d7bd0b14cdc874bd62c1b0b2988c16fb50481d9f46a23770ae89d2f314",
+        "bytes":  623456
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/reduced-motion.png",
+        "sha256":  "7cd2f18c2b2e53481946d2215ca7552901340ff23db732baf4c322956a51fcd6",
+        "bytes":  685235
+    },
+    {
+        "path":  "docs/eclipse/evidence/recovery/verification.json",
+        "sha256":  "dd79ed73fb69758ee7f3ba4c432ebf57d8ffccb1cc3504b402d502983a424294",
+        "bytes":  128897
+    },
+    {
+        "path":  "docs/eclipse/package_review.py",
+        "sha256":  "11c72c661ae580d20a7854071d6eda28ea9ed355a33b0f74f76720591782b9f6",
+        "bytes":  3713
+    },
+    {
+        "path":  "docs/eclipse/record.mjs",
+        "sha256":  "e3aabac29d1450fb387ab0ba7a768557cef8edfe3e72b1bb353b2cd361c80d15",
+        "bytes":  1398
+    },
+    {
+        "path":  "docs/eclipse/verification/FILE_INVENTORY.json",
+        "sha256":  "fba2951594c625c9249d0ac3af9f7568e93704d85570e5a63763eda18253740a",
+        "bytes":  22180
+    },
+    {
+        "path":  "docs/eclipse/verification/GIT_FINAL.txt",
+        "sha256":  "753b66fced265b9bd867c6453b5df180fe558f98bbe2a7b5599fc9e3ebd1a10f",
+        "bytes":  444
+    },
+    {
+        "path":  "docs/eclipse/verification/PACKAGE_RECEIPT.json",
+        "sha256":  "c33787c9ed7c9af41cc15f4a248749b9cd9f8266a4085d013081181408d14a2f",
+        "bytes":  221
+    },
+    {
+        "path":  "docs/eclipse/verification/before.json",
+        "sha256":  "03ab2d561daa997e287fc0416807c9118e6537074ba50159725d77af91ecab53",
+        "bytes":  41188
+    },
+    {
+        "path":  "docs/eclipse/verification/clearance-final.json",
+        "sha256":  "2de0e9a9e8eece30a069b54644d82287ec4a29fad3ae3ff67112ec0e5222e368",
+        "bytes":  56439
+    },
+    {
+        "path":  "docs/eclipse/verification/clearance.json",
+        "sha256":  "b52984d6845c16cf0a7e9de5f1a2f60296dd0861dce7232adc6411bd099304b5",
+        "bytes":  56436
+    },
+    {
+        "path":  "docs/eclipse/verification/commands.json",
+        "sha256":  "d7c22e393df31eb206774b81abb1564f4918ba33f65cb86d912612a703ab245d",
+        "bytes":  79
+    },
+    {
+        "path":  "docs/eclipse/verification/eclipse-accessibility.json",
+        "sha256":  "1ddd13a719df96c01401ca2c6d89b885bde1e26ea0448150b7199a392a6c6f98",
+        "bytes":  483
+    },
+    {
+        "path":  "docs/eclipse/verification/format-exit.txt",
+        "sha256":  "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "bytes":  3
+    },
+    {
+        "path":  "docs/eclipse/verification/mobile-and-boundaries.json",
+        "sha256":  "dfda350cbcdffa8aa417d7aaec79bda9b42832473a353cdf3b4844bbfb1e7a8e",
+        "bytes":  274462
+    },
+    {
+        "path":  "docs/eclipse/verification/phase-1-4-exit.txt",
+        "sha256":  "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+        "bytes":  3
+    },
+    {
+        "path":  "docs/eclipse/verification/preservation.json",
+        "sha256":  "486d669a3edd77cc2d6f59d8630ca7f2bf45f70e4020078b9deb82e216d83286",
+        "bytes":  1878
+    },
+    {
+        "path":  "docs/eclipse/verification/summary.json",
+        "sha256":  "1be9894bdf6e9f5888212b1065d8d46d4c222444f4e49a51536c7ccf5c172a7c",
+        "bytes":  2318
+    },
+    {
+        "path":  "docs/eclipse/verification/visual-regression.json",
+        "sha256":  "4222698077624fa5e8ad4359151a5f63b0fb580a2fbd4c3ec536a443a0816ba3",
+        "bytes":  1351
+    },
+    {
+        "path":  "docs/eclipse/verify-accessibility.mjs",
+        "sha256":  "a8c5bb19e2faa70494f1156968afc9bc1304aff7a7f270a1fda9303ab96a0294",
+        "bytes":  917
+    },
+    {
+        "path":  "docs/eclipse/verify-browser.mjs",
+        "sha256":  "5deb0b1edf3b34f7bbf77e10f8a89da091c2c430d575cdeffabab56b5a95f296",
+        "bytes":  9641
+    },
+    {
+        "path":  "docs/eclipse/verify_geometry.py",
+        "sha256":  "072d9bb49ef117f99a532dd148336538ce1da254316aeefa7c49801a7f12704f",
+        "bytes":  9366
+    },
+    {
+        "path":  "docs/handoffs/PHASE_P2A_ECLIPSE_HANDOFF.md",
+        "sha256":  "914f3c56c19b513bdb557e2b9654ea83b3e3851d9ba711d7e9917bf497a3cc22",
+        "bytes":  4677
+    },
+    {
+        "path":  "docs/phase-1-3/evidence-final.zip",
+        "sha256":  "5728250e19c87e6710275dbedcf861da591992d49ab004a2b7984831345c7bdb",
+        "bytes":  169003
+    },
+    {
+        "path":  "docs/phase-1-4/evidence.zip",
+        "sha256":  "1f45328e5c77337751b882af4f153fc136513d4ac191076b6693e0920474369e",
+        "bytes":  7721892
+    },
+    {
+        "path":  "docs/reports/PHASE_P2A_ECLIPSE_CINEMATIC_ARCHITECTURAL_PRODUCTION_REPORT.md",
+        "sha256":  "a4dd20f2199a773fadc0c62eb06e5f04c2c870304f6f5d5ae76530d4ab67569e",
+        "bytes":  9155
+    },
+    {
+        "path":  "docs/reports/PHASE_P2A_OPTION_A_SAFE_CHECKPOINT_REPORT.md",
+        "sha256":  "eb2430f1cd9e8477d60dd028bcbb6727e43ab0cc3162bbac9e416d7cbf908645",
+        "bytes":  10592
+    },
+    {
+        "path":  "docs/reports/PHASE_P2A_R1_CLAUDE_ARCHITECTURAL_RECOVERY_REPORT.md",
+        "sha256":  "107ef2c7ec9447ea002887772260403f1b34e6d183c1cd2e9e23c0de4da64d0a",
+        "bytes":  20747
+    },
+    {
+        "path":  "public/museum/eclipse/b/eclipse-daylight.jpg",
+        "sha256":  "8d7f26f5f3df18a14a8a892b7792133fabbb527fdf74aca25f09ee43caca2767",
+        "bytes":  97269
+    },
+    {
+        "path":  "public/museum/eclipse/b/eclipse-light.jpg",
+        "sha256":  "ebd15d4795739daa77ac17002b3767d0afa718731f39412a9fa902878f531f38",
+        "bytes":  96933
+    },
+    {
+        "path":  "public/museum/eclipse/b/eclipse.glb",
+        "sha256":  "7bec6e34ed2719f45f1b3844dbc5f53a71a23a9c5ee91ea10db51af00923f5b0",
+        "bytes":  283008
+    },
+    {
+        "path":  "public/museum/eclipse/eclipse-daylight.jpg",
+        "sha256":  "863118e937808aeabf7e23aeeddaa226c6062529c29b3626964d75aba8035970",
+        "bytes":  102568
+    },
+    {
+        "path":  "public/museum/eclipse/eclipse-light.jpg",
+        "sha256":  "80ddc41d0d068226b4f7084cbb58a7a24f66dbc8de3007306c60c6a6e1b70252",
+        "bytes":  103349
+    },
+    {
+        "path":  "public/museum/eclipse/eclipse.glb",
+        "sha256":  "08cd4a54e51cdbe96eef5f36d633a518ac2117d54b65b524c218022ad4b45706",
+        "bytes":  141392
+    }
+]

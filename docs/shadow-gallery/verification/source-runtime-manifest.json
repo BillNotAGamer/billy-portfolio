@@ -1,0 +1,89 @@
+﻿{
+    "phase":  "P2B The Shadow Gallery",
+    "branch":  "feature/museum-p2b-shadow-gallery",
+    "base":  "6b16c40917b6e81bf2d6a0aa12b7a8e41fef1e97",
+    "runtime":  [
+                    {
+                        "path":  "public/museum/shadow-gallery/gallery.glb",
+                        "bytes":  550028,
+                        "sha256":  "6963564c19db8f8b5d1ceed8d0164f92d1f5dd920fc8a980cb4fb8d1f7dde8d6"
+                    },
+                    {
+                        "path":  "public/museum/shadow-gallery/gallery-daylight.jpg",
+                        "bytes":  299689,
+                        "sha256":  "e71d3be97b64b619095cf0b41b76a4a2156eae49887533317f7ef2d6d927be72"
+                    },
+                    {
+                        "path":  "public/museum/shadow-gallery/gallery-light.jpg",
+                        "bytes":  420412,
+                        "sha256":  "95266ebbc9daec2f437d2d8ce560de6a1f59c718f966b311a0ee3e8679346f3f"
+                    }
+                ],
+    "source":  [
+                   {
+                       "path":  "assets-source/shadow-gallery/author_shadow_gallery.py",
+                       "bytes":  28582,
+                       "sha256":  "f4fd2175f389907151142c4fb7bb43078ef4304904e6c2b41a82dcb2079d9ad6"
+                   },
+                   {
+                       "path":  "assets-source/shadow-gallery/shadow-gallery.json",
+                       "bytes":  2283,
+                       "sha256":  "7ebeaf9884a69c1f123859a387b04b83600fe0858b873eb1ea55b3a5b38bb3f7"
+                   },
+                   {
+                       "path":  "assets-source/shadow-gallery/shadow-gallery.blend",
+                       "bytes":  1379403,
+                       "sha256":  "99861e5620cf42d7b69b88cc3dcb74bcbf466fea3ddf71e12a031b95eec4b111"
+                   },
+                   {
+                       "path":  "assets-source/shadow-gallery/shadow-gallery-inventory.json",
+                       "bytes":  1034,
+                       "sha256":  "457a736d128df07ae190fe38ef61e21fee33806acad1acbdb9bb4b0d644422ce"
+                   }
+               ],
+    "code":  [
+                 {
+                     "path":  "components/astra/gallery.ts",
+                     "bytes":  10097,
+                     "sha256":  "bfe4a37989cfffc47d68f31e8ddd856dc38c0eb996a31cc220bbe21016c7f960"
+                 },
+                 {
+                     "path":  "components/astra/scene.ts",
+                     "bytes":  34683,
+                     "sha256":  "cda0e9677a9fee52f45f6990198514ea97e9eb830f8571b7b62d6d70d616de72"
+                 },
+                 {
+                     "path":  "docs/astra/verify_geometry.py",
+                     "bytes":  10815,
+                     "sha256":  "539eeae356353cca9f1e26c211743662d976952808f18952a502580dc935673d"
+                 }
+             ],
+    "readOnlyBakeInputs":  [
+                               {
+                                   "path":  "assets-source/astra/light-court.blend",
+                                   "bytes":  2570386,
+                                   "sha256":  "f16f0102ee0b7c153ea2e5fa901db5e709558d739402f40d86481e8ab355fc99"
+                               },
+                               {
+                                   "path":  "assets-source/astra/light-court.json",
+                                   "bytes":  695,
+                                   "sha256":  "b19a97bdc170a7d85b2b978c56c0286806c75ad6dd7adf564b7a685537384459"
+                               },
+                               {
+                                   "path":  "assets-source/eclipse/eclipse-r1.json",
+                                   "bytes":  1594,
+                                   "sha256":  "d3cf05221685fec48d5442c793a82b02af4619608be67a1595cdb63d7553e4b0"
+                               },
+                               {
+                                   "path":  "public/museum/eclipse/a/eclipse.glb",
+                                   "bytes":  285512,
+                                   "sha256":  "e16e68f5ab47a16d6c5e7bfe59f2c6beb1d7cb73f49c48672738420bf83ea6f4"
+                               }
+                           ],
+    "reproduce":  "blender -b --factory-startup --python assets-source/shadow-gallery/author_shadow_gallery.py -- bake=1 lm=2048 samples=256  (Blender 5.3.0, Cycles OptiX, RTX 3070 Ti Laptop; 1,553 s)",
+    "dependencyNotes":  [
+                            "gallery.glb TEXCOORD_0 is the lightmap atlas shared by both JPEG layers",
+                            "runtime config is read from assets-source/shadow-gallery/shadow-gallery.json by components/astra/gallery.ts and scene.ts",
+                            "no external textures, fonts or stock media; mineral detail is generated at runtime by scene.ts"
+                        ]
+}

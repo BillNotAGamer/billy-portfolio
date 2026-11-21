@@ -1,0 +1,156 @@
+{
+ "protectedAndOptionA": {
+  "checked": 16,
+  "allMatch": true,
+  "rows": [
+   {
+    "path": "assets-source/eclipse/author_eclipse_r1.py",
+    "match": true
+   },
+   {
+    "path": "public/museum/eclipse/a/eclipse-daylight.jpg",
+    "match": true
+   },
+   {
+    "path": "components/astra/eclipse.ts",
+    "match": true
+   },
+   {
+    "path": "assets-source/eclipse/eclipse-r2-a.blend",
+    "match": true
+   },
+   {
+    "path": "assets-source/eclipse/eclipse-r2-a-inventory.json",
+    "match": true
+   },
+   {
+    "path": "assets-source/astra/light-court-leaves.png",
+    "match": true
+   },
+   {
+    "path": "public/museum/eclipse/a/eclipse-light.jpg",
+    "match": true
+   },
+   {
+    "path": "public/museum/astra/light-court.glb",
+    "match": true
+   },
+   {
+    "path": "assets-source/astra/light-court.json",
+    "match": true
+   },
+   {
+    "path": "assets-source/astra/journey.json",
+    "match": true
+   },
+   {
+    "path": "public/museum/eclipse/a/eclipse.glb",
+    "match": true
+   },
+   {
+    "path": "public/museum/astra/light-court-lightmap.jpg",
+    "match": true
+   },
+   {
+    "path": "assets-source/astra/light-court.blend",
+    "match": true
+   },
+   {
+    "path": "assets-source/astra/museum.blend",
+    "match": true
+   },
+   {
+    "path": "assets-source/eclipse/eclipse-r1.json",
+    "match": true
+   },
+   {
+    "path": "assets-source/astra/author_light_court.py",
+    "match": true
+   }
+  ]
+ },
+ "ownerUntracked": {
+  "checked": 633,
+  "changedOrMissing": []
+ },
+ "runtimeAssets": {
+  "gallery.glb": {
+   "bytes": 594252,
+   "sha256": "29fa9e3f13e60445a401e483b5e7daa90331b99d2ee2805617a7e40df16821f1"
+  },
+  "gallery-daylight.jpg": {
+   "bytes": 412597,
+   "sha256": "a12a29e39becca7c75fa3ae642ecb8130bb928b81130a8e44c5cd555e92e79c3"
+  },
+  "gallery-light.jpg": {
+   "bytes": 433748,
+   "sha256": "97325532f79ab9857a2ff99f9d2e6003ce3f165c84a1d2e58cfbe8778fbddaa7"
+  }
+ },
+ "glb": {
+  "materials": [
+   "SG_Basalt",
+   "SG_Bronze",
+   "SG_Ceiling",
+   "SG_Cool",
+   "SG_Corona",
+   "SG_Cove",
+   "SG_Crown",
+   "SG_CrownDay",
+   "SG_Dark",
+   "SG_Floor",
+   "SG_Graze",
+   "SG_Ivory",
+   "SG_Laylight",
+   "SG_Lens",
+   "SG_Line",
+   "SG_NicheLight",
+   "SG_Oxide",
+   "SG_Plinth",
+   "SG_Ring",
+   "SG_Roof",
+   "SG_Stone",
+   "SG_Travertine",
+   "SG_Wall",
+   "SG_Wash"
+  ],
+  "embeddedImages": 0,
+  "meshes": [
+   "SG_Glow",
+   "SG_Shell",
+   "SG_Static"
+  ],
+  "allMaterialsMappedInRuntime": true,
+  "inventoryMaterialsMatchGlb": true
+ },
+ "source": {
+  "assets-source/shadow-gallery/author_shadow_gallery.py": {
+   "bytes": 31162,
+   "sha256": "ef19e3ba4075a64cdf7e8e23c6f783497d13b91f5efd451c209395ba61eb9371"
+  },
+  "assets-source/shadow-gallery/shadow-gallery.json": {
+   "bytes": 2420,
+   "sha256": "208d49cf7a5a1d1b0858b88e0acad15c74d71cdbc8f166f7daed55963c820edb"
+  },
+  "assets-source/shadow-gallery/shadow-gallery.blend": {
+   "bytes": 1461369,
+   "sha256": "54b75df484a1247d57c05393fc7f4da23f5f309927d6a44d7b2622bf81a95a5e"
+  },
+  "assets-source/shadow-gallery/shadow-gallery-inventory.json": {
+   "bytes": 1080,
+   "sha256": "b358670091ab2d28ae8ed0338089a5306c41dddf9258927931cd2a9155818802"
+  },
+  "components/astra/gallery.ts": {
+   "bytes": 11385,
+   "sha256": "7b70a666c39b2f2ac9e32ea845f07803b886921eb340048574bdfea317cd0eb4"
+  },
+  "components/astra/scene.ts": {
+   "bytes": 35053,
+   "sha256": "8052f32302d25247d49533ebb8df5ed71649213374c4bb10e336cd8945a3189b"
+  }
+ },
+ "trackedModified": [
+  "components/astra/scene.ts",
+  "docs/astra/verify_geometry.py"
+ ]
+}
