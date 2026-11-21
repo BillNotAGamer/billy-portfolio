@@ -1,0 +1,194 @@
+[
+ {
+  "frame": "d-0.13",
+  "apertureShare": 0.0046,
+  "changedOver8": 3109,
+  "outsideOver2": 123,
+  "outsideOver8": 0,
+  "maxOutside": 7
+ },
+ {
+  "frame": "d-0.2",
+  "apertureShare": 0.0136,
+  "changedOver8": 12138,
+  "outsideOver2": 117,
+  "outsideOver8": 0,
+  "maxOutside": 7
+ },
+ {
+  "frame": "d-0.25",
+  "apertureShare": 0.0278,
+  "changedOver8": 27158,
+  "outsideOver2": 2298,
+  "outsideOver8": 0,
+  "maxOutside": 8
+ },
+ {
+  "frame": "d-0.27",
+  "apertureShare": 0.0306,
+  "changedOver8": 29401,
+  "outsideOver2": 2905,
+  "outsideOver8": 0,
+  "maxOutside": 8
+ },
+ {
+  "frame": "d-0.3",
+  "apertureShare": 0.0468,
+  "changedOver8": 45031,
+  "outsideOver2": 6397,
+  "outsideOver8": 0,
+  "maxOutside": 8
+ },
+ {
+  "frame": "d-0.33",
+  "apertureShare": 0.1023,
+  "changedOver8": 92574,
+  "outsideOver2": 7664,
+  "outsideOver8": 0,
+  "maxOutside": 8
+ },
+ {
+  "frame": "d-0.36",
+  "apertureShare": 0.2085,
+  "changedOver8": 129753,
+  "outsideOver2": 14499,
+  "outsideOver8": 0,
+  "maxOutside": 8
+ },
+ {
+  "frame": "d-0.379",
+  "apertureShare": 0.2321,
+  "changedOver8": 138222,
+  "outsideOver2": 25132,
+  "outsideOver8": 0,
+  "maxOutside": 8
+ },
+ {
+  "frame": "d-0.381",
+  "apertureShare": 0.2346,
+  "changedOver8": 140553,
+  "outsideOver2": 28952,
+  "outsideOver8": 0,
+  "maxOutside": 8
+ },
+ {
+  "frame": "d-0.4",
+  "apertureShare": 0.3522,
+  "changedOver8": 197237,
+  "outsideOver2": 65757,
+  "outsideOver8": 0,
+  "maxOutside": 8
+ },
+ {
+  "frame": "d-0.43",
+  "apertureShare": 0.5102,
+  "changedOver8": 265332,
+  "outsideOver2": 162235,
+  "outsideOver8": 0,
+  "maxOutside": 8
+ },
+ {
+  "frame": "d-0.47",
+  "apertureShare": 0.581,
+  "changedOver8": 215985,
+  "outsideOver2": 160177,
+  "outsideOver8": 0,
+  "maxOutside": 8
+ },
+ {
+  "frame": "m390-0.27",
+  "apertureShare": 0.0571,
+  "changedOver8": 61045,
+  "outsideOver2": 9677,
+  "outsideOver8": 0,
+  "maxOutside": 8
+ },
+ {
+  "frame": "m390-0.3",
+  "apertureShare": 0.0967,
+  "changedOver8": 90150,
+  "outsideOver2": 13359,
+  "outsideOver8": 0,
+  "maxOutside": 8
+ },
+ {
+  "frame": "m390-0.33",
+  "apertureShare": 0.1786,
+  "changedOver8": 181749,
+  "outsideOver2": 29383,
+  "outsideOver8": 0,
+  "maxOutside": 8
+ },
+ {
+  "frame": "m390-0.36",
+  "apertureShare": 0.2593,
+  "changedOver8": 221198,
+  "outsideOver2": 58864,
+  "outsideOver8": 0,
+  "maxOutside": 8
+ },
+ {
+  "frame": "m390-0.4",
+  "apertureShare": 0.3624,
+  "changedOver8": 309742,
+  "outsideOver2": 75650,
+  "outsideOver8": 0,
+  "maxOutside": 8
+ },
+ {
+  "frame": "m390-0.47",
+  "apertureShare": 0.4714,
+  "changedOver8": 393191,
+  "outsideOver2": 117913,
+  "outsideOver8": 0,
+  "maxOutside": 8
+ },
+ {
+  "frame": "m360-vi-0.27",
+  "apertureShare": 0.0595,
+  "changedOver8": 54473,
+  "outsideOver2": 7067,
+  "outsideOver8": 0,
+  "maxOutside": 8
+ },
+ {
+  "frame": "m360-vi-0.3",
+  "apertureShare": 0.0995,
+  "changedOver8": 80636,
+  "outsideOver2": 10039,
+  "outsideOver8": 0,
+  "maxOutside": 7
+ },
+ {
+  "frame": "m360-vi-0.33",
+  "apertureShare": 0.1871,
+  "changedOver8": 161780,
+  "outsideOver2": 27878,
+  "outsideOver8": 0,
+  "maxOutside": 8
+ },
+ {
+  "frame": "m360-vi-0.36",
+  "apertureShare": 0.2757,
+  "changedOver8": 198350,
+  "outsideOver2": 46437,
+  "outsideOver8": 0,
+  "maxOutside": 8
+ },
+ {
+  "frame": "m360-vi-0.4",
+  "apertureShare": 0.3608,
+  "changedOver8": 275374,
+  "outsideOver2": 58511,
+  "outsideOver8": 0,
+  "maxOutside": 8
+ },
+ {
+  "frame": "m360-vi-0.47",
+  "apertureShare": 0.4591,
+  "changedOver8": 344978,
+  "outsideOver2": 88790,
+  "outsideOver8": 0,
+  "maxOutside": 8
+ }
+]

@@ -1,0 +1,61 @@
+{
+  "SG_Static": {
+    "vertices": 6802,
+    "faces": 5072,
+    "materials": [
+      "SG_Floor",
+      "SG_Dark",
+      "SG_Wall",
+      "SG_Stone",
+      "SG_Bronze",
+      "SG_Ceiling",
+      "SG_Corona",
+      "SG_Travertine",
+      "SG_Oxide",
+      "SG_Ivory",
+      "SG_Basalt"
+    ]
+  },
+  "SG_Glow": {
+    "vertices": 3299,
+    "faces": 1974,
+    "materials": [
+      "SG_Graze",
+      "SG_Cove",
+      "SG_Laylight",
+      "SG_Line",
+      "SG_Crown",
+      "SG_CrownDay",
+      "SG_NicheLight",
+      "SG_Wash",
+      "SG_Plinth",
+      "SG_Cool",
+      "SG_Ring",
+      "SG_Lens"
+    ]
+  },
+  "SG_Shell": {
+    "vertices": 4,
+    "faces": 1,
+    "materials": [
+      "SG_Roof"
+    ]
+  },
+  "accents": [
+    {
+      "name": "SG_Accent_freight",
+      "energyW": 5000.0,
+      "spotSizeDeg": 30.0
+    },
+    {
+      "name": "SG_Accent_hospitality",
+      "energyW": 6000.0,
+      "spotSizeDeg": 28.0
+    },
+    {
+      "name": "SG_Accent_portal",
+      "energyW": 6000.0,
+      "spotSizeDeg": 28.0
+    }
+  ]
+}

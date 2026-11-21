@@ -30,7 +30,11 @@ SAMPLES = int(ARGS.get("samples", "801"))
 NEAR = float(ARGS.get("near", "0.1"))  # runtime camera near plane is 0.3
 EXTRA = [R / e for e in ARGS.get("extra", "").split(",") if e]  # extra GLBs placed into the scene (read only)
 
+DROP = tuple(d for d in ARGS.get("drop", "").split(",") if d)  # object-name prefixes removed at runtime
+
 bpy.ops.wm.open_mainfile(filepath=str(SCENE))
+for o in [o for o in bpy.data.objects if DROP and o.name.startswith(DROP)]:  # e.g. the legacy gallery
+    bpy.data.objects.remove(o, do_unlink=True)
 for glb in EXTRA:  # e.g. the Eclipse room; the opened blend is never saved
     bpy.ops.import_scene.gltf(filepath=str(glb))
 J = json.loads((R / "assets-source/astra/journey.json").read_text())
@@ -63,6 +67,13 @@ ZONES = [
     ("planter", (-1.0, 13.0), (0.0, 1.6), (29.0, 43.0)),
     ("plinth and terrace", (-110.0, -12.0), (0.0, 3.3), (-31.0, 63.0)),
 ]
+if DROP:  # Shadow Gallery (assets-source/shadow-gallery/shadow-gallery.json); first match wins
+    i = [z[0] for z in ZONES].index("gallery and interior chapters")
+    ZONES[i:i] = [
+        ("Shadow Gallery mouth frame", (-7.5, 7.5), (0.0, 6.7), (-15.9, -13.9)),
+        ("Shadow Gallery corona and ring beam", (-11.4, 11.4), (7.5, 13.7), (-52.4, -29.6)),
+        ("Shadow Gallery plinths", (-11.4, 11.8), (0.0, 0.75), (-54.3, -23.0)),
+    ]
 if EXTRA:  # Eclipse room inside the passage shell (assets-source/eclipse/eclipse-r1.json)
     ZONES[1:1] = [
         ("Eclipse gate (circular aperture, oxide reveal)", (-5.7, 5.7), (0.0, 4.9), (-13.45, -12.35)),

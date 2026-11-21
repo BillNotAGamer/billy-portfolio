@@ -1,0 +1,52 @@
+{
+  "browser": "157.0.8103.79",
+  "base": "http://127.0.0.1:3281",
+  "checks": [
+    {
+      "name": "gallery-asset-failure-fallback:gallery.glb",
+      "pass": true,
+      "detail": {
+        "disposed": "true",
+        "articles": 3
+      }
+    },
+    {
+      "name": "gallery-asset-failure-fallback:gallery-daylight.jpg",
+      "pass": true,
+      "detail": {
+        "disposed": "true",
+        "articles": 3
+      }
+    },
+    {
+      "name": "gallery-asset-failure-fallback:gallery-light.jpg",
+      "pass": true,
+      "detail": {
+        "disposed": "true",
+        "articles": 3
+      }
+    },
+    {
+      "name": "repeated-mount-dispose-stable",
+      "pass": true,
+      "detail": [
+        {
+          "geometries": 94,
+          "textures": 28,
+          "drawCalls": 121
+        },
+        {
+          "geometries": 94,
+          "textures": 28,
+          "drawCalls": 121
+        },
+        {
+          "geometries": 94,
+          "textures": 28,
+          "drawCalls": 121
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

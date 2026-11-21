@@ -1,0 +1,38 @@
+[
+ {
+  "frame": "hero",
+  "size": [
+   1440,
+   900
+  ],
+  "maxDiff": 0,
+  "pixelsOver2": 0,
+  "pixelsOver8": 0,
+  "shareOver8": 0.0,
+  "boxOver8 [x0,y0,x1,y1]": null
+ },
+ {
+  "frame": "approach",
+  "size": [
+   1440,
+   900
+  ],
+  "maxDiff": 0,
+  "pixelsOver2": 0,
+  "pixelsOver8": 0,
+  "shareOver8": 0.0,
+  "boxOver8 [x0,y0,x1,y1]": null
+ },
+ {
+  "frame": "mobile",
+  "size": [
+   780,
+   1688
+  ],
+  "maxDiff": 0,
+  "pixelsOver2": 0,
+  "pixelsOver8": 0,
+  "shareOver8": 0.0,
+  "boxOver8 [x0,y0,x1,y1]": null
+ }
+]

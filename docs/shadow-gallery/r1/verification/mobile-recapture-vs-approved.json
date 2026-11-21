@@ -1,0 +1,23 @@
+[
+ {
+  "frame": "mobile",
+  "region [x0,y0,x1,y1]": [
+   8,
+   938,
+   236,
+   1042
+  ],
+  "maxDiff": 89,
+  "pixelsOver2": 4554,
+  "pixelsOver8": 4454,
+  "over8InsideRegion": 4454,
+  "over8OutsideRegion": 0,
+  "maxDiffOutsideRegion": 0,
+  "boxOver8 [x0,y0,x1,y1]": [
+   79,
+   964,
+   158,
+   1030
+  ]
+ }
+]
