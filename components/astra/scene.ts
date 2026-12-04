@@ -1,244 +1,160 @@
 import * as T from "three";
-import { createEclipse, loadEclipse } from "./eclipse";
-import { LEGACY_GALLERY, createGallery, loadGallery } from "./gallery";
-import gal from "@/assets-source/shadow-gallery/shadow-gallery.json";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
-import journey from "@/assets-source/astra/journey.json";
-import court from "@/assets-source/astra/light-court.json";
+import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
+import museum from "@/assets-source/museum/museum.json";
+import type { BayId, GalleryView } from "@/lib/gallery/contract";
+import type { PortraitView } from "@/lib/cms/view";
+import { MUSEUM_FILES, museumAsset } from "./assets";
+import { createExhibition } from "./exhibition";
+import { loadPortrait } from "./portrait";
+import type { PrintLabels } from "./exhibition-print";
+import {
+  createWalk,
+  pickBay,
+  viewpoint,
+  type Stance,
+  type ViewMode,
+  type Walk,
+} from "./gallery-wing";
+import { BEATS, beatAt, distanceTo } from "./beats";
+import {
+  BEAT_STOPS,
+  PORTRAIT_MAX_WIDTH,
+  type Pose,
+  keysFor,
+  sample,
+  snapToBeat,
+} from "./journey";
+import {
+  BEAM_FRAGMENT,
+  BEAM_VERTEX,
+  CUTOUTS,
+  GRADE_SHADER,
+  SCULPTURES,
+  SHADED_BEYOND,
+  SKY_FRAGMENT,
+  SKY_VERTEX,
+  SURFACES,
+  TEXTURES,
+  architecturalGlass,
+  foliage,
+  placeholderCanvas,
+  scanned,
+  sculpture,
+  surface,
+  type Reflection,
+  type Room,
+  type Scan,
+  type SurfaceName,
+} from "./materials";
+
+/**
+ * BILLY — The Museum of Built Worlds (Phase 04: the Dynamic Project Gallery).
+ * One continuous building (Light Court → Threshold → Grand Hall → Gallery Wing → The Maker),
+ * authored in Blender (assets-source/museum/author_museum.py): baked lightmaps carry sky, bounce and
+ * architectural light; the golden-hour sun, floor reflections and probes are real-time. The Grand
+ * Hall holds three static works (signature_collection.py) with a light atlas of their own. The
+ * Gallery Wing's frames hold prints composed from project data (exhibition.ts); a visitor may stand
+ * before one, and scrolling waits until they step back. The Maker's canvas carries the owner's
+ * portrait when one is published (portrait.ts); the neutral canvas stays when it is missing.
+ */
 export type Handle = {
+  /** Follow the visitor's scroll position: the camera accelerates and settles smoothly. */
   seek: (p: number) => void;
-  interact: (i: number, on: boolean) => void;
+  /** Stand at p at once (a chapter cut behind a dip to dark, or reduced motion). */
+  jump: (p: number) => void;
+  /** Walk to a bay (or change how it is framed); null walks back to the corridor. */
+  focus: (bay: BayId | null, mode?: ViewMode) => void;
+  /** Mark a bay as attended, as hovering does (keyboard focus on its control). */
+  attend: (bay: BayId | null) => void;
   dispose: () => void;
 };
-const { positions, targets, stops, portrait } = journey;
-// Narrow viewports use their own opening keys (journey.portrait) and rejoin the shared path after them.
-const isPortrait = () => innerWidth < portrait.maxWidth;
-const key = (list: number[][], own: number[][], i: number) =>
-  isPortrait() && i < own.length ? own[i] : list[i];
-const ASSET = "/museum/astra/light-court.glb";
-const LIGHTMAP = "/museum/astra/" + court.lightmap.file;
-
-// Original tileable mineral detail: R veining, G pores, B grain. Generated, not downloaded.
-function mineralDetail() {
-  const n = 512,
-    data = new Uint8Array(n * n * 4);
-  let seed = 90317;
-  const rand = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
-  const lattice = (w: number, h: number) => {
-    const g = new Float32Array(w * h);
-    for (let i = 0; i < g.length; i++) g[i] = rand();
-    return { g, w, h };
-  };
-  const sample = (l: ReturnType<typeof lattice>, u: number, v: number) => {
-    const x = u * l.w,
-      y = v * l.h,
-      x0 = Math.floor(x),
-      y0 = Math.floor(y);
-    let fx = x - x0,
-      fy = y - y0;
-    fx = fx * fx * (3 - 2 * fx);
-    fy = fy * fy * (3 - 2 * fy);
-    const at = (i: number, j: number) => l.g[(j % l.h) * l.w + (i % l.w)];
-    const a = at(x0, y0) + (at(x0 + 1, y0) - at(x0, y0)) * fx,
-      b = at(x0, y0 + 1) + (at(x0 + 1, y0 + 1) - at(x0, y0 + 1)) * fx;
-    return a + (b - a) * fy;
-  };
-  const veinA = lattice(3, 40),
-    veinB = lattice(7, 110),
-    cloud = lattice(5, 5),
-    warp = lattice(6, 6),
-    pore = lattice(70, 190);
-  for (let j = 0; j < n; j++)
-    for (let i = 0; i < n; i++) {
-      const u = i / n,
-        v = j / n,
-        w = (sample(warp, u, v) - 0.5) * 0.05;
-      const tone =
-        0.5 * sample(veinA, u, v + w) +
-        0.3 * sample(veinB, u, v + w * 0.6) +
-        0.2 * sample(cloud, u, v);
-      const p = sample(pore, u, v + w);
-      const k = (j * n + i) * 4;
-      data[k] = Math.max(0, Math.min(255, (tone - 0.5) * 2.2 * 255 + 128));
-      data[k + 1] = Math.max(0, Math.min(255, (p - 0.8) * 9 * 255));
-      data[k + 2] = 96 + rand() * 159;
-      data[k + 3] = 255;
-    }
-  const t = new T.DataTexture(data, n, n, T.RGBAFormat);
-  t.wrapS = t.wrapT = T.RepeatWrapping;
-  t.magFilter = T.LinearFilter;
-  t.minFilter = T.LinearMipmapLinearFilter;
-  t.generateMipmaps = true;
-  t.needsUpdate = true;
-  return t;
-}
-
-const MINERAL_PARS = /* glsl */ `
-uniform sampler2D lcDetail;
-uniform vec4 lcWall;  // panel width, panel height, bump metres, pore strength
-uniform vec4 lcFloor; // paver width, paver depth, bond, joint strength
-uniform vec4 lcLook;  // vein contrast, tone spread, gloss from veins, detail scale
-varying vec3 vLcPos;
-varying vec3 vLcNrm;
-float lcHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-vec4 lcPlane(vec2 p, vec2 size, float bond, out float tone) {
-  vec2 q = p / size;
-  float row = floor(q.y);
-  q.x += bond * (0.5 * mod(row, 2.0) + lcHash(vec2(row, 7.0)) * 0.37);
-  vec2 id = floor(q), f = fract(q);
-  vec2 dd = min(f, 1.0 - f) * size;
-  float d = min(dd.x, dd.y);
-  float aa = fwidth(d) + 1e-4;
-  float line = (1.0 - smoothstep(0.005, 0.005 + aa, d)) * clamp(0.014 / aa, 0.0, 1.0);
-  tone = lcHash(id);
-  vec4 t = texture2D(lcDetail, p * lcLook.w + vec2(tone * 13.7, tone * 5.3));
-  return vec4(t.rgb, line);
-}
-`;
-const MINERAL_MAP = /* glsl */ `
-vec3 lcN = normalize(vLcNrm);
-vec3 lcW = pow(abs(lcN), vec3(8.0));
-lcW /= lcW.x + lcW.y + lcW.z;
-float lcTx, lcTy, lcTz;
-vec4 lcSx = lcPlane(vLcPos.zy, lcWall.xy, 1.0, lcTx);
-vec4 lcSz = lcPlane(vLcPos.xy, lcWall.xy, 1.0, lcTz);
-vec4 lcSy = lcPlane(vLcPos.xz, lcFloor.xy, lcFloor.z, lcTy);
-vec4 lcS = lcSx * lcW.x + lcSy * lcW.y + lcSz * lcW.z;
-float lcTone = lcTx * lcW.x + lcTy * lcW.y + lcTz * lcW.z;
-float lcMacro = texture2D(lcDetail, vLcPos.xz * 0.023 + vLcPos.y * 0.031).r;
-float lcJoint = lcS.a * lcFloor.w;
-vec3 lcCol = diffuseColor.rgb;
-lcCol *= 1.0 + (lcTone - 0.5) * lcLook.y;
-lcCol *= 1.0 + (lcS.r - 0.5) * lcLook.x;
-lcCol *= 0.9 + 0.2 * lcMacro;
-lcCol = mix(lcCol, lcCol * vec3(0.5, 0.44, 0.4), lcS.g * lcWall.w);
-lcCol *= 1.0 - 0.6 * lcJoint;
-diffuseColor.rgb = lcCol;
-float lcHeight = lcS.r * 0.4 + lcS.b * 0.3 - lcS.g * 2.0 * lcWall.w - lcJoint * 2.5;
-`;
-const MINERAL_BUMP = /* glsl */ `
-{
-  vec3 lcPx = dFdx(-vViewPosition), lcPy = dFdy(-vViewPosition);
-  float lcFade = clamp(1.4 - length(vViewPosition) / 70.0, 0.15, 1.0);
-  vec2 lcDh = vec2(dFdx(lcHeight), dFdy(lcHeight)) * lcWall.z * lcFade;
-  vec3 lcR1 = cross(lcPy, normal), lcR2 = cross(normal, lcPx);
-  float lcDet = dot(lcPx, lcR1);
-  normal = normalize(abs(lcDet) * normal - sign(lcDet) * (lcDh.x * lcR1 + lcDh.y * lcR2));
-}
-`;
-const NO_IBL_DIFFUSE = T.ShaderChunk.lights_fragment_maps.replace(
-  "iblIrradiance += getIBLIrradiance( geometryNormal );",
-  "",
-);
-type Mineral = {
-  color: [number, number, number];
-  roughness: number;
-  wall?: [number, number, number, number];
-  floor?: [number, number, number, number];
-  look?: [number, number, number, number];
-  env?: number;
-  metalness?: number;
+export type GalleryStage = {
+  view: GalleryView;
+  labels: PrintLabels;
+  onSelect: (bay: BayId) => void;
+  onHover: (bay: BayId | null) => void;
+  /** The Maker's portrait (published media), or null for the neutral canvas. */
+  portrait: PortraitView | null;
+  /** The journey camera entered the hold of a composition (its beat index) or left it (null):
+   * the page's words follow the camera, not the scrollbar. */
+  onArrive?: (beat: number | null) => void;
 };
-function mineral(
-  name: string,
-  o: Mineral,
-  detail: T.Texture,
-  lightMap: T.Texture,
-) {
-  const m = new T.MeshStandardMaterial({
-    name,
-    color: new T.Color().setRGB(...o.color),
-    roughness: o.roughness,
-    metalness: o.metalness ?? 0,
-    lightMap,
-    lightMapIntensity: court.lightmap.range,
-    envMapIntensity: o.env ?? 0.5,
-  });
-  m.onBeforeCompile = (s) => {
-    s.uniforms.lcDetail = { value: detail };
-    s.uniforms.lcWall = {
-      value: new T.Vector4(...(o.wall ?? [2.4, 1.2, 0.004, 0.5])),
-    };
-    s.uniforms.lcFloor = {
-      value: new T.Vector4(...(o.floor ?? [2.4, 1.2, 1, 1])),
-    };
-    s.uniforms.lcLook = {
-      value: new T.Vector4(...(o.look ?? [0.3, 0.2, 0.12, 0.9])),
-    };
-    s.vertexShader = s.vertexShader
-      .replace(
-        "#include <common>",
-        "#include <common>\nvarying vec3 vLcPos;\nvarying vec3 vLcNrm;",
-      )
-      .replace(
-        "#include <project_vertex>",
-        "#include <project_vertex>\nvLcPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvLcNrm = normalize(mat3(modelMatrix) * objectNormal);",
-      );
-    s.fragmentShader = s.fragmentShader
-      .replace("#include <common>", "#include <common>\n" + MINERAL_PARS)
-      .replace("#include <map_fragment>", MINERAL_MAP)
-      .replace(
-        "#include <roughnessmap_fragment>",
-        "#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + (lcS.b - 0.5) * 0.22 + lcS.g * 0.3 + lcJoint * 0.4 - (lcS.r - 0.5) * lcLook.z, 0.06, 1.0);",
-      )
-      .replace(
-        "#include <normal_fragment_maps>",
-        "#include <normal_fragment_maps>\n" + MINERAL_BUMP,
-      )
-      .replace("#include <lights_fragment_maps>", NO_IBL_DIFFUSE);
-  };
-  return m;
-}
+/** A composition holds the camera within this much journey of its beat (beats.ts transit). */
+const HOLD = 0.02;
+/** How quickly the camera follows the scroll position (critically damped, per second)... */
+const FOLLOW = 6.5;
+/** ...and the most journey it covers per second, so a long jump is a flight, never a whip. */
+const MAX_PACE = 0.42;
+export { BEAT_STOPS };
 
-const SKY_VERTEX = /* glsl */ `
-varying vec3 vDir;
-void main() {
-  vDir = normalize(position);
-  vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-  gl_Position = p.xyww;
-}`;
-const SKY_FRAGMENT = /* glsl */ `
-uniform vec3 uZenith, uMid, uHorizon, uGround, uSun, uSunColor, uAir;
-uniform float uFade;
-varying vec3 vDir;
-float h21(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
-float vnoise(vec2 p) {
-  vec2 i = floor(p), f = fract(p);
-  f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y);
+const { sun: SUN, sky: SKY, skyMap: SKYMAP, lightmap: LIGHTMAP } = museum;
+const isPortrait = () => innerWidth < PORTRAIT_MAX_WIDTH;
+/** Prints are composed once the journey has passed the hall's second work. */
+const LOAD_FROM = 0.37;
+const LIGHTMAPPED = new Set([
+  "BM_ExtStatic",
+  "BM_ExtLow",
+  "BM_IntStatic",
+  "BM_IntRelief",
+  "BM_Signature",
+  "BM_SignatureSheet",
+]);
+const INTERIOR = new Set([
+  "BM_IntStatic",
+  "BM_IntRelief",
+  "BM_MetalInt",
+  "BM_Portrait",
+  "BM_Frame",
+]);
+/** Regions along the building's axis: court, threshold, hall, gallery, maker. Geometry is split
+ * by region so each part can be culled when the visitor is elsewhere. */
+const region = (z: number) =>
+  z > -3 ? 0 : z > -21 ? 1 : z > -62.5 ? 2 : z > -107 ? 3 : 4;
+const REGIONS = 5;
+
+function splitByRegion(g: T.BufferGeometry) {
+  const names = ["position", "normal", "uv"] as const;
+  const src = names.map((n) => g.getAttribute(n) as T.BufferAttribute);
+  const pos = src[0];
+  const tris = pos.count / 3;
+  const owner = new Uint8Array(tris),
+    counts = new Array(REGIONS).fill(0);
+  for (let t = 0; t < tris; t++) {
+    const z = (pos.getZ(3 * t) + pos.getZ(3 * t + 1) + pos.getZ(3 * t + 2)) / 3;
+    owner[t] = region(z);
+    counts[owner[t]]++;
+  }
+  return counts.map((count, r) => {
+    if (!count) return null;
+    const out = new T.BufferGeometry();
+    names.forEach((n, a) => {
+      const size = src[a].itemSize,
+        from = src[a].array as Float32Array,
+        to = new Float32Array(count * 3 * size);
+      let w = 0;
+      for (let t = 0; t < tris; t++) {
+        if (owner[t] !== r) continue;
+        to.set(from.subarray(t * 3 * size, (t + 1) * 3 * size), w);
+        w += 3 * size;
+      }
+      out.setAttribute(n, new T.BufferAttribute(to, size));
+    });
+    out.computeBoundingSphere();
+    return out;
+  });
 }
-float fbm(vec2 p) {
-  float a = 0.5, s = 0.0;
-  for (int i = 0; i < 5; i++) { s += a * vnoise(p); p = p * 2.03 + 17.1; a *= 0.5; }
-  return s;
-}
-void main() {
-  vec3 d = normalize(vDir);
-  float h = d.y;
-  vec3 col = mix(uHorizon, uMid, smoothstep(0.0, 0.22, h));
-  col = mix(col, uZenith, smoothstep(0.12, 0.8, h));
-  float sd = max(dot(d, normalize(uSun)), 0.0);
-  col += uSunColor * (pow(sd, 5.0) * 0.3 + pow(sd, 48.0) * 1.2);
-  vec2 cp = d.xz / (h + 0.16) * 1.15;
-  float c = fbm(cp * vec2(1.0, 1.9) + vec2(2.3, 5.1));
-  c = smoothstep(0.5, 0.78, c) * smoothstep(0.03, 0.3, h);
-  vec3 cloud = mix(uHorizon * 1.05, vec3(1.35, 1.12, 0.95), smoothstep(0.0, 0.5, h));
-  col = mix(col, cloud, c * 0.62);
-  col = mix(col, uGround, smoothstep(0.0, -0.06, h));
-  // Inside the Eclipse the sky dissolves into the interior air instead of switching off.
-  if (uFade < 1.0) col = mix(uAir, col, uFade);
-  gl_FragColor = vec4(col, 1.0);
-}`;
 
 export async function mount(
   host: HTMLElement,
   signal: AbortSignal,
   lost: () => void,
+  gallery: GalleryStage,
 ): Promise<Handle> {
   const start = performance.now(),
     canvas = document.createElement("canvas"),
@@ -248,15 +164,11 @@ export async function mount(
     });
   if (!gl) throw Error("WebGL unavailable");
   const compact = innerWidth < 800;
-  const view = new URLSearchParams(location.search)
-    .get("lcview")
-    ?.split(",")
-    .map(Number);
+  const params = new URLSearchParams(location.search);
+  const view = params.get("lcview")?.split(",").map(Number);
+  // Diagnostic camera override only (?lcview=px,py,pz,tx,ty,tz&lcfov=..).
   const fixed = view?.length === 6 && view.every(Number.isFinite) ? view : null;
-  // Diagnostic lens override for the debug camera only (?lcview=...&lcfov=...).
-  const lens = fixed
-    ? Number(new URLSearchParams(location.search).get("lcfov"))
-    : 0;
+  const lens = fixed ? Number(params.get("lcfov")) : 0;
   const renderer = new T.WebGLRenderer({ canvas, context: gl });
   renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -268,32 +180,27 @@ export async function mount(
     textures = new Set<T.Texture>(),
     extras: { dispose: () => void }[] = [];
   const scene = new T.Scene();
-  const haze = new T.Color().setRGB(
-      court.sky.horizon[0] * 0.9,
-      court.sky.horizon[1] * 0.9,
-      court.sky.horizon[2] * 0.9,
-    ),
-    night = new T.Color("#141b1b"),
-    air = haze.clone();
-  scene.background = air;
-  const fog = new T.FogExp2(air, 0.0032);
-  const hallAir = new T.Color().setRGB(
-      ...(gal.runtime.fog.color as [number, number, number]),
-    ),
-    hallFog = gal.runtime.fog.range;
+  const haze = new T.Color().setRGB(1.0, 0.8, 0.66),
+    hallAir = new T.Color().setRGB(0.12, 0.09, 0.062),
+    deepAir = new T.Color().setRGB(0.02, 0.015, 0.011);
+  scene.background = haze.clone();
+  const fog = new T.FogExp2(haze.clone(), 0.0016);
   scene.fog = fog;
   const camera = new T.PerspectiveCamera(48, 1, 0.3, 1400);
-  const sunDir = new T.Vector3().fromArray(court.sun.direction).normalize();
+  // Floors (layer 1) and fine ground detail (layer 2) are seen directly but not in the reflection.
+  camera.layers.enable(1);
+  camera.layers.enable(2);
+  const sunDir = new T.Vector3().fromArray(SUN.direction).normalize();
+  const sunColor = new T.Color().setRGB(
+    SUN.color[0],
+    SUN.color[1],
+    SUN.color[2],
+  );
   const skyMaterial = new T.ShaderMaterial({
     uniforms: {
-      uZenith: { value: new T.Vector3().fromArray(court.sky.zenith) },
-      uMid: { value: new T.Vector3().fromArray(court.sky.mid) },
-      uHorizon: { value: new T.Vector3().fromArray(court.sky.horizon) },
-      uGround: { value: new T.Vector3().fromArray(court.sky.ground) },
-      uSun: { value: sunDir },
-      uSunColor: { value: new T.Vector3().fromArray(court.sun.color) },
-      uAir: { value: new T.Vector3() },
-      uFade: { value: 1 },
+      uSky: { value: null as T.Texture | null },
+      uRange: { value: SKYMAP.range * SKYMAP.strength },
+      uGround: { value: new T.Vector3().fromArray(SKY.ground) },
     },
     vertexShader: SKY_VERTEX,
     fragmentShader: SKY_FRAGMENT,
@@ -308,7 +215,7 @@ export async function mount(
   sky.renderOrder = -1;
   geos.add(skyGeometry);
   mats.add(skyMaterial);
-  // Reflection environment: the same sky over a warm mineral ground.
+  // First reflection environment: the same sky over a warm mineral ground.
   const envScene = new T.Scene(),
     envSky = new T.Mesh(skyGeometry, skyMaterial),
     envGroundGeometry = new T.CircleGeometry(900, 24).rotateX(-Math.PI / 2),
@@ -321,69 +228,49 @@ export async function mount(
   envScene.add(envSky, envGround);
   geos.add(envGroundGeometry);
   mats.add(envGroundMaterial);
-  const pmrem = new T.PMREMGenerator(renderer),
-    environment = pmrem.fromScene(envScene, 0, 0.1, 2000);
-  pmrem.dispose();
-  extras.push(environment);
-  scene.environment = environment.texture;
   scene.add(sky);
-  const sun = new T.DirectionalLight(
-    new T.Color().setRGB(
-      court.sun.color[0],
-      court.sun.color[1],
-      court.sun.color[2],
-    ),
-    court.sun.strength,
-  );
-  const focus = new T.Vector3(-4, 0, 28);
-  sun.position.copy(focus).addScaledVector(sunDir, 150);
-  sun.target.position.copy(focus);
+
+  // The golden-hour sun is the only real-time key light; its shadow volume follows the visitor.
+  const sun = new T.DirectionalLight(sunColor, SUN.strength);
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(compact ? 2048 : 4096);
-  // Fit the shadow frustum to the whole site so the gallery roof also shades its interior.
-  {
-    const shadowCamera = sun.shadow.camera,
-      fit = new T.Box3(),
-      corner = new T.Vector3();
-    shadowCamera.position.copy(sun.position);
-    shadowCamera.lookAt(focus);
-    shadowCamera.updateMatrixWorld();
-    const inverse = shadowCamera.matrixWorld.clone().invert();
-    for (const x of [-74, 34])
-      for (const y of [0, 42])
-        for (const z of [-78, 80])
-          fit.expandByPoint(corner.set(x, y, z).applyMatrix4(inverse));
-    Object.assign(shadowCamera, {
-      left: fit.min.x,
-      right: fit.max.x,
-      bottom: fit.min.y,
-      top: fit.max.y,
-      near: Math.max(1, -fit.max.z - 5),
-      far: -fit.min.z + 5,
-    });
-  }
-  sun.shadow.normalBias = 0.06;
+  sun.shadow.normalBias = 0.05;
   sun.shadow.bias = -0.0002;
   sun.shadow.radius = 2.2;
+  const SHADOW_R = 46;
+  Object.assign(sun.shadow.camera, {
+    left: -SHADOW_R,
+    right: SHADOW_R,
+    bottom: -SHADOW_R,
+    top: SHADOW_R,
+    near: 1,
+    far: 420,
+  });
   scene.add(sun, sun.target);
   extras.push({ dispose: () => sun.shadow.dispose() });
-  const hemi = new T.HemisphereLight("#dce7eb", "#82705b", 0.12);
-  scene.add(hemi);
-  const galleryLights: T.PointLight[] = [];
-  for (const [x, y, z] of [
-    [-8, 8, -29],
-    [7, 8, -41],
-    [-7, 8, -52],
-    [0, 8, -66],
-  ]) {
-    const l = new T.PointLight("#ffe2b7", 180, 23, 2);
-    l.position.set(x, y, z);
-    scene.add(l);
-    galleryLights.push(l);
+  const lightBasis = new T.Matrix4(),
+    lightInverse = new T.Matrix4(),
+    snapped = new T.Vector3();
+  lightBasis.lookAt(sunDir, new T.Vector3(), new T.Vector3(0, 1, 0));
+  lightInverse.copy(lightBasis).invert();
+  function fitShadow(focus: T.Vector3) {
+    // Snap the shadow volume to its texel grid so edges do not swim while the camera moves.
+    const texel = (2 * SHADOW_R) / sun.shadow.mapSize.x;
+    snapped.copy(focus).applyMatrix4(lightInverse);
+    snapped.x = Math.round(snapped.x / texel) * texel;
+    snapped.y = Math.round(snapped.y / texel) * texel;
+    snapped.applyMatrix4(lightBasis);
+    sun.target.position.copy(snapped);
+    sun.position.copy(snapped).addScaledVector(sunDir, 220);
+    sun.target.updateMatrixWorld();
+    sun.updateMatrixWorld();
   }
+
   let active = true,
     raf = 0;
+  let gone = false;
   function release() {
+    gone = true;
     geos.forEach((g) => g.dispose());
     mats.forEach((m) => m.dispose());
     textures.forEach((t) => {
@@ -402,24 +289,83 @@ export async function mount(
   }
   let bytes: ArrayBuffer;
   let asset: Awaited<ReturnType<GLTFLoader["parseAsync"]>>;
-  let lightMap: T.Texture;
-  let eclipseAsset: Awaited<ReturnType<typeof loadEclipse>>;
-  let galleryAsset: Awaited<ReturnType<typeof loadGallery>>;
+  let lmExterior: T.Texture, lmInterior: T.Texture, lmCollection: T.Texture;
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
+  const scans = {} as Record<SurfaceName, Scan>,
+    cutouts = {} as Record<(typeof CUTOUTS)[number], T.Texture>;
+  // Phones take the scanned surfaces at half size (a quarter of the texture memory).
+  async function picture(file: string, half: boolean) {
+    const response = await fetch(museumAsset(file), { signal });
+    if (!response.ok) throw Error("Museum unavailable");
+    const blob = await response.blob();
+    const options: ImageBitmapOptions = {
+      imageOrientation: "flipY",
+      premultiplyAlpha: "none",
+      colorSpaceConversion: "none",
+    };
+    let bitmap = await createImageBitmap(blob, options);
+    if (half) {
+      const small = await createImageBitmap(blob, {
+        ...options,
+        resizeWidth: bitmap.width / 2,
+        resizeHeight: bitmap.height / 2,
+        resizeQuality: "high",
+      });
+      bitmap.close();
+      bitmap = small;
+    }
+    if (gone || signal.aborted) {
+      bitmap.close();
+      throw Error("Museum load cancelled");
+    }
+    const t = new T.Texture(bitmap);
+    t.needsUpdate = true;
+    textures.add(t);
+    return t;
+  }
+  async function tile(file: string, color: boolean) {
+    const t = await picture(file, compact);
+    t.wrapS = t.wrapT = T.RepeatWrapping;
+    t.anisotropy = Math.min(compact ? 4 : 8, maxAniso);
+    if (color) t.colorSpace = T.SRGBColorSpace;
+    return t;
+  }
   try {
-    const [response, lm, ecl, sg] = await Promise.all([
-      fetch(ASSET, { signal }),
-      new T.TextureLoader().loadAsync(LIGHTMAP),
-      loadEclipse(signal),
-      loadGallery(signal),
+    const loader = new T.TextureLoader();
+    const [response, ext, int, col, skyMap] = await Promise.all([
+      fetch(museumAsset(MUSEUM_FILES.model), { signal }),
+      loader.loadAsync(museumAsset(MUSEUM_FILES.lightmaps.exterior)),
+      loader.loadAsync(museumAsset(MUSEUM_FILES.lightmaps.interior)),
+      loader.loadAsync(museumAsset(MUSEUM_FILES.lightmaps.collection)),
+      picture(MUSEUM_FILES.sky, compact),
+      ...TEXTURES.map(async (name) => {
+        const [color, relief] = await Promise.all([
+          tile(`tex/${name}_c.webp`, true),
+          tile(`tex/${name}_n.webp`, false),
+        ]);
+        scans[name] = { color, relief };
+      }),
+      ...CUTOUTS.map(async (name) => {
+        cutouts[name] = await picture(`tex/${name}.webp`, false);
+        cutouts[name].colorSpace = T.SRGBColorSpace;
+        cutouts[name].anisotropy = Math.min(4, maxAniso);
+      }),
     ]);
-    lightMap = lm;
-    textures.add(lightMap);
-    eclipseAsset = ecl;
-    textures.add(ecl.daylight);
-    textures.add(ecl.light);
-    galleryAsset = sg;
-    textures.add(sg.daylight);
-    textures.add(sg.light);
+    lmExterior = ext;
+    lmInterior = int;
+    lmCollection = col;
+    textures.add(ext);
+    textures.add(int);
+    textures.add(col);
+    skyMap.wrapS = T.RepeatWrapping;
+    skyMap.generateMipmaps = false;
+    skyMap.minFilter = T.LinearFilter;
+    skyMaterial.uniforms.uSky.value = skyMap;
+    const pmrem = new T.PMREMGenerator(renderer),
+      environment = pmrem.fromScene(envScene, 0, 0.1, 2000);
+    pmrem.dispose();
+    extras.push(environment);
+    scene.environment = environment.texture;
     if (!response.ok) throw Error("Museum unavailable");
     bytes = await response.arrayBuffer();
     signal.throwIfAborted();
@@ -438,239 +384,390 @@ export async function mount(
     release();
     throw error;
   }
-  lightMap.flipY = false;
-  lightMap.colorSpace = T.SRGBColorSpace;
-  lightMap.channel = 0;
-  lightMap.anisotropy = 4;
-  const detail = mineralDetail();
-  detail.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  textures.add(detail);
-  scene.add(asset.scene);
+  for (const lm of [lmExterior, lmInterior, lmCollection]) {
+    lm.flipY = false;
+    lm.colorSpace = T.SRGBColorSpace;
+    lm.channel = 0;
+    lm.anisotropy = 4;
+  }
+  const canvasMap = placeholderCanvas();
+  textures.add(canvasMap);
 
-  // ---- The Light Court material library (exterior). Astra's interior keeps its own.
-  const M = (name: string, o: Mineral) => mineral(name, o, detail, lightMap);
-  const leafSource = [...mats].find((m) => m.name === "LC_Leaf") as
-    T.MeshStandardMaterial | undefined;
-  const glass = new T.MeshPhysicalMaterial({
-    name: "LC_Glass",
-    color: new T.Color().setRGB(0.035, 0.048, 0.048),
-    roughness: 0.035,
-    metalness: 0,
-    ior: 1.56,
-    clearcoat: 0.75,
-    clearcoatRoughness: 0.035,
-    transparent: true,
-    opacity: 0.3,
-    depthWrite: false,
-    side: T.DoubleSide,
-    envMapIntensity: 1.45,
+  // ---- Planar reflection of the floor plane (y = 0), shared by every polished floor.
+  const reflectScale = compact ? 0.3 : 0.5;
+  const reflectTarget = new T.WebGLRenderTarget(2, 2, {
+    type: T.HalfFloatType,
+    generateMipmaps: true,
+    minFilter: T.LinearMipmapLinearFilter,
+    magFilter: T.LinearFilter,
+    samples: compact ? 0 : 4,
   });
-  glass.onBeforeCompile = (s) => {
-    s.fragmentShader = s.fragmentShader.replace(
-      "#include <opaque_fragment>",
-      `float lcNdotV = clamp(abs(dot(normalize(vViewPosition), normal)), 0.0, 1.0);
-float lcFresnel = pow(1.0 - lcNdotV, 2.8);
-diffuseColor.a = mix(diffuseColor.a, 0.9, lcFresnel);
-vec3 lcSpec = totalSpecular + (clearcoatSpecularDirect + clearcoatSpecularIndirect) * material.clearcoat;
-outgoingLight = totalDiffuse + lcSpec / max(diffuseColor.a, 0.32);
-#include <opaque_fragment>`,
-    );
+  extras.push(reflectTarget);
+  const reflection: Reflection = {
+    texture: { value: reflectTarget.texture },
+    matrix: { value: new T.Matrix4() },
   };
-  const library: Record<string, T.Material> = {
-    LC_Stone: M("LC_Stone", {
-      color: [0.66, 0.52, 0.36],
-      roughness: 0.74,
-      look: [0.3, 0.24, 0.12, 0.9],
+  const mirror = new T.PerspectiveCamera();
+  // Ground outside the walls, seen by the mirror only: no daylight bleeds in past a wall's foot.
+  mirror.layers.enable(3);
+  const footing = mergeGeometries(
+    [
+      [-60, -7.4, -20, -4],
+      [7.4, 60, -20, -4.4],
+      [15, 60, -27.4, -20],
+      [18, 60, -36.6, -27.4],
+      [15, 60, -60, -36.6],
+      [-60, 6, -66, -60],
+      [12, 60, -66, -60],
+      [-60, 1.2, -107, -66],
+      [16.8, 60, -107, -66],
+      [-60, 7.2, -109, -107],
+      [10.8, 60, -109, -107],
+      [-60, 1, -125, -109],
+      [17, 60, -125, -109],
+      [-60, 60, -140, -125],
+    ].map(([x0, x1, z0, z1]) =>
+      new T.PlaneGeometry(x1 - x0, z1 - z0)
+        .rotateX(Math.PI / 2)
+        .translate((x0 + x1) / 2, 0.004, (z0 + z1) / 2),
+    ),
+  );
+  const rot = new T.Matrix4(),
+    look = new T.Vector3(),
+    clip = new T.Vector4(),
+    q = new T.Vector4(),
+    plane = new T.Plane(new T.Vector3(0, 1, 0), 0),
+    bias = new T.Matrix4().set(
+      0.5,
+      0,
+      0,
+      0.5,
+      0,
+      0.5,
+      0,
+      0.5,
+      0,
+      0,
+      0.5,
+      0.5,
+      0,
+      0,
+      0,
+      1,
+    );
+  function renderReflection() {
+    if (camera.position.y <= 0) return;
+    rot.extractRotation(camera.matrixWorld);
+    look.set(0, 0, -1).applyMatrix4(rot).add(camera.position);
+    mirror.position.set(
+      camera.position.x,
+      -camera.position.y,
+      camera.position.z,
+    );
+    look.y = -look.y;
+    mirror.up.set(0, 1, 0).applyMatrix4(rot);
+    mirror.up.y = -mirror.up.y;
+    mirror.lookAt(look);
+    mirror.far = camera.far;
+    mirror.updateMatrixWorld();
+    mirror.projectionMatrix.copy(camera.projectionMatrix);
+    // The mirrored view is flipped left to right, so a shifted lens offset flips with it.
+    mirror.projectionMatrix.elements[8] *= -1;
+    reflection.matrix.value
+      .copy(bias)
+      .multiply(mirror.projectionMatrix)
+      .multiply(mirror.matrixWorldInverse);
+    // Oblique near plane: nothing below the floor reaches the reflection.
+    plane.applyMatrix4(mirror.matrixWorldInverse);
+    clip.set(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant);
+    plane.set(new T.Vector3(0, 1, 0), 0);
+    const pm = mirror.projectionMatrix.elements;
+    q.x = (Math.sign(clip.x) + pm[8]) / pm[0];
+    q.y = (Math.sign(clip.y) + pm[9]) / pm[5];
+    q.z = -1;
+    q.w = (1 + pm[10]) / pm[14];
+    clip.multiplyScalar(2 / clip.dot(q));
+    pm[2] = clip.x;
+    pm[6] = clip.y;
+    pm[10] = clip.z + 1;
+    pm[14] = clip.w;
+    // Deep inside no daylight reaches the floor, so none may bleed in past a wall's foot.
+    const deep = camera.position.z < -60;
+    const background = scene.background;
+    sky.visible = !deep;
+    if (deep) scene.background = deepAir;
+    const shadows = renderer.shadowMap.autoUpdate;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.setRenderTarget(reflectTarget);
+    renderer.clear();
+    renderer.render(scene, mirror);
+    renderer.setRenderTarget(null);
+    sky.visible = true;
+    scene.background = background;
+    renderer.shadowMap.autoUpdate = shadows;
+  }
+
+  // ---- Material libraries: one per lightmap atlas, plus unlit and metal finishes.
+  const library = (lightMap: T.Texture, range: number, inside: boolean) =>
+    Object.fromEntries(
+      Object.entries(SURFACES).map(([name, o]) => [
+        name,
+        surface(name, o, scans, lightMap, range, reflection, inside),
+      ]),
+    ) as Record<string, T.MeshStandardMaterial>;
+  const exterior = library(lmExterior, LIGHTMAP.exterior.range, false),
+    interior = library(lmInterior, LIGHTMAP.interior.range, true);
+  // Reflection probes: the court, the faces of the bridge and the wing glazing, the hall.
+  const COURT = new T.Vector3(2, 4.5, 19),
+    BRIDGE = new T.Vector3(1.1, 7, 2.7),
+    WING = new T.Vector3(8.6, 5.5, 11.6),
+    HALL = new T.Vector3(0, 3.2, -38);
+  const glassExt = architecturalGlass("BM_Glass", 0.5, 0.5, WING, 34),
+    glassBridge = architecturalGlass("BM_GlassBridge", 0.5, 0.6, BRIDGE, 34),
+    glassInt = architecturalGlass("BM_GlassInt", 0.1, 0.4, HALL, 20);
+  // The Signature Collection: hall reflections and the works' own presentation lights.
+  const room: Room = {
+    min: new T.Vector3(-15.2, 0, -60),
+    max: new T.Vector3(15, 11.6, -20),
+    eye: HALL,
+    lights: museum.plan.exhibits.flatMap((e) =>
+      [0, 1, 2].map((i) => {
+        const l = e.lights[i] ?? { ...e.lights[0], power: 0 };
+        return {
+          pos: new T.Vector3().fromArray(l.pos),
+          // Toward the light, and the cosine of the cone's edge.
+          dir: new T.Vector4(
+            ...new T.Vector3()
+              .fromArray(l.pos)
+              .sub(new T.Vector3().fromArray(l.target))
+              .normalize()
+              .toArray(),
+            Math.cos(T.MathUtils.degToRad(l.angle / 2)),
+          ),
+          color: new T.Vector3(1, 0.86, 0.68).multiplyScalar(
+            l.power / (4 * Math.PI),
+          ),
+        };
+      }),
+    ),
+  };
+  const collection: Record<string, T.MeshStandardMaterial> = Object.fromEntries(
+    Object.entries(SCULPTURES).map(([name, o]) => [
+      name,
+      sculpture(name, o, scans, lmCollection, LIGHTMAP.collection.range, room),
+    ]),
+  );
+  const glassClear = architecturalGlass("BM_GlassClear", 0.12, 0.7, HALL, 18, {
+      ior: 1.75,
+      veil: 0.12,
     }),
-    LC_Paving: M("LC_Paving", {
-      color: [0.33, 0.275, 0.21],
-      roughness: 0.36,
-      wall: [2.4, 1.2, 0.0025, 0.25],
-      floor: [2.4, 1.2, 1, 0.55],
-      look: [0.2, 0.16, 0.2, 0.7],
-      env: 0.55,
-    }),
-    LC_Oxide: M("LC_Oxide", {
-      color: [0.44, 0.07, 0.025],
-      roughness: 0.5,
-      wall: [1.6, 3.2, 0.003, 0.3],
-      look: [0.22, 0.22, 0.3, 1.1],
-      metalness: 0.15,
-    }),
-    LC_Interior: M("LC_Interior", {
-      color: [0.66, 0.54, 0.4],
-      roughness: 0.8,
-      wall: [3.6, 4.6, 0.001, 0.1],
-      floor: [400, 400, 0, 0],
-      look: [0.12, 0.08, 0, 0.3],
-      env: 0.2,
-    }),
-    LC_InteriorFloor: M("LC_InteriorFloor", {
-      color: [0.2, 0.165, 0.13],
-      roughness: 0.35,
-      floor: [1.2, 1.2, 0, 0.6],
-      look: [0.2, 0.1, 0.1, 0.4],
-      env: 0.6,
-    }),
-    LC_Gravel: M("LC_Gravel", {
-      color: [0.36, 0.31, 0.25],
-      roughness: 0.95,
-      wall: [400, 400, 0.02, 1],
-      floor: [400, 400, 0, 0],
-      look: [0.5, 0, 0, 3.1],
-      env: 0.1,
-    }),
-    LC_Boulder: M("LC_Boulder", {
-      color: [0.56, 0.48, 0.38],
-      roughness: 0.88,
-      wall: [400, 400, 0.012, 0.9],
-      floor: [400, 400, 0, 0],
-      look: [0.55, 0, 0, 0.7],
-      env: 0.2,
-    }),
-    LC_Lawn: M("LC_Lawn", {
-      color: [0.14, 0.15, 0.06],
-      roughness: 1,
-      wall: [400, 400, 0.01, 0.4],
-      floor: [400, 400, 0, 0],
-      look: [0.6, 0, 0, 2.3],
-      env: 0.1,
-    }),
-    LC_Bronze: new T.MeshStandardMaterial({
-      name: "LC_Bronze",
-      color: new T.Color().setRGB(0.16, 0.11, 0.07),
-      metalness: 0.82,
-      roughness: 0.4,
-      envMapIntensity: 0.85,
-    }),
-    LC_Inlay: new T.MeshStandardMaterial({
-      name: "LC_Inlay",
-      color: new T.Color().setRGB(0.72, 0.5, 0.26),
+    glassWarm = architecturalGlass("BM_GlassWarm", 0.24, 0.7, HALL, 18, {
+      ior: 1.75,
+      tint: [0.1, 0.05, 0.016],
+      veil: 0.12,
+    });
+  const metal = (name: string, color: number[], roughness: number, env = 1) => {
+    const m = new T.MeshStandardMaterial({
+      name,
+      color: new T.Color().setRGB(color[0], color[1], color[2]),
       metalness: 1,
-      roughness: 0.3,
-      envMapIntensity: 1,
-    }),
-    LC_Glow: new T.MeshBasicMaterial({
-      name: "LC_Glow",
-      color: new T.Color().setRGB(2.15, 0.96, 0.28),
+      roughness,
+      envMapIntensity: env,
+    });
+    m.userData.env = env;
+    return m;
+  };
+  const shared: Record<string, T.Material> = {
+    BM_Glow: new T.MeshBasicMaterial({
+      name: "BM_Glow",
+      color: new T.Color().setRGB(1.75, 0.6, 0.12),
       fog: false,
     }),
-    LC_Glass: glass,
-    LC_Bark: new T.MeshStandardMaterial({
-      name: "LC_Bark",
-      color: new T.Color().setRGB(0.085, 0.062, 0.045),
-      roughness: 0.92,
-      envMapIntensity: 0.35,
+    BM_Laylight: new T.MeshBasicMaterial({
+      name: "BM_Laylight",
+      color: new T.Color().setRGB(1.2, 1.04, 0.82),
+      fog: false,
     }),
-    LC_Leaf: new T.MeshStandardMaterial({
-      name: "LC_Leaf",
-      map: leafSource?.map ?? null,
-      emissiveMap: leafSource?.map ?? null,
-      emissive: new T.Color().setRGB(0.1, 0.075, 0.02),
-      color: new T.Color().setRGB(1, 0.95, 0.8),
-      alphaTest: 0.42,
-      side: T.DoubleSide,
-      roughness: 0.62,
-      envMapIntensity: 0.45,
+    BM_Diffuser: new T.MeshBasicMaterial({
+      name: "BM_Diffuser",
+      color: new T.Color().setRGB(0.78, 0.68, 0.53),
+      fog: false,
     }),
-    LC_Grass: new T.MeshStandardMaterial({
-      name: "LC_Grass",
-      color: new T.Color().setRGB(0.56, 0.46, 0.2),
-      emissive: new T.Color().setRGB(0.06, 0.045, 0.012),
-      side: T.DoubleSide,
-      roughness: 0.8,
-      envMapIntensity: 0.4,
+    BM_Warm: new T.MeshBasicMaterial({
+      name: "BM_Warm",
+      color: new T.Color().setRGB(0.6, 0.31, 0.13),
+      fog: false,
     }),
+    BM_Inlay: metal("BM_Inlay", [0.5, 0.3, 0.12], 0.45, 0.4),
+    BM_GlassClear: glassClear,
+    BM_GlassWarm: glassWarm,
+    BM_Bark: scanned("BM_Bark", scans.bark, 0.4),
+    BM_Boulder: scanned("BM_Boulder", scans.boulder, 0.45),
+    BM_Leaf: foliage("BM_Leaf", cutouts.leaf, 0.5, 0.36),
+    BM_Grass: foliage("BM_Grass", cutouts.grass, 0.6, 0.6),
+    BM_Shrub: foliage("BM_Shrub", cutouts.shrub, 0.4, 0.45),
   };
-  Object.values(library).forEach((m) => mats.add(m));
-  const unlit = new Set<T.Material>([library.LC_Glow, glass, library.LC_Inlay]);
-  const legacyGlass = new T.MeshPhysicalMaterial({
-    name: "Architectural_glass",
-    color: 0x99aaa3,
-    metalness: 0.12,
-    roughness: 0.12,
-    clearcoat: 1,
-    transparent: true,
-    opacity: 0.38,
-    depthWrite: false,
-    side: T.DoubleSide,
-    envMapIntensity: 0.045,
+  (shared.BM_Inlay as T.MeshStandardMaterial).emissive.setRGB(
+    0.03,
+    0.015,
+    0.005,
+  );
+  // Dark architectural bronze and antique gold (no lightmap: reflections and sun only).
+  const metals = () => ({
+    BM_Bronze: metal("BM_Bronze", [0.09, 0.061, 0.039], 0.42, 0.6),
+    BM_Gold: metal("BM_Gold", [0.6, 0.41, 0.16], 0.27, 1.1),
   });
-  mats.add(legacyGlass);
-  // Original small mineral grain for Astra's interior stone.
-  const data = new Uint8Array(128 * 128 * 4);
-  let seed = 73;
-  for (let i = 0; i < 128 * 128; i++) {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    const v = 210 + (seed % 35);
-    data.set([v, v, v, 255], i * 4);
+  const metalExt = metals(),
+    metalInt = metals();
+  for (const m of Object.values(metalInt)) {
+    m.onBeforeCompile = (s) => {
+      s.fragmentShader = s.fragmentShader.replace(
+        "#include <shadowmap_pars_fragment>",
+        SHADED_BEYOND,
+      );
+    };
+    m.customProgramCacheKey = () => "lc-metal-in";
   }
-  const grain = new T.DataTexture(data, 128, 128, T.RGBAFormat);
-  grain.wrapS = grain.wrapT = T.RepeatWrapping;
-  grain.repeat.set(12, 12);
-  grain.magFilter = T.LinearFilter;
-  grain.minFilter = T.LinearMipmapLinearFilter;
-  grain.generateMipmaps = true;
-  grain.needsUpdate = true;
-  textures.add(grain);
-  const changes: { o: T.Object3D; p: T.Vector3 }[][] = [[], [], []];
+  // The gold frame sits in the five-spot pool; metals take no lightmap, so it carries that light.
+  metalInt.BM_Gold.emissive.setRGB(0.085, 0.05, 0.014);
+  // The painted canvas is unlit: its light is the five spots' pool, carried in its colour.
+  const PORTRAIT_LIGHT = [0.86, 0.83, 0.78] as const;
+  const canvasMaterial = new T.MeshBasicMaterial({
+    name: "BM_Canvas",
+    map: canvasMap,
+    color: new T.Color().setRGB(0.82, 0.77, 0.7),
+  });
+  const beamMaterial = new T.ShaderMaterial({
+    name: "BM_Beam",
+    uniforms: {
+      uColor: { value: new T.Color().setRGB(1.0, 0.84, 0.62) },
+      uStrength: { value: 0.011 },
+    },
+    vertexShader: BEAM_VERTEX,
+    fragmentShader: BEAM_FRAGMENT,
+    transparent: true,
+    depthWrite: false,
+    blending: T.AdditiveBlending,
+    side: T.DoubleSide,
+  });
+  for (const set of [
+    exterior,
+    interior,
+    collection,
+    shared,
+    metalExt,
+    metalInt,
+  ])
+    Object.values(set).forEach((m) => mats.add(m));
+  [glassExt, glassBridge, glassInt, canvasMaterial, beamMaterial].forEach((m) =>
+    mats.add(m),
+  );
+  const interiorMaterials = [
+    ...Object.values(interior),
+    ...Object.values(metalInt),
+    ...Object.values(collection),
+    glassInt,
+    glassClear,
+    glassWarm,
+  ] as T.MeshStandardMaterial[];
+  const exteriorMaterials = [
+    ...Object.values(exterior),
+    ...Object.values(metalExt),
+    glassExt,
+    glassBridge,
+    shared.BM_Inlay,
+    shared.BM_Leaf,
+    shared.BM_Grass,
+    shared.BM_Shrub,
+    shared.BM_Boulder,
+    shared.BM_Bark,
+  ] as T.MeshStandardMaterial[];
+  const reflective = new Set(
+    [...Object.values(exterior), ...Object.values(interior)].filter(
+      (m) => m.userData.reflect > 0,
+    ),
+  );
+
+  // ---- Assign finishes, batch immobile architecture by material and region, instance plants.
+  asset.scene.updateMatrixWorld(true);
+  type Bucket = {
+    list: T.BufferGeometry[];
+    cast: boolean;
+    receive: boolean;
+    detail: boolean;
+  };
+  const buckets = new Map<T.Material, Bucket>();
+  const plants = new Map<
+    string,
+    { geometry: T.BufferGeometry; material: T.Material; matrices: T.Matrix4[] }
+  >();
+  const sourceMeshes: T.Mesh[] = [];
+  const plainPrints: T.BufferGeometry[] = [];
+  let missing = 0;
   asset.scene.traverse((o) => {
     if (!(o instanceof T.Mesh) || Array.isArray(o.material)) return;
-    const next = library[o.material.name];
-    if (next) {
-      o.material = next;
-      o.castShadow = !unlit.has(next);
-      o.receiveShadow = next !== library.LC_Glow;
+    const object = o.parent && o.parent !== asset.scene ? o.parent : o;
+    const owner = object.name || o.name;
+    const name = o.material.name;
+    sourceMeshes.push(o);
+    if (owner.startsWith("BM_Plant_") || owner.startsWith("BM_Tree_")) {
+      const material = shared[name];
+      if (!material) {
+        missing++;
+        return;
+      }
+      const matrix = o.matrixWorld.clone();
+      const key = o.geometry.uuid + "/" + region(o.getWorldPosition(look).z);
+      const entry = plants.get(key) || {
+        geometry: o.geometry,
+        material,
+        matrices: [] as T.Matrix4[],
+      };
+      entry.matrices.push(matrix);
+      plants.set(key, entry);
       return;
     }
-    o.castShadow = true;
-    o.receiveShadow = true;
-    const m = o.material;
-    if (m.name === "Glass") {
-      o.material = legacyGlass;
-      o.castShadow = false;
-    } else if (m instanceof T.MeshStandardMaterial) {
-      // Interior materials were authored against a very low environment level.
-      m.envMapIntensity = 0.035;
-      if (m.name === "Travertine") m.color.set("#c6b9a4");
-      if (m.name === "Limestone") m.color.set("#a69c84");
-      if (m.name === "Travertine" || m.name === "Limestone") {
-        m.bumpMap = grain;
-        m.bumpScale = 0.008;
-        m.roughness = 0.72;
-        m.needsUpdate = true;
-      }
+    const inside = INTERIOR.has(owner);
+    let next: T.Material | undefined;
+    if (owner === "BM_Beams") next = beamMaterial;
+    else if (owner === "BM_Portrait") next = canvasMaterial;
+    else if (LIGHTMAPPED.has(owner))
+      next = (
+        owner.startsWith("BM_Signature")
+          ? collection
+          : inside
+            ? interior
+            : exterior
+      )[name];
+    else if (name === "BM_Glass")
+      next = owner === "BM_GlazingBridge" ? glassBridge : glassExt;
+    else
+      next =
+        shared[name] ??
+        (inside ? metalInt : metalExt)[name as "BM_Bronze" | "BM_Gold"];
+    if (!next) {
+      missing++;
+      return;
     }
-  });
-  for (const [i, n] of [
-    "Exhibit_Freight",
-    "Exhibit_Hospitality",
-    "Exhibit_Portal",
-  ].entries()) {
-    const g = asset.scene.getObjectByName(n);
-    g?.children.forEach((o) => changes[i].push({ o, p: o.position.clone() }));
-  }
-  // Batch immobile architecture by material; exhibit children retain individual transforms.
-  // Astra's legacy gallery blockout is batched apart: it stays only for the one exterior
-  // reflection capture (so the approved court probe is unchanged), then the Shadow Gallery
-  // replaces it.
-  asset.scene.updateMatrixWorld(true);
-  type Bucket = { list: T.BufferGeometry[]; cast: boolean; receive: boolean };
-  const buckets = new Map<T.Material, Bucket>(),
-    legacyBuckets = new Map<T.Material, Bucket>();
-  const staticMeshes: T.Mesh[] = [];
-  asset.scene.traverse((o) => {
-    if (!(o instanceof T.Mesh) || Array.isArray(o.material)) return;
-    let parent: T.Object3D | null = o,
-      legacy = false;
-    while (parent) {
-      if (parent.name.startsWith("Exhibit_")) return;
-      legacy ||= LEGACY_GALLERY.test(parent.name);
-      parent = parent.parent;
-    }
+    const emissive =
+      next === shared.BM_Glow ||
+      next === shared.BM_Laylight ||
+      next === shared.BM_Warm ||
+      next === shared.BM_Diffuser;
+    const cast =
+      !emissive &&
+      next !== glassExt &&
+      next !== glassBridge &&
+      next !== glassClear &&
+      next !== glassWarm &&
+      next !== beamMaterial &&
+      next !== canvasMaterial &&
+      !reflective.has(next as T.MeshStandardMaterial) &&
+      owner !== "BM_Flat";
     const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
-    for (const name of Object.keys(g.attributes))
-      if (!["position", "normal", "uv"].includes(name)) g.deleteAttribute(name);
+    for (const attribute of Object.keys(g.attributes))
+      if (!["position", "normal", "uv"].includes(attribute))
+        g.deleteAttribute(attribute);
     if (!g.getAttribute("normal")) g.computeVertexNormals();
     if (!g.getAttribute("uv"))
       g.setAttribute(
@@ -681,202 +778,425 @@ outgoingLight = totalDiffuse + lcSpec / max(diffuseColor.a, 0.32);
         ),
       );
     g.applyMatrix4(o.matrixWorld);
-    const target = legacy ? legacyBuckets : buckets;
-    const bucket = target.get(o.material) || {
+    if (name === "BM_Print") plainPrints.push(g);
+    const bucket = buckets.get(next) || {
       list: [],
-      cast: o.castShadow,
-      receive: o.receiveShadow,
+      cast,
+      receive: !emissive && next !== beamMaterial,
+      detail: owner === "BM_Flat",
     };
     bucket.list.push(g);
-    target.set(o.material, bucket);
-    staticMeshes.push(o);
+    buckets.set(next, bucket);
   });
-  const legacyGallery = new T.Group();
-  for (const [into, map] of [
-    [scene, buckets],
-    [legacyGallery, legacyBuckets],
-  ] as const)
-    for (const [material, bucket] of map) {
-      const merged = mergeGeometries(bucket.list, false);
-      if (!merged) {
-        release();
-        throw Error("Architecture batching failed");
+  if (missing) {
+    release();
+    throw Error("Museum asset contract broken: unknown finishes");
+  }
+  const exhibition = createExhibition({
+    view: gallery.view,
+    labels: gallery.labels,
+    lightMap: lmInterior,
+    lightRange: LIGHTMAP.interior.range,
+    prints: plainPrints,
+    compact,
+    anisotropy: Math.min(compact ? 4 : 8, maxAniso),
+    signal,
+    invalidate: () => schedule(),
+    onProgress: (composed, total) => {
+      host.dataset.prints = composed + "/" + total;
+    },
+  });
+  extras.push(exhibition);
+  scene.add(exhibition.group);
+  // The portrait replaces the neutral canvas once it has arrived; until then (or if it never does)
+  // the neutral canvas stays, so a missing picture never leaves a hole in the frame. Like the
+  // gallery's prints it is fetched on the way to it (past p = 0.8), never at start-up.
+  host.dataset.portrait = gallery.portrait ? "waiting" : "none";
+  let portraitStarted = false;
+  const startPortrait = () => {
+    if (portraitStarted || !gallery.portrait) return;
+    portraitStarted = true;
+    host.dataset.portrait = "loading";
+    void loadPortrait({
+      portrait: gallery.portrait,
+      frame: museum.plan.maker.portrait.size as [number, number],
+      compact,
+      anisotropy: Math.min(compact ? 4 : 8, maxAniso),
+      signal,
+    }).then((texture) => {
+      if (!texture) {
+        host.dataset.portrait = "missing";
+        return;
       }
-      geos.add(merged);
-      const mesh = new T.Mesh(merged, material);
+      if (!active) {
+        texture.dispose();
+        return;
+      }
+      textures.add(texture);
+      canvasMaterial.map = texture;
+      canvasMaterial.color.setRGB(
+        PORTRAIT_LIGHT[0],
+        PORTRAIT_LIGHT[1],
+        PORTRAIT_LIGHT[2],
+      );
+      canvasMaterial.needsUpdate = true;
+      host.dataset.portrait = "ready";
+      schedule();
+    });
+  };
+  const PORTRAIT_FROM = 0.8;
+  const world = new T.Group();
+  const floors: T.Mesh[] = [];
+  for (const [material, bucket] of buckets) {
+    const merged = mergeGeometries(bucket.list, false);
+    bucket.list.forEach((g) => g.dispose());
+    if (!merged) {
+      release();
+      throw Error("Architecture batching failed");
+    }
+    // Only large batches are split by region; small ones would cost more draw calls than they save.
+    const parts =
+      merged.getAttribute("position").count > 9000 || material === glassExt
+        ? splitByRegion(merged)
+        : [merged];
+    parts.forEach((part, r) => {
+      if (!part) return;
+      geos.add(part);
+      // Glass inside the building reflects the hall, not the court.
+      const finish = material === glassExt && r > 0 ? glassInt : material;
+      const mesh = new T.Mesh(part, finish);
       mesh.castShadow = bucket.cast;
       mesh.receiveShadow = bucket.receive;
-      into.add(mesh);
-      bucket.list.forEach((g) => g.dispose());
-    }
-  scene.add(legacyGallery);
-  staticMeshes.forEach((o) => o.removeFromParent());
+      if (material === beamMaterial) mesh.renderOrder = 2;
+      // Floor inlays cannot meaningfully appear in a floor reflection.
+      if (bucket.detail) mesh.layers.set(2);
+      if (reflective.has(material as T.MeshStandardMaterial)) {
+        mesh.layers.set(1);
+        floors.push(mesh);
+      }
+      world.add(mesh);
+    });
+    if (parts[0] !== merged) merged.dispose();
+  }
+  for (const { geometry, material, matrices } of plants.values()) {
+    const mesh = new T.InstancedMesh(geometry, material, matrices.length);
+    // Low planting barely reads in the floor: it is left out of the reflection pass.
+    if (material === shared.BM_Grass || material === shared.BM_Shrub)
+      mesh.layers.set(2);
+    matrices.forEach((m, i) => mesh.setMatrixAt(i, m));
+    mesh.instanceMatrix.needsUpdate = true;
+    mesh.computeBoundingSphere();
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    world.add(mesh);
+    extras.push(mesh);
+  }
+  const plantGeometries = new Set([...plants.values()].map((p) => p.geometry));
+  sourceMeshes.forEach((o) => {
+    o.removeFromParent();
+    if (plantGeometries.has(o.geometry)) return;
+    o.geometry.dispose();
+    geos.delete(o.geometry);
+  });
+  scene.add(world);
+  if (footing) {
+    const material = new T.MeshBasicMaterial({ color: 0x050403, fog: false });
+    const mesh = new T.Mesh(footing, material);
+    mesh.layers.set(3);
+    geos.add(footing);
+    mats.add(material);
+    scene.add(mesh);
+  }
 
-  // The Shadow Gallery takes no direct sun: an unseen lid shades its skylight slot.
-  const lidGeometry = new T.BoxGeometry(13, 0.2, 60),
-    lidMaterial = new T.MeshBasicMaterial({
-      colorWrite: false,
-      depthWrite: false,
-    }),
-    lid = new T.Mesh(lidGeometry, lidMaterial);
-  lid.position.set(0, 13.4, -43);
-  lid.castShadow = true;
-  scene.add(lid);
-  geos.add(lidGeometry);
-  mats.add(lidMaterial);
-
-  // A chapter asset that breaks its contract (e.g. a stale GLB with unknown materials) throws
-  // here, after the context exists: release it before failing over to the fallback.
-  const built = <R>(make: () => R) => {
-    try {
-      return make();
-    } catch (error) {
-      release();
-      throw error;
-    }
-  };
-  // ---- The Eclipse: a baked mineral room inside the passage, lit by its own lightmaps.
-  const eclipse = built(() =>
-    createEclipse(eclipseAsset, (name, o) =>
-      mineral(name, o, detail, eclipseAsset.daylight),
-    ),
-  );
-  eclipse.materials.forEach((m) => mats.add(m));
-  eclipse.geometry.forEach((g) => geos.add(g));
-  scene.add(eclipse.group);
-
-  // ---- The Shadow Gallery: a baked hall that replaces Astra's blockout around the exhibits.
-  const gallery = built(() =>
-    createGallery(galleryAsset, (name, o) =>
-      mineral(name, o, detail, galleryAsset.daylight),
-    ),
-  );
-  gallery.materials.forEach((m) => mats.add(m));
-  gallery.geometry.forEach((g) => geos.add(g));
-  scene.add(gallery.group);
-
-  // ---- Image pipeline: HDR target, bloom on the warm light lines, filmic output.
+  // ---- Image pipeline: HDR target, bloom on the warm light lines, filmic output, grade.
   const target = new T.WebGLRenderTarget(4, 4, {
     type: T.HalfFloatType,
     samples: compact ? 2 : 4,
   });
   const composer = new EffectComposer(renderer, target),
     bloom = new UnrealBloomPass(new T.Vector2(4, 4), 0.14, 0.28, 1.32),
-    output = new OutputPass();
+    output = new OutputPass(),
+    grade = new ShaderPass(GRADE_SHADER);
   composer.addPass(new RenderPass(scene, camera));
   composer.addPass(bloom);
   composer.addPass(output);
-  extras.push(target, composer, bloom, output);
+  composer.addPass(grade);
+  extras.push(target, composer, bloom, output, grade);
 
   let current = 0,
     goal = 0,
+    /** Journey progress per second (the follow spring's velocity). */
+    pace = 0,
+    /** The composition whose hold the camera is in (null between compositions). */
+    arrivedAt: number | null = 0,
     last = 0,
-    frames = 0;
+    frames = 0,
+    shift = 0,
+    rise = 0,
+    stale = true,
+    keys = keysFor(isPortrait());
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const vals = [0, 0, 0],
-    wanted = [0, 0, 0];
   const cpu: number[] = [],
     intervals: number[] = [];
-  const a = new T.Vector3(),
-    b = new T.Vector3(),
-    look = new T.Vector3();
+  const pose: Pose = sample(keys, 0);
+  const ahead = new T.Vector3(),
+    forward = new T.Vector3();
+  let probes: {
+    threshold: T.Texture;
+    hall: T.Texture;
+    gallery: T.Texture;
+    maker: T.Texture;
+  } | null = null;
+  let probeInUse: T.Texture | null = null;
+  // Lens shift and rise: the camera stays level (verticals stay vertical), the frame moves.
+  function project(x: number, y: number) {
+    const w = host.clientWidth,
+      h = host.clientHeight;
+    if (fixed || Math.abs(x) + Math.abs(y) < 1e-4) camera.clearViewOffset();
+    else camera.setViewOffset(w, h, -w * x, -h * y, w, h);
+    camera.updateProjectionMatrix();
+  }
   function size() {
     const ratio = Math.min(devicePixelRatio, innerWidth < 800 ? 1.25 : 1.5);
     renderer.setPixelRatio(ratio);
     renderer.setSize(host.clientWidth, host.clientHeight);
     composer.setPixelRatio(ratio);
     composer.setSize(host.clientWidth, host.clientHeight);
+    reflectTarget.setSize(
+      Math.max(2, Math.round(host.clientWidth * ratio * reflectScale)),
+      Math.max(2, Math.round(host.clientHeight * ratio * reflectScale)),
+    );
     camera.aspect = host.clientWidth / host.clientHeight;
-    camera.fov = lens > 0 ? lens : isPortrait() ? portrait.fov : 48;
-    if (fixed) camera.clearViewOffset();
-    else
-      camera.setViewOffset(
-        host.clientWidth,
-        host.clientHeight,
-        -host.clientWidth * (isPortrait() ? 0 : 0.16),
-        0,
-        host.clientWidth,
-        host.clientHeight,
-      );
-    camera.updateProjectionMatrix();
+    keys = keysFor(isPortrait());
+    stale = true;
+    // Another frame means another place to stand: the walk simply goes on to it.
+    if (walk) walk.goal = walkGoal();
+    place(current);
     schedule();
   }
-  function pose(p: number) {
-    let k = 0;
-    while (k < stops.length - 2 && p > stops[k + 1]) k++;
-    let t = T.MathUtils.clamp((p - stops[k]) / (stops[k + 1] - stops[k]), 0, 1);
-    t = t * t * (3 - 2 * t);
-    a.fromArray(key(positions, portrait.positions, k));
-    b.fromArray(key(positions, portrait.positions, k + 1));
-    camera.position.lerpVectors(a, b, t);
-    a.fromArray(key(targets, portrait.targets, k));
-    b.fromArray(key(targets, portrait.targets, k + 1));
-    look.lerpVectors(a, b, t);
-    if (isPortrait() && !fixed) {
-      const f = (i: number) => portrait.fovs[i] ?? portrait.fov;
-      const fov = T.MathUtils.lerp(f(k), f(k + 1), t);
-      if (Math.abs(camera.fov - fov) > 1e-4) {
-        camera.fov = fov;
-        camera.updateProjectionMatrix();
-      }
+  // ---- Standing before a work: the walk leaves the journey, which waits until it is taken up again.
+  let walk: Walk | null = null,
+    focused: BayId | null = null,
+    framing: ViewMode = "art";
+  const turn = new T.Euler(0, 0, 0, "YXZ");
+  function journeyStance(p: number): Stance {
+    const at = sample(keys, p);
+    turn.setFromQuaternion(at.quaternion, "YXZ");
+    return {
+      x: at.position.x,
+      y: at.position.y,
+      z: at.position.z,
+      yaw: turn.y,
+      pitch: turn.x,
+      fov: at.fov,
+      shift: isPortrait() ? 0 : at.shift,
+      rise: at.rise,
+    };
+  }
+  const walkGoal = () =>
+    focused
+      ? viewpoint(focused, framing, host.clientWidth, host.clientHeight)
+      : journeyStance(current);
+  function focus(bay: BayId | null, mode: ViewMode = "art") {
+    if (!active || fixed || (!bay && !walk)) return;
+    hover(null);
+    exhibition.attend(null);
+    walk ??= createWalk(journeyStance(current));
+    focused = bay;
+    framing = mode;
+    walk.goal = walkGoal();
+    void exhibition.read(bay);
+    host.dataset.focus = bay ?? "";
+    host.dataset.settled = "false";
+    schedule();
+  }
+  // ---- Pointing at a frame or its plate.
+  const pointer = new T.Vector2(),
+    ray = new T.Vector3();
+  let pointing = false,
+    hovered: BayId | null = null;
+  function under() {
+    const depth = -camera.position.z;
+    if (walk || depth < 58 || depth > 107) return null;
+    ray.set(pointer.x, pointer.y, 0.5).unproject(camera).sub(camera.position);
+    const { x, y, z } = camera.position;
+    return pickBay([x, y, z], [ray.x, ray.y, ray.z], exhibition.occupied);
+  }
+  function hover(bay: BayId | null) {
+    if (hovered === bay) return;
+    hovered = bay;
+    host.style.cursor = bay ? "pointer" : "";
+    host.dataset.hover = bay ?? "";
+    exhibition.attend(bay);
+    gallery.onHover(bay);
+  }
+  function locate(e: MouseEvent) {
+    const box = host.getBoundingClientRect();
+    pointer.set(
+      ((e.clientX - box.left) / box.width) * 2 - 1,
+      1 - ((e.clientY - box.top) / box.height) * 2,
+    );
+  }
+  function pointerMove(e: PointerEvent) {
+    if (e.pointerType === "touch") return;
+    locate(e);
+    pointing = true;
+    hover(under());
+  }
+  function pointerLeave() {
+    pointing = false;
+    hover(null);
+  }
+  function click(e: MouseEvent) {
+    locate(e);
+    const bay = under();
+    if (bay) gallery.onSelect(bay);
+  }
+
+  function place(p: number) {
+    sample(keys, p, pose);
+    const fov = lens > 0 ? lens : (walk?.value.fov ?? pose.fov);
+    const offset = walk ? walk.value.shift : isPortrait() ? 0 : pose.shift;
+    if (walk) {
+      const v = walk.value;
+      pose.position.set(v.x, v.y, v.z);
+      pose.quaternion.setFromEuler(turn.set(v.pitch, v.yaw, 0));
+      pose.rise = v.rise;
     }
     if (fixed) {
       camera.position.set(fixed[0], fixed[1], fixed[2]);
-      look.set(fixed[3], fixed[4], fixed[5]);
+      camera.lookAt(fixed[3], fixed[4], fixed[5]);
+    } else {
+      camera.position.copy(pose.position);
+      camera.quaternion.copy(pose.quaternion);
     }
-    camera.lookAt(look);
-    eclipse.update(p);
-    gallery.update(p);
-    const dark = T.MathUtils.smoothstep(p, 0.25, 0.43);
-    air.copy(haze).lerp(night, dark);
-    fog.density = 0.0032 + dark * 0.0078;
-    // The fog keeps its approved daylight haze through the court and the Eclipse; once the
-    // visitor is through the gate (only the hall in view) it deepens to the hall's warm dark.
-    fog.color
-      .copy(haze)
-      .lerp(hallAir, T.MathUtils.smoothstep(p, hallFog[0], hallFog[1]));
-    const fade = 1 - T.MathUtils.smoothstep(p, 0.3, 0.4);
-    skyMaterial.uniforms.uFade.value = fade;
-    skyMaterial.uniforms.uAir.value.set(air.r, air.g, air.b);
-    sky.visible = fade > 0;
-    hemi.intensity = 0.12 + dark * 0.05;
-    // The gallery wakes as the visitor enters; from the court the passage stays dark and warm.
-    const inside = T.MathUtils.smoothstep(p, 0.14, 0.32);
-    for (const l of galleryLights) l.intensity = 180 * inside;
-    sun.intensity = court.sun.strength * (1 - dark) + 0.4 * dark;
-    scene.environmentIntensity = 1 - dark * 0.8;
-    renderer.toneMappingExposure = (0.62 + dark * 0.36) * eclipse.grade(p);
-    bloom.strength = T.MathUtils.lerp(0.14, 0.08, dark);
-    bloom.radius = T.MathUtils.lerp(0.28, 0.5, dark);
-    bloom.threshold = T.MathUtils.lerp(1.32, 1.05, dark);
+    if (
+      stale ||
+      Math.abs(camera.fov - fov) > 1e-4 ||
+      Math.abs(shift - offset) > 1e-4 ||
+      Math.abs(rise - pose.rise) > 1e-4
+    ) {
+      camera.fov = fov;
+      shift = offset;
+      rise = pose.rise;
+      stale = false;
+      project(offset, rise);
+    }
+    camera.updateMatrixWorld();
+    // Region weights from the visitor's depth along the building's axis.
+    const depth = -camera.position.z;
+    exhibition.group.visible = depth > 34 && depth < 112;
+    const inside = T.MathUtils.smoothstep(depth, -2, 16); // court -> threshold -> hall
+    const gallery = T.MathUtils.smoothstep(depth, 58, 68); // hall -> gallery wing
+    const maker = T.MathUtils.smoothstep(depth, 103, 110); // gallery -> the Maker
+    const sealed = Math.max(gallery, maker);
+    forward.set(0, 0, -1).applyQuaternion(camera.quaternion);
+    ahead.copy(camera.position).addScaledVector(forward, 16);
+    fitShadow(ahead);
+    sun.intensity = SUN.strength * (1 - sealed);
+    fog.color.copy(haze).lerp(hallAir, inside).lerp(deepAir, sealed);
+    fog.density = T.MathUtils.lerp(0.0016, 0.0045, inside);
+    // Interior reflections come from the probe captured in the part of the building in view.
+    if (probes) {
+      const probe =
+        depth > 107
+          ? probes.maker
+          : depth > 62.5
+            ? probes.gallery
+            : depth > 19
+              ? probes.hall
+              : probes.threshold;
+      if (probe !== probeInUse) {
+        for (const m of interiorMaterials) m.envMap = probe;
+        probeInUse = probe;
+      }
+    }
+    const env = 1 - maker * 0.35;
+    for (const m of interiorMaterials)
+      m.envMapIntensity = (m.userData.env ?? 0.85) * env;
+    // The eye opens as the visitor passes from the court's sun into the building.
+    const eye = T.MathUtils.lerp(
+      T.MathUtils.lerp(
+        1 + 0.15 * T.MathUtils.smoothstep(depth, -24, -8),
+        2.2,
+        T.MathUtils.smoothstep(depth, -9, 3),
+      ),
+      1.95,
+      T.MathUtils.smoothstep(depth, 6, 16),
+    );
+    renderer.toneMappingExposure =
+      T.MathUtils.lerp(eye, 1.5, gallery) * (1 + maker * 0.25);
+    // The hall's stone stays pale under its warm bounce light.
+    grade.uniforms.uSaturation.value =
+      T.MathUtils.lerp(1.1, 0.88, T.MathUtils.smoothstep(depth, 8, 22)) +
+      0.1 * gallery +
+      0.1 * maker;
+    bloom.strength = T.MathUtils.lerp(0.14, 0.08, inside) + maker * 0.05;
+    bloom.radius = T.MathUtils.lerp(0.3, 0.45, inside);
+    bloom.threshold = T.MathUtils.lerp(1.15, 0.95, inside);
   }
   function draw(now: number) {
     raf = 0;
     if (!active) return;
-    const dt = last ? Math.min((now - last) / 1000, 0.05) : 0.016;
+    const elapsed = last ? (now - last) / 1000 : 0.016,
+      dt = Math.min(elapsed, 0.05);
     if (last && intervals.length < 1000) intervals.push(now - last);
     last = now;
-    current = motion.matches
-      ? goal
-      : T.MathUtils.lerp(current, goal, 1 - Math.exp(-dt * 9));
-    if (Math.abs(current - goal) < 0.0001) current = goal;
-    pose(current);
-    let moving = current !== goal;
-    vals.forEach((v, i) => {
-      vals[i] = motion.matches
-        ? wanted[i]
-        : T.MathUtils.lerp(v, wanted[i], 1 - Math.exp(-dt * 8));
-      if (Math.abs(vals[i] - wanted[i]) < 0.001) vals[i] = wanted[i];
-      moving ||= vals[i] !== wanted[i];
-      changes[i].forEach(({ o, p }, j) => {
-        o.position.copy(p);
-        if (i === 0) o.position.z += j * vals[i] * 0.55;
-        else if (i === 1) o.position.x += (j ? 1 : -1) * vals[i] * 0.7;
-        else o.position.x += (j < 8 ? -1 : 1) * vals[i] * 0.7;
-      });
-    });
+    let walking = false;
+    if (walk) {
+      // The walk integrates exactly, so a slow frame may take a long step.
+      walking = !walk.step(Math.min(elapsed, 0.12), motion.matches);
+      // Back in the corridor, exactly where it was left: the journey goes on.
+      if (!walking && !focused) {
+        walk = null;
+        exhibition.rest();
+      }
+    } else if (motion.matches) {
+      current = goal;
+      pace = 0;
+    } else {
+      // A critically damped spring: it starts gently, never overshoots, and an interruption keeps
+      // its momentum. Its speed is capped, so a long scroll becomes a measured flight.
+      const offset = current - goal,
+        drive = pace + FOLLOW * offset,
+        decay = Math.exp(-FOLLOW * dt);
+      pace = T.MathUtils.clamp(
+        (pace - FOLLOW * drive * dt) * decay,
+        -MAX_PACE,
+        MAX_PACE,
+      );
+      const next = goal + (offset + drive * dt) * decay;
+      // The cap holds the camera back; it never lets it move further than the spring would.
+      current =
+        Math.abs(next - current) > MAX_PACE * dt
+          ? current + Math.sign(next - current) * MAX_PACE * dt
+          : next;
+      if (Math.abs(current - goal) < 0.00005 && Math.abs(pace) < 0.002) {
+        current = goal;
+        pace = 0;
+      }
+    }
+    place(current);
+    // Compose the prints on the way to the gallery, not before.
+    if (current > LOAD_FROM || goal > LOAD_FROM) void exhibition.load();
+    if (pointing && !walk) hover(under());
+    const fading = exhibition.update(dt, motion.matches);
+    const travelling = !walk && current !== goal;
+    const moving = walking || fading || travelling;
+    host.dataset.settled = String(!walking);
+    // The page's words wait for the camera: they settle once it has eased into a composition.
+    if (!walk) {
+      const at = beatAt(current);
+      const arrived = distanceTo(BEATS[at], current) <= HOLD ? at : null;
+      if (arrived !== arrivedAt) {
+        arrivedAt = arrived;
+        gallery.onArrive?.(arrived);
+      }
+    }
+    host.dataset.arrived = arrivedAt === null ? "" : String(arrivedAt);
     const time = performance.now();
     renderer.info.reset();
+    renderReflection();
     composer.render();
     cpu.push(performance.now() - time);
     if (cpu.length > 120) cpu.shift();
@@ -889,8 +1209,10 @@ outgoingLight = totalDiffuse + lcSpec / max(diffuseColor.a, 0.32);
       geometries: renderer.info.memory.geometries,
       textures: renderer.info.memory.textures,
       glbBytes: bytes.byteLength,
-      eclipseBytes: eclipseAsset.bytes,
-      galleryBytes: galleryAsset.bytes,
+      camera: camera.position.toArray().map((v) => Number(v.toFixed(2))),
+      view: camera.matrixWorld.elements.map((v) => Number(v.toFixed(6))),
+      focus: focused,
+      segment: pose.segment,
       readyMs: ready,
       compileMs,
       dpr: renderer.getPixelRatio(),
@@ -901,7 +1223,8 @@ outgoingLight = totalDiffuse + lcSpec / max(diffuseColor.a, 0.32);
     else last = 0;
   }
   function schedule() {
-    if (active && !raf && !document.hidden) raf = requestAnimationFrame(draw);
+    if (active && ready && !raf && !document.hidden)
+      raf = requestAnimationFrame(draw);
   }
   function dispose() {
     if (!active) return;
@@ -910,6 +1233,10 @@ outgoingLight = totalDiffuse + lcSpec / max(diffuseColor.a, 0.32);
     removeEventListener("resize", size);
     document.removeEventListener("visibilitychange", visibility);
     canvas.removeEventListener("webglcontextlost", contextLost);
+    host.removeEventListener("pointermove", pointerMove);
+    host.removeEventListener("pointerleave", pointerLeave);
+    host.removeEventListener("click", click);
+    host.style.cursor = "";
     signal.removeEventListener("abort", dispose);
     release();
   }
@@ -930,58 +1257,68 @@ outgoingLight = totalDiffuse + lcSpec / max(diffuseColor.a, 0.32);
   try {
     host.appendChild(canvas);
     size();
-    pose(0);
+    place(0);
     const c = performance.now();
-    await renderer.compileAsync(scene, camera);
+    // Programs depend on what they draw to: compile for the HDR target, not for the screen.
+    renderer.setRenderTarget(target);
+    const compiled = renderer.compileAsync(scene, camera);
+    renderer.setRenderTarget(null);
+    await compiled;
     compileMs = performance.now() - c;
     signal.throwIfAborted();
-    // Reflections of the real court: capture the lit scene once from inside it. The probe
-    // records the exterior only, so the interior Eclipse room and Shadow Gallery are left out of
-    // this one capture, which therefore matches the approved P2A probe exactly.
-    eclipse.group.visible = false;
-    gallery.group.visible = false;
-    const capture = new T.PMREMGenerator(renderer),
-      court3d = capture.fromScene(scene, 0, 0.5, 1400, {
-        position: new T.Vector3(-3, 5, 24),
-      });
-    eclipse.group.visible = true;
-    gallery.group.visible = true;
-    extras.push(court3d);
-    scene.environment = court3d.texture;
-    // The legacy blockout has served the court probe; the Shadow Gallery replaces it.
-    legacyGallery.removeFromParent();
-    legacyGallery.traverse((o) => {
-      if (!(o instanceof T.Mesh)) return;
-      o.geometry.dispose();
-      geos.delete(o.geometry);
-    });
-    // Reflections of the hall itself, captured once from inside it with its light awake.
-    pose(gal.runtime.probeAt);
-    const hall = capture.fromScene(scene, 0, 0.3, 200, {
-      position: new T.Vector3().fromArray(gal.runtime.probe),
-    });
+    // Reflections of the real building, captured once from inside each part of it. Probe cameras see
+    // layer 0 only, so the floors join that layer for the capture, polished as at arrival.
+    renderReflection();
+    const capture = new T.PMREMGenerator(renderer);
+    floors.forEach((m) => m.layers.enable(0));
+    const probe = (position: T.Vector3, far: number, size = 256) => {
+      fitShadow(position);
+      const rt = capture.fromScene(scene, 0, 0.3, far, { position, size });
+      extras.push(rt);
+      return rt.texture;
+    };
+    sun.intensity = SUN.strength;
+    const court = probe(COURT, 1400),
+      pane = compact ? 256 : 512,
+      bridge = probe(BRIDGE, 1400, pane),
+      wing = probe(WING, 1400, pane),
+      threshold = probe(new T.Vector3(0, 2, -10), 400),
+      hall = probe(HALL, 400);
+    sun.intensity = 0;
+    const gallery = probe(new T.Vector3(9, 3, -86), 200),
+      maker = probe(new T.Vector3(9, 3, -116), 100);
     capture.dispose();
-    extras.push(hall);
-    gallery.setProbe(hall.texture);
-    pose(current);
+    floors.forEach((m) => m.layers.set(1));
+    probes = { threshold, hall, gallery, maker };
+    for (const m of exteriorMaterials) m.envMap = court;
+    glassExt.envMap = wing;
+    glassBridge.envMap = bridge;
+    place(current);
     ready = performance.now() - start;
     addEventListener("resize", size);
     document.addEventListener("visibilitychange", visibility);
     canvas.addEventListener("webglcontextlost", contextLost);
+    host.addEventListener("pointermove", pointerMove);
+    host.addEventListener("pointerleave", pointerLeave);
+    host.addEventListener("click", click);
     signal.addEventListener("abort", dispose, { once: true });
-    schedule();
+    draw(performance.now());
     return {
       seek(p) {
-        goal = T.MathUtils.clamp(p, 0, 1);
-        if (motion.matches)
-          goal = stops.reduce((x, y) =>
-            Math.abs(y - goal) < Math.abs(x - goal) ? y : x,
-          );
+        goal = T.MathUtils.clamp(Number.isFinite(p) ? p : 0, 0, 1);
+        if (motion.matches) goal = snapToBeat(goal);
+        if (goal >= PORTRAIT_FROM) startPortrait();
         schedule();
       },
-      interact(i, on) {
-        wanted[i] = on ? 1 : 0;
+      jump(p) {
+        goal = current = T.MathUtils.clamp(Number.isFinite(p) ? p : 0, 0, 1);
+        pace = 0;
+        if (goal >= PORTRAIT_FROM) startPortrait();
         schedule();
+      },
+      focus,
+      attend: (bay) => {
+        if (!walk) exhibition.attend(bay);
       },
       dispose,
     };

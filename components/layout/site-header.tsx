@@ -1,20 +1,18 @@
 import Link from "next/link";
+import { publicContact } from "@/content/portfolio";
 import type { Locale, PortfolioContent } from "@/content/portfolio";
 
 type SiteHeaderProps = {
   locale: Locale;
   content: PortfolioContent;
   alternatePath: string;
-  homeSections?: boolean;
 };
 
 export function SiteHeader({
   locale,
   content,
   alternatePath,
-  homeSections = false,
 }: SiteHeaderProps) {
-  const sectionBase = homeSections ? "" : `/${locale}/`;
   const alternateLocale = locale === "en" ? "vi" : "en";
 
   return (
@@ -24,14 +22,15 @@ export function SiteHeader({
       </a>
       <header className="site-header">
         <Link className="brand-mark" href={`/${locale}`}>
-          <span aria-hidden="true">BT</span>
-          <span className="brand-mark__name">Billy Tran</span>
+          <span aria-hidden="true">B</span>
+          <span className="brand-mark__name">
+            BILLY / {locale === "en" ? "Case study" : "Hồ sơ dự án"}
+          </span>
         </Link>
 
         <nav className="desktop-nav" aria-label={content.nav.menu}>
-          <Link href={`/${locale}/work`}>{content.nav.work}</Link>
-          <Link href={`${sectionBase}#approach`}>{content.nav.approach}</Link>
-          <a href={`${sectionBase}#contact`}>{content.nav.contact}</a>
+          <Link href={`/${locale}#collection`}>{content.nav.work}</Link>
+          <a href={`mailto:${publicContact.email}`}>{content.nav.contact}</a>
         </nav>
 
         <div
@@ -52,9 +51,8 @@ export function SiteHeader({
         <details className="mobile-nav">
           <summary>{content.nav.menu}</summary>
           <nav aria-label={`${content.nav.menu} mobile`}>
-            <Link href={`/${locale}/work`}>{content.nav.work}</Link>
-            <Link href={`${sectionBase}#approach`}>{content.nav.approach}</Link>
-            <a href={`${sectionBase}#contact`}>{content.nav.contact}</a>
+            <Link href={`/${locale}#collection`}>{content.nav.work}</Link>
+            <a href={`mailto:${publicContact.email}`}>{content.nav.contact}</a>
           </nav>
         </details>
       </header>

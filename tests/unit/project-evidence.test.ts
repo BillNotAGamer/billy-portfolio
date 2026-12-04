@@ -5,7 +5,6 @@ import { EvidenceFrame } from "../../components/projects/evidence-frame";
 import {
   getEvidenceAuditSnapshot,
   getPublicProjectEvidence,
-  type PublicEvidenceAsset,
 } from "../../content/project-evidence";
 
 describe("Phase 1.3 project evidence gate", () => {
@@ -32,80 +31,58 @@ describe("Phase 1.3 project evidence gate", () => {
     }
   });
 
-  it("renders an approved responsive image with intrinsic geometry and caption", () => {
-    const imageEvidence = {
-      id: "freight-operational-plate",
-      projectId: "freight-operations",
-      chapter: "evidence",
-      classification: "real-project-media",
-      publication: "approved",
-      copy: {
-        label: "Synthetic test fixture",
-        title: "Approved image",
-        caption:
-          "A synthetic unit-test fixture that never appears on a public route.",
-        alt: "Synthetic checkerboard used to test approved media rendering.",
-      },
-      media: {
-        kind: "image",
-        src: "/media/projects/synthetic-fixture.png",
-        width: 1600,
-        height: 900,
-      },
-    } satisfies PublicEvidenceAsset;
-
+  it("renders an approved raster from published variants, never through the optimiser", () => {
     const html = renderToStaticMarkup(
       createElement(EvidenceFrame, {
-        evidence: imageEvidence,
-        locale: "en",
+        id: "fixture-representative",
+        image: {
+          kind: "raster",
+          label: "Synthetic test fixture",
+          title: "Approved image",
+          caption:
+            "A synthetic unit-test fixture that never appears on a public route.",
+          alt: "Synthetic checkerboard used to test approved media rendering.",
+          context: null,
+          conceptual: false,
+          width: 1600,
+          height: 900,
+          focus: [0.5, 0.5],
+          variants: [
+            { url: "/media/p/fixture/768.webp", width: 768 },
+            { url: "/media/p/fixture/1600.webp", width: 1600 },
+          ],
+        },
       }),
     );
     expect(html).toContain("Synthetic checkerboard");
     expect(html).toContain('width="1600"');
     expect(html).toContain('height="900"');
-    expect(html).toContain("Synthetic test fixture");
+    expect(html).toContain("/media/p/fixture/768.webp 768w");
+    expect(html).not.toContain("/_next/image");
+    expect(html).toContain('data-evidence-classification="real-project-media"');
     expect(html).not.toContain("provenance");
   });
 
-  it("renders approved video with controls, captions, and no autoplay", () => {
-    const videoEvidence = {
-      id: "portal-localization-study",
-      projectId: "logistics-client-portal",
-      chapter: "evidence",
-      classification: "real-project-media",
-      publication: "approved",
-      copy: {
-        label: "Synthetic test fixture",
-        title: "Approved video",
-        caption:
-          "A synthetic unit-test fixture that never appears on a public route.",
-        alt: "Synthetic video used to test accessible media rendering.",
-        transcript: "Synthetic transcript.",
-      },
-      media: {
-        kind: "video",
-        sources: [{ src: "/media/projects/fixture.webm", type: "video/webm" }],
-        width: 1280,
-        height: 720,
-        poster: "/media/projects/fixture-poster.png",
-        captions: {
-          en: "/media/projects/fixture-en.vtt",
-          vi: "/media/projects/fixture-vi.vtt",
-        },
-      },
-    } satisfies PublicEvidenceAsset;
-
+  it("labels a code-drawn plate as conceptual", () => {
     const html = renderToStaticMarkup(
       createElement(EvidenceFrame, {
-        evidence: videoEvidence,
-        locale: "vi",
+        id: "freight-operational-plate",
+        image: {
+          kind: "illustration",
+          key: "freight-operational-plate",
+          label: "Conceptual operational plate",
+          title: "Action → workflow → record → trust",
+          caption: "An editorial model.",
+          alt: "Layered conceptual diagram.",
+          context: "Explanatory model",
+          conceptual: true,
+        },
       }),
     );
-    expect(html).toContain("<video");
-    expect(html).toContain("controls");
-    expect(html).toContain('preload="metadata"');
-    expect(html).toContain('srcLang="vi"');
-    expect(html).toContain("Synthetic transcript");
-    expect(html).not.toContain("autoplay");
+    expect(html).toContain(
+      'data-evidence-classification="conceptual-editorial-illustration"',
+    );
+    expect(html).toContain('role="img"');
+    expect(html).toContain("Explanatory model");
   });
 });

@@ -1,0 +1,453 @@
+{
+  "note": "External CC0 source assets. Runtime derivatives and their inputs are listed in runtime-manifest.json (process_assets.py).",
+  "licenses": {
+    "CC0-1.0": [
+      "https://polyhaven.com/license",
+      "https://docs.ambientcg.com/license/"
+    ]
+  },
+  "assets": [
+    {
+      "id": "sandstone_cracks",
+      "role": "limestone base",
+      "source": "https://polyhaven.com/a/sandstone_cracks",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "path": "external/sandstone_cracks/sandstone_cracks_diff_2k.jpg",
+          "bytes": 2870078,
+          "sha256": "6d3f99604c85a818277150db784ac66e67a4d91ddc255dabf61b3e956564090d",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sandstone_cracks/sandstone_cracks_diff_2k.jpg"
+        },
+        {
+          "path": "external/sandstone_cracks/sandstone_cracks_nor_gl_2k.jpg",
+          "bytes": 4545235,
+          "sha256": "904e852268e1fb1bd5c0d035382f6a0e64c98dceea784fe957b1983d98b0231a",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sandstone_cracks/sandstone_cracks_nor_gl_2k.jpg"
+        },
+        {
+          "path": "external/sandstone_cracks/sandstone_cracks_rough_2k.jpg",
+          "bytes": 1569280,
+          "sha256": "45347870225f1f1b223968e8fc0ac2125374c0b1e0907cda7ad93b1c5dda39f4",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sandstone_cracks/sandstone_cracks_rough_2k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "red_plaster_weathered",
+      "role": "oxide mottling",
+      "source": "https://polyhaven.com/a/red_plaster_weathered",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "path": "external/red_plaster_weathered/red_plaster_weathered_diff_2k.jpg",
+          "bytes": 3129853,
+          "sha256": "2868cf4e90ad9fde121a3696aedca294dccb916fb253fe7cfdf5c199639a7730",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_plaster_weathered/red_plaster_weathered_diff_2k.jpg"
+        },
+        {
+          "path": "external/red_plaster_weathered/red_plaster_weathered_nor_gl_2k.jpg",
+          "bytes": 2912807,
+          "sha256": "d9c187c76bef912c92fe07176b058e16f9755ed45ebb3894ee388a23e3f2b234",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_plaster_weathered/red_plaster_weathered_nor_gl_2k.jpg"
+        },
+        {
+          "path": "external/red_plaster_weathered/red_plaster_weathered_rough_2k.jpg",
+          "bytes": 2606525,
+          "sha256": "2f499ab94b2fddb4dc8e26e2715c3d758fbe63110c5b838d94d14c66d502b927",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_plaster_weathered/red_plaster_weathered_rough_2k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "Marble024",
+      "role": "polished floor",
+      "source": "https://ambientcg.com/view?id=Marble024",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "path": "external/Marble024/Marble024_2K-JPG_Color.jpg",
+          "bytes": 2512803,
+          "sha256": "5fa268d38eb38914a87d837778a8ef665a775b52380c212bf6bc3cd460cfcdd7",
+          "url": "https://ambientcg.com/get?file=Marble024_2K-JPG.zip"
+        },
+        {
+          "path": "external/Marble024/Marble024_2K-JPG_NormalGL.jpg",
+          "bytes": 1319509,
+          "sha256": "0825eba5257994d09dbe918c5315017b5945444f006f4967de3e40631aabb517",
+          "url": "https://ambientcg.com/get?file=Marble024_2K-JPG.zip"
+        },
+        {
+          "path": "external/Marble024/Marble024_2K-JPG_Roughness.jpg",
+          "bytes": 1239997,
+          "sha256": "3a285ece15b80348150b58a8c665896acbaa60d318bbfc247f9fc2461cdb111c",
+          "url": "https://ambientcg.com/get?file=Marble024_2K-JPG.zip"
+        }
+      ]
+    },
+    {
+      "id": "Marble007",
+      "role": "polished floor clouding",
+      "source": "https://ambientcg.com/view?id=Marble007",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "path": "external/Marble007/Marble007_2K-JPG_Color.jpg",
+          "bytes": 5879906,
+          "sha256": "6af80389dfb9ab5bd02069002945a5cd9b0d9982b896ecd07363390d9c982b0c",
+          "url": "https://ambientcg.com/get?file=Marble007_2K-JPG.zip"
+        },
+        {
+          "path": "external/Marble007/Marble007_2K-JPG_NormalGL.jpg",
+          "bytes": 1438473,
+          "sha256": "b610f04e49f23f7dbde8bb5b2a6821d351d3edd04b1bca11368cc8b5d497ad80",
+          "url": "https://ambientcg.com/get?file=Marble007_2K-JPG.zip"
+        },
+        {
+          "path": "external/Marble007/Marble007_2K-JPG_Roughness.jpg",
+          "bytes": 2088768,
+          "sha256": "4bc53c708d32b0114442d5c0cfc93faf132c4a7d3830fec66d72f77234c22da8",
+          "url": "https://ambientcg.com/get?file=Marble007_2K-JPG.zip"
+        }
+      ]
+    },
+    {
+      "id": "Rust009",
+      "role": "oxide base",
+      "source": "https://ambientcg.com/view?id=Rust009",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "path": "external/Rust009/Rust009_2K-JPG_AmbientOcclusion.jpg",
+          "bytes": 2900954,
+          "sha256": "b00fccd96364c078b58d346b1ad1eef6db26b58f215e4a94073178f1793ef0a5",
+          "url": "https://ambientcg.com/get?file=Rust009_2K-JPG.zip"
+        },
+        {
+          "path": "external/Rust009/Rust009_2K-JPG_Color.jpg",
+          "bytes": 5524161,
+          "sha256": "14e0f24ce79a0e70906b5a9cbd5622050221911aa3a3393c1851ded6b9899667",
+          "url": "https://ambientcg.com/get?file=Rust009_2K-JPG.zip"
+        },
+        {
+          "path": "external/Rust009/Rust009_2K-JPG_NormalGL.jpg",
+          "bytes": 6615948,
+          "sha256": "d25abf8ab2e6a78a9ee32ff0105a5e7d7cda5b94f8406ffc24d034f37b1c9cac",
+          "url": "https://ambientcg.com/get?file=Rust009_2K-JPG.zip"
+        },
+        {
+          "path": "external/Rust009/Rust009_2K-JPG_Roughness.jpg",
+          "bytes": 2270196,
+          "sha256": "d15f6fc391742d43cc6677130826f0e9f71baea69f2a3f1ac7b63cbfbb295643",
+          "url": "https://ambientcg.com/get?file=Rust009_2K-JPG.zip"
+        }
+      ]
+    },
+    {
+      "id": "Metal025",
+      "role": "bronze patina",
+      "source": "https://ambientcg.com/view?id=Metal025",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "path": "external/Metal025/Metal025_2K-JPG_Color.jpg",
+          "bytes": 5972240,
+          "sha256": "041b275f640485ea6b6441abdaa89823f7ec37524e93afef4df4679a14602f94",
+          "url": "https://ambientcg.com/get?file=Metal025_2K-JPG.zip"
+        },
+        {
+          "path": "external/Metal025/Metal025_2K-JPG_Metalness.jpg",
+          "bytes": 3499290,
+          "sha256": "0f0efb4da4cde16626b7a6bddfff2485babffda12d5ecce5bde220300f00bb92",
+          "url": "https://ambientcg.com/get?file=Metal025_2K-JPG.zip"
+        },
+        {
+          "path": "external/Metal025/Metal025_2K-JPG_NormalGL.jpg",
+          "bytes": 6884348,
+          "sha256": "8f3079f2552f3fc93918426ffb473c3817ba7b1d0096931257016094ee3fdd60",
+          "url": "https://ambientcg.com/get?file=Metal025_2K-JPG.zip"
+        },
+        {
+          "path": "external/Metal025/Metal025_2K-JPG_Roughness.jpg",
+          "bytes": 2911237,
+          "sha256": "639f40409239208fd6f4974a1c5f677f35d61529ebca581eeabbdf4efa418ce7",
+          "url": "https://ambientcg.com/get?file=Metal025_2K-JPG.zip"
+        }
+      ]
+    },
+    {
+      "id": "Rocks006",
+      "role": "planter pebbles",
+      "source": "https://ambientcg.com/view?id=Rocks006",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "path": "external/Rocks006/Rocks006_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 788480,
+          "sha256": "58ab8629280eaff693952c93b51c35e9baa19a3c6059833886be0b40fc679f28",
+          "url": "https://ambientcg.com/get?file=Rocks006_1K-JPG.zip"
+        },
+        {
+          "path": "external/Rocks006/Rocks006_1K-JPG_Color.jpg",
+          "bytes": 1645223,
+          "sha256": "b84709a347606bf806da819ab1b29e4aae7502289b3056efa3d5c3c30dd44ace",
+          "url": "https://ambientcg.com/get?file=Rocks006_1K-JPG.zip"
+        },
+        {
+          "path": "external/Rocks006/Rocks006_1K-JPG_NormalGL.jpg",
+          "bytes": 2591674,
+          "sha256": "faf80427b32620aeba89d65811223ae53876526efaab7662039234e8c6fd42b2",
+          "url": "https://ambientcg.com/get?file=Rocks006_1K-JPG.zip"
+        },
+        {
+          "path": "external/Rocks006/Rocks006_1K-JPG_Roughness.jpg",
+          "bytes": 764600,
+          "sha256": "30cc93980440244846993c3ef8bb549733a71540093ce0191f547c24f7266903",
+          "url": "https://ambientcg.com/get?file=Rocks006_1K-JPG.zip"
+        }
+      ]
+    },
+    {
+      "id": "LeafSet010",
+      "role": "scanned palmate leaves",
+      "source": "https://ambientcg.com/view?id=LeafSet010",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "path": "external/LeafSet010/LeafSet010_2K-PNG_Color.png",
+          "bytes": 2187232,
+          "sha256": "6e7ee620873e2f8053a5db3a500a4685c77e82dbf812348df1d9d29ce9651086",
+          "url": "https://ambientcg.com/get?file=LeafSet010_2K-PNG.zip"
+        },
+        {
+          "path": "external/LeafSet010/LeafSet010_2K-PNG_NormalGL.png",
+          "bytes": 18339552,
+          "sha256": "ad8d60756611f437f06332c92f0d66cd0058bf20c03f622000e09ea4743d3a02",
+          "url": "https://ambientcg.com/get?file=LeafSet010_2K-PNG.zip"
+        },
+        {
+          "path": "external/LeafSet010/LeafSet010_2K-PNG_Opacity.png",
+          "bytes": 154259,
+          "sha256": "18cdb0df7d5599837151f700fc80ae6fd49056d4684498735b174e18bca54bec",
+          "url": "https://ambientcg.com/get?file=LeafSet010_2K-PNG.zip"
+        },
+        {
+          "path": "external/LeafSet010/LeafSet010_2K-PNG_Roughness.png",
+          "bytes": 1100069,
+          "sha256": "da5761c33018f1fac407f16cdb16037fbd48852d4fb4bfa5a6570bb2a566ed72",
+          "url": "https://ambientcg.com/get?file=LeafSet010_2K-PNG.zip"
+        }
+      ]
+    },
+    {
+      "id": "Bark014",
+      "role": "tree bark",
+      "source": "https://ambientcg.com/view?id=Bark014",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "path": "external/Bark014/Bark014_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 753753,
+          "sha256": "92ece37c217aa0609a02327a860520bfd3145cabe82bef1cf9fad601d3b86f15",
+          "url": "https://ambientcg.com/get?file=Bark014_1K-JPG.zip"
+        },
+        {
+          "path": "external/Bark014/Bark014_1K-JPG_Color.jpg",
+          "bytes": 1673314,
+          "sha256": "da297aff93460d294a6a7b2976fbf1029de27127a66ba56a3cf0ef21ac77c493",
+          "url": "https://ambientcg.com/get?file=Bark014_1K-JPG.zip"
+        },
+        {
+          "path": "external/Bark014/Bark014_1K-JPG_NormalGL.jpg",
+          "bytes": 1739655,
+          "sha256": "04c449835e79c8829190ea07af41efec46655e347da4048c49b3b0f0d8538a2e",
+          "url": "https://ambientcg.com/get?file=Bark014_1K-JPG.zip"
+        },
+        {
+          "path": "external/Bark014/Bark014_1K-JPG_Roughness.jpg",
+          "bytes": 802004,
+          "sha256": "a7e174d0e65de45a397fecf23d0a62a228bf3589fcf79eb0428b231db5e26a05",
+          "url": "https://ambientcg.com/get?file=Bark014_1K-JPG.zip"
+        }
+      ]
+    },
+    {
+      "id": "Grass004",
+      "role": "lawn",
+      "source": "https://ambientcg.com/view?id=Grass004",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "path": "external/Grass004/Grass004_1K-JPG_AmbientOcclusion.jpg",
+          "bytes": 904824,
+          "sha256": "04dde15209751196f5d0fc84507e6e2fbd7876a766ba3ab158e061dd9b756b95",
+          "url": "https://ambientcg.com/get?file=Grass004_1K-JPG.zip"
+        },
+        {
+          "path": "external/Grass004/Grass004_1K-JPG_Color.jpg",
+          "bytes": 1985561,
+          "sha256": "9e1c60da44b34a9738b1256ba827541f097dc583521b1d281e61b5f4b4217bc5",
+          "url": "https://ambientcg.com/get?file=Grass004_1K-JPG.zip"
+        },
+        {
+          "path": "external/Grass004/Grass004_1K-JPG_NormalGL.jpg",
+          "bytes": 2339612,
+          "sha256": "8014a81d896a5c589b60612a769bc39eb1213e48d96f6146f485ea36e9e9610f",
+          "url": "https://ambientcg.com/get?file=Grass004_1K-JPG.zip"
+        },
+        {
+          "path": "external/Grass004/Grass004_1K-JPG_Roughness.jpg",
+          "bytes": 851664,
+          "sha256": "706580983860f942e141acdd68c4128dd683be50fcc5d85b7c67a9a3a8c7bac0",
+          "url": "https://ambientcg.com/get?file=Grass004_1K-JPG.zip"
+        }
+      ]
+    },
+    {
+      "id": "namaqualand_boulder_05",
+      "role": "court boulder",
+      "source": "https://polyhaven.com/a/namaqualand_boulder_05",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "path": "external/namaqualand_boulder_05/namaqualand_boulder_05_1k.gltf",
+          "bytes": 2872,
+          "sha256": "f8e5fd8fd981e889d621ba4e53170a52c47cd3053b8748ee7025ed1083f36a5f",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/namaqualand_boulder_05/namaqualand_boulder_05_1k.gltf"
+        },
+        {
+          "path": "external/namaqualand_boulder_05/textures/namaqualand_boulder_05_arm_1k.jpg",
+          "bytes": 713844,
+          "sha256": "1466c8467188f54c2fb655b05f9e1d0a9a93a366f3cd45878bcf6905487c5f3e",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/namaqualand_boulder_05/namaqualand_boulder_05_arm_1k.jpg"
+        },
+        {
+          "path": "external/namaqualand_boulder_05/textures/namaqualand_boulder_05_nor_gl_1k.jpg",
+          "bytes": 1099873,
+          "sha256": "027359a8a79febee925cc29af3106cc12bdeed5bc91cb26f1d88f589c77f448d",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/namaqualand_boulder_05/namaqualand_boulder_05_nor_gl_1k.jpg"
+        },
+        {
+          "path": "external/namaqualand_boulder_05/namaqualand_boulder_05.bin",
+          "bytes": 2015628,
+          "sha256": "a60ade71de8612c873f9112159ed5d93dcba58979007a0915bc10d551a9ed03c",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/namaqualand_boulder_05/namaqualand_boulder_05.bin"
+        },
+        {
+          "path": "external/namaqualand_boulder_05/textures/namaqualand_boulder_05_diff_1k.jpg",
+          "bytes": 867775,
+          "sha256": "58d1fba55e16a56fe2d6e016ac75bcddfbc3bb2273ca8c9127f1de497c54db2a",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/namaqualand_boulder_05/namaqualand_boulder_05_diff_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "shrub_02",
+      "role": "terrace shrub",
+      "source": "https://polyhaven.com/a/shrub_02",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "path": "external/shrub_02/shrub_02_1k.gltf",
+          "bytes": 8083,
+          "sha256": "99de0a70fe88ad414615cc8d8e020617c8512e2abfe08b911b153a6fcc40d93e",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/shrub_02/shrub_02_1k.gltf"
+        },
+        {
+          "path": "external/shrub_02/textures/shrub_02_arm_1k.jpg",
+          "bytes": 313715,
+          "sha256": "7186bf604d5c02f873aef6de2346cc06b6fa48f47d054edbef36d2c3772c0890",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_02/shrub_02_arm_1k.jpg"
+        },
+        {
+          "path": "external/shrub_02/textures/shrub_02_nor_gl_1k.jpg",
+          "bytes": 490815,
+          "sha256": "54c24e433365d5410223b7ebd2b33042b80831f80976e10768114db5ef6911d7",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_02/shrub_02_nor_gl_1k.jpg"
+        },
+        {
+          "path": "external/shrub_02/shrub_02.bin",
+          "bytes": 758692,
+          "sha256": "5c1b79da1cfdbac90599542ccd1f75ba433a3a4d356b1ea03655adb39b0e2c96",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/shrub_02/shrub_02.bin"
+        },
+        {
+          "path": "external/shrub_02/textures/shrub_02_diff_1k.jpg",
+          "bytes": 395120,
+          "sha256": "9956eff294034d70516d867e9668428a23d782feb3d4c34061dce5e44bacd5a8",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/shrub_02/shrub_02_diff_1k.jpg"
+        },
+        {
+          "path": "external/shrub_02/shrub_02_alpha_1k.png",
+          "bytes": 91741,
+          "sha256": "5c2c31bac311051db77443e1780078403c2df0a832c40fe6ed7bcd982695cdf0",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/shrub_02/shrub_02_alpha_1k.png"
+        }
+      ]
+    },
+    {
+      "id": "grass_medium_02",
+      "role": "planter grass",
+      "source": "https://polyhaven.com/a/grass_medium_02",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "path": "external/grass_medium_02/grass_medium_02_1k.gltf",
+          "bytes": 8864,
+          "sha256": "7037f8d2dfc6aeec0bf72f4eeb96cfa3f6b3a5e6c6f0bc5de537c055b2fd5d04",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/grass_medium_02/grass_medium_02_1k.gltf"
+        },
+        {
+          "path": "external/grass_medium_02/textures/grass_medium_02_nor_gl_1k.jpg",
+          "bytes": 118146,
+          "sha256": "0b464550366ed72a6cad9c357e19ac4c83fc9adc87272771479138129853b300",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/grass_medium_02/grass_medium_02_nor_gl_1k.jpg"
+        },
+        {
+          "path": "external/grass_medium_02/textures/grass_medium_02_diff_1k.jpg",
+          "bytes": 161235,
+          "sha256": "91ae99005b449011aceb207a68a937258fd9bfd66ff367d344c50398b1df389c",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/grass_medium_02/grass_medium_02_diff_1k.jpg"
+        },
+        {
+          "path": "external/grass_medium_02/textures/grass_medium_02_arm_1k.jpg",
+          "bytes": 241181,
+          "sha256": "f0d57bfd95bff7710526b49d47cf2326ee3796e425639d53b983d1472480b57d",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/grass_medium_02/grass_medium_02_arm_1k.jpg"
+        },
+        {
+          "path": "external/grass_medium_02/grass_medium_02.bin",
+          "bytes": 272048,
+          "sha256": "aa8493bc1544a89e08bf440c7ba361042bfe6ea48b1fefc7e4af2dfff42fdf4a",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/grass_medium_02/grass_medium_02.bin"
+        },
+        {
+          "path": "external/grass_medium_02/grass_medium_02_alpha_1k.png",
+          "bytes": 110617,
+          "sha256": "15976877b3dbd22cd496a9549f1eb7d86710846a3631fb87eedbf046519e339f",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/grass_medium_02/grass_medium_02_alpha_1k.png"
+        },
+        {
+          "path": "external/grass_medium_02/grass_medium_02_dry_diff_1k.jpg",
+          "bytes": 157463,
+          "sha256": "87cbc98dc75d06d11de1eb169e24c98b5ab63b2a6eba94f22e017bf7a0480b62",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/grass_medium_02/grass_medium_02_dry_diff_1k.jpg"
+        }
+      ]
+    },
+    {
+      "id": "kloppenheim_06_puresky",
+      "role": "golden-hour sky",
+      "source": "https://polyhaven.com/a/kloppenheim_06_puresky",
+      "license": "CC0-1.0",
+      "files": [
+        {
+          "path": "external/kloppenheim_06_puresky/kloppenheim_06_puresky_4k.hdr",
+          "bytes": 17385661,
+          "sha256": "1bebd7cbbfb5c48a642f03d93bffbabb2c42d0b109061f37a72259d1cbdb3053",
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/kloppenheim_06_puresky_4k.hdr"
+        }
+      ]
+    }
+  ]
+}

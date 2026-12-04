@@ -1,30 +1,25 @@
-import { notFound } from "next/navigation";
-import {
-  getContent,
-  getProjects,
-  isLocale,
-  publicContact,
-} from "@/content/portfolio";
-import { Museum } from "@/components/astra/museum";
-export const dynamic = "force-dynamic";
-export const metadata = {
-  title: "Billy — The Living Museum",
-  robots: { index: false, follow: false },
-};
+import { notFound, permanentRedirect } from "next/navigation";
+import { isLocale } from "@/content/portfolio";
+
 export default async function Page({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  if (process.env.BILLY_ASTRA !== "1") notFound();
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return (
-    <Museum
-      locale={locale}
-      projects={getProjects(locale)}
-      hero={getContent(locale).hero}
-      email={publicContact.email}
-    />
-  );
+  // Preserve existing diagnostic/share URLs without changing their camera or renderer settings.
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(await searchParams)) {
+    for (const item of Array.isArray(value)
+      ? value
+      : value === undefined
+        ? []
+        : [value]) {
+      query.append(key, item);
+    }
+  }
+  permanentRedirect(`/${locale}${query.size ? `?${query}` : ""}`);
 }

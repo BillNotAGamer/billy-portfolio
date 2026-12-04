@@ -40,129 +40,202 @@ async function expectNoHorizontalOverflow(page: Page) {
   );
 }
 
-test("English and Vietnamese homepages establish identity", async ({
+test("Museum is the default bilingual identity, with no retired homepage", async ({
   page,
 }) => {
-  await page.goto("/en");
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/en$/);
+  await expect(page.locator("[data-astra]")).toHaveAttribute(
+    "data-state",
+    "ready",
+    { timeout: 60000 },
+  );
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Billy — The Museum of Built Worlds",
+  );
   await expect(
-    page.getByRole("heading", { level: 1, name: "Billy Tran" }),
-  ).toBeVisible();
-  await expect(
-    page.getByText("Distinctive interfaces. Dependable systems."),
-  ).toBeVisible();
-
-  await page.getByRole("link", { name: "VI" }).first().click();
+    page.locator(".hero, .proof-experience, .work-index"),
+  ).toHaveCount(0);
+  await page.getByRole("link", { name: "VI", exact: true }).click();
   await expect(page).toHaveURL(/\/vi$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "vi");
+  await expect(page.locator("[data-astra]")).toHaveAttribute(
+    "data-state",
+    "ready",
+    { timeout: 60000 },
+  );
+  // Absolute, on the site's own origin (lib/site.ts), with both languages and a default.
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    /^https?:\/\/[^/]+\/vi$/,
+  );
   await expect(
-    page.getByText("Giao diện có bản sắc. Hệ thống đáng tin cậy."),
-  ).toBeVisible();
+    page.locator('link[rel="alternate"][hreflang="x-default"]'),
+  ).toHaveAttribute("href", /\/en$/);
 });
 
-test("mobile navigation opens and reaches the work index", async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/en");
-  await page.locator(".mobile-nav summary").click();
-  const workLink = page.locator(".mobile-nav").getByRole("link", {
-    name: "Work",
-  });
-  await expect(workLink).toBeVisible();
-  await workLink.click();
-  await expect(page).toHaveURL(/\/en\/work$/);
+test("retired entry routes permanently redirect to the canonical Museum", async ({
+  request,
+}) => {
+  for (const locale of ["en", "vi"]) {
+    for (const [suffix, target] of [
+      ["museum", `/${locale}`],
+      ["work", `/${locale}#collection`],
+    ]) {
+      const response = await request.get(`/${locale}/${suffix}`, {
+        maxRedirects: 0,
+      });
+      expect(response.status()).toBe(308);
+      expect(response.headers().location).toBe(target);
+    }
+  }
+  const diagnostic = await request.get(
+    "/en/museum?lcview=-2.6%2C8.6&tag=a&tag=b",
+    { maxRedirects: 0 },
+  );
+  expect(diagnostic.status()).toBe(308);
+  const destination = new URL(
+    diagnostic.headers().location,
+    "http://localhost",
+  );
+  expect(destination.pathname).toBe("/en");
+  expect(destination.searchParams.get("lcview")).toBe("-2.6,8.6");
+  expect(destination.searchParams.getAll("tag")).toEqual(["a", "b"]);
 });
 
-test("primary work navigation and all case-study deep links work", async ({
+test("Museum collection and every bilingual case study remain connected", async ({
   page,
   request,
 }) => {
   await page.goto("/en");
-  await page.getByRole("link", { name: "Work", exact: true }).click();
-  await expect(page).toHaveURL(/\/en\/work$/);
+  await page.getByRole("link", { name: /^Archive/ }).click();
+  await expect(page).toHaveURL(/\/en#collection$/);
+  await expect(page.locator("#collection article")).toHaveCount(3);
+  await page
+    .locator('#collection a[href="/en/work/freight-operations"]')
+    .click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Three systems",
+    "Freight Operations",
   );
-
-  const routes = [
-    "/en/work/freight-operations",
-    "/en/work/hospitality-platform",
-    "/en/work/logistics-client-portal",
-    "/vi/work/freight-operations",
-    "/vi/work/hospitality-platform",
-    "/vi/work/logistics-client-portal",
-  ];
-
-  for (const route of routes) {
-    const response = await request.get(route);
-    expect(response.ok(), route).toBe(true);
-  }
-});
-
-test("Proof Mode recomposes all three states with keyboard-operable radios", async ({
-  page,
-}) => {
-  await page.goto("/en");
-  const proof = page.locator(".proof-experience");
-  const experience = page.getByRole("radio", { name: /Experience/ });
-  const system = page.getByRole("radio", { name: /System/ });
-  const evidence = page.getByRole("radio", { name: /Evidence/ });
-
-  await expect(experience).toBeChecked();
-  await system.check();
-  await expect(system).toBeChecked();
-  await expect(proof).toHaveAttribute("data-mode", "system");
-
-  await system.focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(evidence).toBeChecked();
-  await expect(proof).toHaveAttribute("data-mode", "evidence");
-});
-
-test("every settled Proof Mode remains legible, complete, and layout-stable", async ({
-  page,
-}) => {
-  await page.goto("/en");
-  const proof = page.locator(".proof-experience");
-  const composition = page.locator(".proof-composition");
-  const heights: number[] = [];
-
-  for (const mode of ["Experience", "System", "Evidence"]) {
-    const control = page.getByRole("radio", { name: mode });
-    await control.check();
-    await expect(control).toBeChecked();
-    await waitForVisualSettle(page, ".proof-experience");
-    await expect(proof).toHaveAttribute("data-mode", mode.toLowerCase());
-    await expect(
-      page.locator('.mode-argument[data-active="true"]'),
-    ).toHaveCount(1);
-    const headings = page.locator(".mode-argument h3");
-    await expect(headings).toHaveCount(3);
-    for (let index = 0; index < 3; index += 1) {
-      await expect(headings.nth(index)).toBeVisible();
+  await page.locator(".locale-switch a").click();
+  await expect(page).toHaveURL(/\/vi\/work\/freight-operations$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "vi");
+  await page.locator(".case-back").click();
+  await expect(page).toHaveURL(/\/vi#collection$/);
+  for (const locale of ["en", "vi"])
+    for (const slug of [
+      "freight-operations",
+      "hospitality-platform",
+      "logistics-client-portal",
+    ]) {
+      expect((await request.get(`/${locale}/work/${slug}`)).status()).toBe(200);
     }
-    const box = await composition.boundingBox();
-    expect(box).not.toBeNull();
-    heights.push(box?.height ?? 0);
-    await expectNoSeriousAxeViolations(page, `Proof Mode: ${mode}`);
-  }
-
-  expect(Math.max(...heights) - Math.min(...heights)).toBeLessThanOrEqual(2);
 });
 
-test("Spatial Proof Field works without hover", async ({ page }) => {
+test("Museum chapters and exhibit notes support keyboard operation", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/en");
-  const proof = page.locator(".proof-experience");
-  const data = page.getByRole("button", { name: /Data/ });
-  const trust = page.getByRole("button", { name: /Trust/ });
-
-  await data.click();
-  await expect(data).toHaveAttribute("aria-pressed", "true");
-  await expect(proof).toHaveAttribute("data-layer", "data");
-  await expect(page.locator(".layer-detail")).toContainText(
-    "Relational records",
-  );
-
-  await trust.focus();
+  const museum = page.locator("[data-astra]");
+  await expect(museum).toHaveAttribute("data-state", "ready", {
+    timeout: 60000,
+  });
+  // The interface appears as the loading composition reveals the museum (Phase 06).
+  await expect(museum).not.toHaveAttribute("data-veil", "awakening");
+  // Five connected destinations: Light Court, Threshold, Grand Hall, Gallery Wing, The Maker.
+  const chapters = page.locator('[data-astra] nav button[aria-label^="0"]');
+  await expect(chapters).toHaveCount(5);
+  await page.locator('button[aria-label="03 The Grand Hall"]').focus();
   await page.keyboard.press("Enter");
-  await expect(proof).toHaveAttribute("data-layer", "trust");
+  await expect(museum).toHaveAttribute("data-beat", "2");
+  // The Grand Hall's establishing view lists the three signature works with their projects.
+  for (const name of [
+    "The Stratified Order Freight Operations Platform",
+    "The Art of Welcome Hospitality Brand & Reservation Platform",
+    "The Passage of Clarity Bilingual Logistics Client Portal",
+  ])
+    await expect(page.getByRole("button", { name })).toBeVisible();
+  const exhibit = page.getByRole("button", { name: "The Stratified Order" });
+  await exhibit.focus();
+  await page.keyboard.press("Enter");
+  await expect(museum).toHaveAttribute("data-beat", "3");
+  await expect(museum).toHaveAttribute("data-chapter", "2");
+  const control = page.locator("[data-astra] button[aria-expanded]");
+  await control.focus();
+  await page.keyboard.press("Enter");
+  await expect(control).toHaveAttribute("aria-expanded", "true");
+  await expect(
+    page.getByRole("heading", { name: "The Stratified Order" }),
+  ).toBeVisible();
+  await expect(page.locator("#exhibit-details")).toContainText(
+    "one accountable record path",
+  );
+  await expect(page.locator("#exhibit-details")).toContainText(
+    "The operational cross-section",
+  );
+  await expect(page.locator("#exhibit-details")).toContainText(
+    "Structured jobsheet and charge workflows",
+  );
+  await page.keyboard.press("Enter");
+  await expect(control).toHaveAttribute("aria-expanded", "false");
+  for (const [i, beat] of [
+    [0, 0],
+    [1, 1],
+    [2, 2],
+    [3, 6],
+    [4, 7],
+  ]) {
+    await chapters.nth(i).focus();
+    await page.keyboard.press("Enter");
+    await expect(museum).toHaveAttribute("data-beat", String(beat));
+    await expect(museum).toHaveAttribute("data-chapter", String(i));
+    await expect(chapters.nth(i)).toHaveAttribute("aria-current", "step");
+  }
+  // The final portrait room presents the creator, philosophy and contact beside the portrait.
+  await expect(page.locator('[data-astra] a[href^="mailto:"]')).toBeVisible();
+});
+
+test("Museum fallback retains semantic content and case links without WebGL", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      type: string,
+      ...args: unknown[]
+    ) {
+      if (/webgl/i.test(type)) return null;
+      return Reflect.apply(original, this, [type, ...args]);
+    } as typeof original;
+  });
+  await page.goto("/vi");
+  await expect(page.locator("[data-astra]")).toHaveAttribute(
+    "data-state",
+    "fallback",
+    { timeout: 60000 },
+  );
+  await expect(page.locator("#collection article")).toHaveCount(3);
+  await expect(page.locator('#collection a[href^="mailto:"]')).toBeVisible();
+});
+
+test("Museum and supporting case content remain readable without JavaScript", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  for (const locale of ["en", "vi"]) {
+    await page.goto(`/${locale}#collection`);
+    await expect(page.locator("#collection article")).toHaveCount(3);
+    await expect(page.locator("#collection noscript")).toBeVisible();
+    await page
+      .locator(`#collection a[href="/${locale}/work/freight-operations"]`)
+      .click();
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.locator(".workflow-trace")).toBeVisible();
+  }
+  await context.close();
 });
 
 test("Workflow Trace exposes selectable stages", async ({ page }) => {
@@ -210,122 +283,12 @@ test("all Workflow Trace stages support keyboard, contrast, and mobile flow", as
   );
 });
 
-test("reduced motion removes authored transition duration", async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/en");
-  const duration = await page
-    .locator(".field-plane")
-    .first()
-    .evaluate((element) =>
-      Number.parseFloat(getComputedStyle(element).transitionDuration),
-    );
-  expect(duration).toBeLessThanOrEqual(0.01);
-});
-
-test("reduced motion preserves Proof and Workflow state semantics", async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/en");
-  const system = page.getByRole("radio", { name: "System" });
-  await system.check();
-  await expect(system).toBeChecked();
-  await expect(page.locator(".proof-experience")).toHaveAttribute(
-    "data-mode",
-    "system",
-  );
-  await expect(
-    page.locator('.mode-argument[data-active="true"] h3'),
-  ).toHaveText("Logic behind every visible state.");
-
-  await page.goto("/en/work/freight-operations");
-  const finalStage = page.getByRole("button", { name: /Reporting readiness/ });
-  await finalStage.click();
-  await expect(finalStage).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".trace-detail h3")).toHaveText(
-    "Reporting readiness",
-  );
-});
-
-test("essential identity, work, and case content remains without JavaScript", async ({
-  browser,
-}) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const page = await context.newPage();
-  await page.goto("/en");
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Billy Tran" }),
-  ).toBeVisible();
-  await expect(
-    page.getByText("Freight Operations Platform").first(),
-  ).toBeVisible();
-  await expect(
-    page.getByText("One body of work. Three ways to interrogate it."),
-  ).toBeVisible();
-  await page.goto("/en/work/freight-operations");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Freight Operations",
-  );
-  await expect(
-    page.getByText(/representative model connecting record creation/i),
-  ).toBeVisible();
-  await context.close();
-});
-
 for (const width of [320, 375, 768, 1024, 1440, 1920]) {
-  test(`homepage has no horizontal overflow at ${width}px`, async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width, height: width < 768 ? 900 : 1000 });
-    await page.goto("/en");
-    await expectNoHorizontalOverflow(page);
-    await page.goto("/vi");
-    await expectNoHorizontalOverflow(page);
-  });
-
-  test(`hero diagram caption stays inside and clear at ${width}px`, async ({
-    page,
-  }) => {
+  test(`Museum has no horizontal overflow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: width < 768 ? 900 : 1000 });
     for (const locale of ["en", "vi"]) {
       await page.goto(`/${locale}`);
-      const geometry = await page.locator(".hero__field").evaluate((field) => {
-        const coordinates = (box: DOMRect) => ({
-          top: box.top,
-          right: box.right,
-          bottom: box.bottom,
-          left: box.left,
-        });
-        const rect = (selector: string) => {
-          const box = field.querySelector(selector)!.getBoundingClientRect();
-          return {
-            top: box.top,
-            right: box.right,
-            bottom: box.bottom,
-            left: box.left,
-          };
-        };
-        return {
-          field: coordinates(field.getBoundingClientRect()),
-          caption: rect(".hero-axis"),
-          trust: rect(".hero-node--d"),
-        };
-      });
-      const overlapsTrust = !(
-        geometry.caption.right <= geometry.trust.left ||
-        geometry.caption.left >= geometry.trust.right ||
-        geometry.caption.bottom <= geometry.trust.top ||
-        geometry.caption.top >= geometry.trust.bottom
-      );
-      expect(overlapsTrust, `${locale} caption overlaps Trust`).toBe(false);
-      expect(geometry.caption.left).toBeGreaterThanOrEqual(
-        geometry.field.left - 1,
-      );
-      expect(geometry.caption.right).toBeLessThanOrEqual(
-        geometry.field.right + 1,
-      );
+      await expectNoHorizontalOverflow(page);
     }
   });
 }

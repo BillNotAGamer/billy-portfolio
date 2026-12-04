@@ -12,7 +12,7 @@ export function SiteFooter({
     <footer className="site-footer">
       <p>© {new Date().getFullYear()} Billy Tran</p>
       <p>{content.footer.note}</p>
-      <Link href={`/${locale}#top`}>{content.footer.backTop} ↗</Link>
+      <Link href={`/${locale}`}>{content.footer.backTop} ↗</Link>
     </footer>
   );
 }

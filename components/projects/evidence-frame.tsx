@@ -1,90 +1,65 @@
-import Image from "next/image";
-import type { Locale } from "@/content/portfolio";
-import type { PublicEvidenceAsset } from "@/content/project-evidence";
+import type { PublicImage } from "@/lib/cms/view";
 
+/**
+ * A project's representative image in its case study. Conceptual illustrations are code-drawn
+ * plates and always say so; raster media comes from same-origin published variants (never through
+ * the image optimiser, whose cache would outlive an unpublished release).
+ */
 export function EvidenceFrame({
-  evidence,
-  locale,
+  id,
+  image,
 }: {
-  evidence: PublicEvidenceAsset;
-  locale: Locale;
+  id: string;
+  image: PublicImage;
 }) {
-  const { copy, media } = evidence;
-  const captionId = `${evidence.id}-caption`;
-
+  const captionId = `${id}-caption`;
   return (
     <figure
-      className={`evidence-frame evidence-frame--${media.kind}`}
-      data-evidence-id={evidence.id}
-      data-evidence-classification={evidence.classification}
-      data-publication-state={evidence.publication}
+      className={`evidence-frame evidence-frame--${image.kind === "illustration" ? "illustration" : "image"}`}
+      data-evidence-id={id}
+      data-evidence-classification={
+        image.conceptual
+          ? "conceptual-editorial-illustration"
+          : "real-project-media"
+      }
+      data-publication-state={image.conceptual ? "conceptual" : "approved"}
       aria-describedby={captionId}
     >
-      {media.kind === "illustration" ? (
-        <div className="evidence-frame__plate" role="img" aria-label={copy.alt}>
-          <span>{copy.label}</span>
-          <strong>{copy.title}</strong>
+      {image.kind === "illustration" ? (
+        <div
+          className="evidence-frame__plate"
+          role="img"
+          aria-label={image.alt}
+        >
+          <span>{image.label}</span>
+          <strong>{image.title}</strong>
           <i />
           <small>MM / EVIDENCE 01</small>
         </div>
-      ) : null}
-
-      {media.kind === "image" ? (
+      ) : (
         <div className="evidence-frame__media">
-          <Image
-            src={media.src}
-            width={media.width}
-            height={media.height}
-            alt={copy.alt}
+          {/* eslint-disable-next-line @next/next/no-img-element -- published variants, no optimiser cache */}
+          <img
+            src={image.variants[image.variants.length - 1].url}
+            srcSet={image.variants
+              .map((v) => `${v.url} ${v.width}w`)
+              .join(", ")}
             sizes="(max-width: 700px) 100vw, (max-width: 1200px) 70vw, 55vw"
-            priority={media.priority}
+            width={image.width}
+            height={image.height}
+            alt={image.alt}
+            loading="lazy"
+            decoding="async"
           />
         </div>
-      ) : null}
-
-      {media.kind === "video" ? (
-        <div className="evidence-frame__media">
-          <video
-            controls
-            playsInline
-            preload="metadata"
-            poster={media.poster}
-            width={media.width}
-            height={media.height}
-            aria-label={copy.alt}
-          >
-            {media.sources.map((source) => (
-              <source key={source.src} src={source.src} type={source.type} />
-            ))}
-            {media.captions?.[locale] ? (
-              <track
-                default
-                kind="captions"
-                src={media.captions[locale]}
-                srcLang={locale}
-                label={locale === "en" ? "English" : "Tiếng Việt"}
-              />
-            ) : null}
-          </video>
-        </div>
-      ) : null}
-
+      )}
       <figcaption id={captionId}>
-        <span>{copy.label}</span>
+        <span>{image.label}</span>
         <div>
-          {copy.context ? <small>{copy.context}</small> : null}
-          <p>{copy.caption}</p>
+          {image.context ? <small>{image.context}</small> : null}
+          <p>{image.caption}</p>
         </div>
       </figcaption>
-
-      {copy.transcript ? (
-        <details className="evidence-frame__transcript">
-          <summary>
-            {locale === "en" ? "Read transcript" : "Đọc transcript"}
-          </summary>
-          <p>{copy.transcript}</p>
-        </details>
-      ) : null}
     </figure>
   );
 }

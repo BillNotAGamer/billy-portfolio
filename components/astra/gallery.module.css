@@ -1,0 +1,464 @@
+/* Phase 04: the Gallery Wing's words. The artwork's free area is gallery-wing.ts stageFor(). */
+
+/* ---- The index of bays, at the foot of the corridor. */
+.index ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 220px));
+  justify-content: end;
+  gap: 8px;
+}
+.index ul[data-count="1"] {
+  grid-template-columns: minmax(0, 260px);
+}
+.index ul[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 260px));
+}
+.index ul[data-count="3"] {
+  grid-template-columns: repeat(3, minmax(0, 250px));
+}
+.index ul button {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 11px 14px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: start;
+  text-align: left;
+  background: rgba(13, 10, 8, 0.62);
+  color: #f2e8d4;
+  border: 1px solid rgba(232, 221, 195, 0.3);
+  letter-spacing: 0.02em;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+.index ul button:hover,
+.index ul button:focus-visible,
+.index ul button[data-hover] {
+  border-color: #dd9f58;
+  background: rgba(34, 24, 14, 0.8);
+}
+.index button span:first-child {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  line-height: 1.9;
+  opacity: 0.8;
+}
+.index button span:last-child {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.22;
+}
+.index small {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  opacity: 0.78;
+}
+.index.index p.free {
+  font-size: 11px;
+  line-height: 1.5;
+  opacity: 0.8;
+  margin: 10px 0 0;
+  max-width: none;
+  text-align: right;
+}
+
+/* ---- Standing before a work. */
+.view {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #f3ead8;
+  animation: arrive 0.7s ease 0.25s backwards;
+}
+.view > * {
+  pointer-events: auto;
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 10px;
+  line-height: 1.5;
+  margin: 0 0 8px;
+  opacity: 0.85;
+}
+.view h2 {
+  font: clamp(24px, 2.1vw, 34px)/1.1 var(--font-serif);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+/* The name receives focus only so that reading starts there; it is not a control. */
+.view h2:focus-visible {
+  outline: none;
+}
+.caption {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 28px;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 44px;
+  align-items: end;
+  pointer-events: none;
+}
+.caption > :first-child {
+  padding-bottom: 62px; /* the controls */
+}
+.caption h2 {
+  font-size: clamp(21px, 1.75vw, 28px);
+}
+.caption p {
+  font-size: 12.5px;
+  line-height: 1.6;
+  margin: 0;
+}
+.caption .eyebrow {
+  font-size: 10px;
+  margin-bottom: 8px;
+}
+.caption .picture {
+  font-size: 11px;
+  line-height: 1.55;
+  opacity: 0.85;
+}
+.facts {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.facts div {
+  display: flex;
+  gap: 10px;
+}
+.facts dt {
+  flex: none;
+  opacity: 0.75;
+}
+.facts dd {
+  margin: 0;
+}
+.actions {
+  position: absolute;
+  left: 5%;
+  bottom: 26px;
+  display: flex;
+  gap: 10px;
+}
+.actions button {
+  background: #f0e5cf;
+  color: #1d2825;
+  border: 1px solid #f0e5cf;
+  padding: 13px 20px;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.actions button:last-child {
+  background: rgba(13, 10, 8, 0.6);
+  color: #f3ead8;
+  border-color: rgba(232, 221, 195, 0.5);
+}
+
+/* ---- Project details. */
+.panel {
+  font-size: 12.5px;
+  line-height: 1.62;
+  background: rgba(14, 11, 8, 0.86);
+  border-top: 1px solid rgba(221, 159, 88, 0.65);
+  padding: 18px 18px 30px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(232, 221, 195, 0.35) transparent;
+}
+.panel:focus-visible {
+  outline: 2px solid #dd9f58;
+  outline-offset: 3px;
+}
+.panel h2 {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+.panel :is(p, ul, dl) {
+  margin: 0 0 8px;
+}
+.panel ul {
+  padding-left: 15px;
+  list-style: disc;
+}
+.caption .facts {
+  margin-top: 6px;
+}
+.panel li + li {
+  margin-top: 3px;
+}
+.group {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font: 600 10px/1.5 var(--font-sans);
+  margin: 18px 0 6px;
+}
+.panel .group {
+  color: #e4b67b;
+}
+.right > .group:first-child {
+  margin-top: 0;
+}
+.panel dt {
+  font-weight: 600;
+}
+.panel dd {
+  margin: 0 0 8px;
+}
+.panel ul.stack,
+ul.stack.stack {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.stack li,
+.panel .stack li + li {
+  border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  padding: 2px 8px;
+  margin: 0;
+  font-size: 11.5px;
+}
+.panel a {
+  color: inherit;
+}
+.panel .case {
+  margin-top: 16px;
+}
+.panel .limits {
+  font-size: 11.5px;
+  opacity: 0.82;
+  border-left: 1px solid #a99b82;
+  padding-left: 10px;
+  margin-top: 14px;
+}
+/* Phase 06 (D50): the story's chapters (Context ... Evidence) and their named parts. */
+.part {
+  font: 500 9.5px/1.5 var(--font-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  margin: 12px 0 4px !important;
+}
+.group + .part {
+  margin-top: 0 !important;
+}
+.panel .group {
+  border-top: 1px solid rgba(221, 159, 88, 0.28);
+  padding-top: 12px;
+}
+.left > .group:first-of-type,
+.right > .group:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.panel .limits {
+  margin-top: 0;
+}
+.evidence em {
+  display: block;
+  font-size: 11px;
+  opacity: 0.75;
+  margin-top: 4px;
+}
+/* Panels open and close with the same quiet motion as the rest of the museum. */
+@media (prefers-reduced-motion: no-preference) {
+  .sheet .panel {
+    animation: panel-in var(--motion-panel, 420ms) var(--ease-settle, ease)
+      backwards;
+  }
+  .sheet .right {
+    animation-delay: 70ms;
+  }
+  .caption > * {
+    animation: panel-in var(--motion-panel, 420ms) var(--ease-settle, ease)
+      backwards;
+  }
+  .caption > :nth-child(2) {
+    animation-delay: 60ms;
+  }
+  .caption > :nth-child(3) {
+    animation-delay: 120ms;
+  }
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 8px));
+  }
+}
+.actions button {
+  transition:
+    background-color var(--motion-interface, 180ms) var(--ease-quiet, ease),
+    border-color var(--motion-interface, 180ms) var(--ease-quiet, ease),
+    color var(--motion-interface, 180ms) var(--ease-quiet, ease);
+}
+@media (hover: hover) {
+  .actions button:hover {
+    border-color: var(--accent-bronze, #c48d55);
+  }
+  .actions button:last-child:hover {
+    background: rgba(28, 20, 13, 0.85);
+  }
+}
+@media (min-width: 1100px) {
+  .left,
+  .right {
+    position: absolute;
+    top: 92px;
+    max-height: calc(100% - 92px - 88px);
+    /* More below: the text fades at the foot and scrolls inside its panel. */
+    mask-image: linear-gradient(#000 calc(100% - 26px), transparent);
+  }
+  .left {
+    left: 4.5%;
+    width: clamp(220px, 20.5vw, 320px);
+  }
+  .right {
+    right: calc(4% + 52px); /* clear of the chapter rail */
+    width: clamp(210px, 19.5vw, 310px);
+  }
+}
+@media (max-width: 1099px) {
+  .sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 44%;
+    bottom: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: rgba(14, 11, 8, 0.94);
+    border-top: 1px solid rgba(221, 159, 88, 0.65);
+    padding: 18px 22px 92px;
+  }
+  .panel {
+    background: none;
+    border: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .right > .group:first-child {
+    margin-top: 18px;
+  }
+  .view[data-mode="details"] .actions {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 12px 22px 16px;
+    background: #0e0b08;
+    border-top: 1px solid rgba(232, 221, 195, 0.2);
+  }
+}
+@media (min-width: 700px) and (max-width: 1099px) {
+  .sheet {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    padding: 20px 4.5% 92px;
+  }
+  .right > .group:first-child {
+    margin-top: 0;
+  }
+  .view[data-mode="details"] .actions {
+    padding: 12px 4.5% 16px;
+  }
+}
+@media (max-width: 799px) {
+  .index ul,
+  .index ul[data-count] {
+    grid-template-columns: 1fr;
+    justify-content: stretch;
+    gap: 6px;
+  }
+  .index ul[data-count="5"],
+  .index ul[data-count="6"],
+  .index ul[data-count="7"],
+  .index ul[data-count="8"] {
+    grid-template-columns: 1fr 1fr;
+  }
+  .index ul button {
+    padding: 9px 12px;
+  }
+  .index button span:last-child {
+    font-size: 14px;
+  }
+  .index
+    ul:is(
+      [data-count="5"],
+      [data-count="6"],
+      [data-count="7"],
+      [data-count="8"]
+    )
+    small {
+    display: none;
+  }
+  .index.index p.free {
+    text-align: left;
+    font-size: 10.5px;
+  }
+  .caption {
+    left: 22px;
+    right: 22px;
+    bottom: 88px;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .caption > :first-child {
+    padding-bottom: 0;
+  }
+  .caption p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .view h2 {
+    font-size: 24px;
+  }
+  .facts {
+    font-size: 11.5px;
+  }
+  .caption .picture {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    margin-top: 4px;
+  }
+  .actions {
+    left: 22px;
+    right: 22px;
+    bottom: 24px;
+  }
+  .actions button {
+    flex: 1;
+    padding: 13px 10px;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .view {
+    animation: none;
+  }
+}

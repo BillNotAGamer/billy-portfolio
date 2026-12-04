@@ -18,6 +18,9 @@ function collectBrowserErrors(page: Page) {
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("requestfailed", (request) => {
     const failure = request.failure();
+    // A request the browser cancels because the test navigates on (a speculative route prefetch,
+    // an image still downloading) is not a failure; every other network error still is.
+    if (failure?.errorText === "net::ERR_ABORTED") return;
     errors.push(`${request.method()} ${request.url()}: ${failure?.errorText}`);
   });
   return errors;
@@ -31,23 +34,14 @@ test("curated local showcase journey reaches every presentation scene", async ({
   await page.goto("/");
   await expect(page).toHaveURL(/\/en$/);
   await waitForFonts(page);
-  await expect(page.locator(".hero h1")).toContainText("Billy Tran");
-
-  await page.locator('.hero a[href="/en/work"]').click();
-  await expect(page).toHaveURL(/\/en\/work$/);
-  await expect(page.locator(".work-index__hero h1")).toBeVisible();
-
-  await page.locator('.site-header a[href="/en"]').first().click();
-  await page.getByRole("radio", { name: "System" }).check();
-  await page.getByRole("radio", { name: "Evidence" }).check();
-  await page.getByRole("radio", { name: "Experience" }).check();
-  await expect(page.locator(".proof-experience")).toHaveAttribute(
-    "data-mode",
-    "experience",
+  await expect(page.locator("[data-astra]")).toHaveAttribute(
+    "data-state",
+    "ready",
+    { timeout: 60000 },
   );
-
+  await page.getByRole("link", { name: /^Archive/ }).click();
   await page
-    .locator('.selected-work a[href="/en/work/freight-operations"]')
+    .locator('#collection a[href="/en/work/freight-operations"]')
     .click();
   await expect(page).toHaveURL(/\/en\/work\/freight-operations$/);
   await page.getByRole("radio", { name: "System" }).check();
@@ -81,24 +75,17 @@ test("curated local showcase journey reaches every presentation scene", async ({
     "4",
   );
 
+  await page.goto("/en#collection");
+  await expect(page.locator('#collection a[href^="mailto:"]')).toBeVisible();
   await page.goto("/en");
-  await page.locator('.desktop-nav a[href="#contact"]').click();
-  await expect(page).toHaveURL(/#contact$/);
-  await expect(page.locator(".contact-email")).toHaveAttribute(
-    "href",
-    /^mailto:/,
-  );
-  await expect(
-    page.locator('.contact-links a[href*="github.com"]'),
-  ).toBeVisible();
-  await expect(
-    page.locator('.contact-links a[href*="linkedin.com"]'),
-  ).toBeVisible();
-
-  await page.locator('.locale-switch a[lang="vi"]').click();
+  await page.getByRole("link", { name: "VI", exact: true }).click();
   await expect(page).toHaveURL(/\/vi$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "vi");
-  await expect(page.locator(".hero h1")).toContainText("Billy Tran");
+  await expect(page.locator("[data-astra]")).toHaveAttribute(
+    "data-state",
+    "ready",
+    { timeout: 60000 },
+  );
 
   expect(errors).toEqual([]);
 });

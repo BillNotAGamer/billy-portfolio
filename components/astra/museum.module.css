@@ -23,7 +23,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(14, 19, 17, 0.65), transparent 62%);
+  background: linear-gradient(90deg, rgba(13, 10, 8, 0.62), transparent 44%);
 }
 .header {
   position: absolute;
@@ -62,7 +62,7 @@
   left: 5%;
   top: 25%;
   width: min(460px, 38vw);
-  animation: enter 0.6s ease both;
+  transition: opacity 0.35s ease;
 }
 .eyebrow {
   text-transform: uppercase;
@@ -122,6 +122,123 @@
 .details small {
   font-size: 10px;
   opacity: 0.8;
+}
+/* Freight's exhibit label: one native disclosure (title + compact index; expands to the
+   approved cross-section, the highlights and the disclaimer). */
+.notes summary {
+  display: grid;
+  gap: 4px;
+  padding-right: 22px;
+  position: relative;
+  cursor: pointer;
+  list-style: none;
+}
+.notes summary::-webkit-details-marker {
+  display: none;
+}
+.notes summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 0;
+  font-size: 14px;
+  line-height: 1;
+}
+.notes[open] summary::after {
+  content: "\2212";
+}
+.journey .notes summary:focus-visible {
+  outline: 2px solid #dd9f58;
+  outline-offset: 3px;
+}
+.anatomy {
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+.index {
+  font-size: 11px;
+  line-height: 1.45;
+  opacity: 0.92;
+}
+.notes[open] .index {
+  display: none;
+}
+.notes[open] summary {
+  margin-bottom: 6px;
+}
+.notes small {
+  display: block;
+  margin-top: 4px;
+}
+.details:focus-visible {
+  outline: 3px solid #dd9f58;
+  outline-offset: 3px;
+}
+.layers {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.layers li {
+  display: grid;
+  grid-template-columns: 26px 92px 1fr;
+  align-items: baseline;
+  font-size: 11.5px;
+}
+.layers + ul {
+  margin: 0 0 6px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+/* An open exhibit's label grows upward from the bottom, clear of the chapter bar. */
+@media (min-width: 800px) {
+  .editorial.opened {
+    top: auto;
+    bottom: 84px;
+  }
+}
+/* On phones the open label is compact, so the sculpture keeps the upper frame. */
+@media (max-width: 799px) {
+  .editorial.opened {
+    bottom: 62px;
+  }
+  .editorial.opened h2 {
+    font-size: 26px;
+    margin: 8px 0 6px;
+  }
+  .editorial.opened p:not(.eyebrow) {
+    font-size: 10.5px;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .editorial.opened button {
+    margin-top: 10px;
+    padding: 11px 18px;
+  }
+  .editorial.opened .case {
+    margin-top: 8px;
+  }
+  .editorial.opened .eyebrow {
+    margin-bottom: 8px;
+  }
+  .details.label {
+    max-height: 34svh;
+    padding: 9px 12px;
+    margin-top: 8px;
+  }
+}
+.layers span {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  opacity: 0.7;
+}
+.layers strong {
+  font-weight: 500;
 }
 .bottom {
   position: absolute;
@@ -230,7 +347,7 @@
     font-size: 11px;
   }
   .shade {
-    background: linear-gradient(0deg, rgba(10, 19, 17, 0.94), transparent 75%);
+    background: linear-gradient(0deg, rgba(13, 10, 8, 0.94), transparent 72%);
   }
   .editorial {
     left: 24px;
@@ -287,7 +404,7 @@
 }
 
 .journey[data-state="ready"] {
-  height: 850svh;
+  height: 1500svh; /* museum.json journey.scroll + 100 */
 }
 .header nav a {
   background: rgba(16, 25, 21, 0.82);
@@ -303,12 +420,19 @@
   }
   .journey[data-state="ready"][data-beat="0"] .shade {
     background:
-      linear-gradient(0deg, rgba(24, 18, 12, 0.5), transparent 13%),
-      linear-gradient(
-        90deg,
-        rgba(247, 234, 214, 0.66),
-        rgba(247, 234, 214, 0.3) 28%,
-        transparent 50%
+      linear-gradient(0deg, rgba(24, 18, 12, 0.42), transparent 12%),
+      /* Phase 02: a soft band behind the title block only, so the monolith and wall stay legible. */
+        radial-gradient(
+          ellipse 20% 11% at 12% 6%,
+          rgba(247, 234, 214, 0.62),
+          rgba(247, 234, 214, 0.25) 60%,
+          transparent 100%
+        ),
+      radial-gradient(
+        ellipse 34% 46% at 17% 47%,
+        rgba(247, 234, 214, 0.55),
+        rgba(247, 234, 214, 0.22) 55%,
+        transparent 100%
       );
   }
   .journey[data-state="ready"][data-beat="0"] .editorial button {
@@ -322,8 +446,8 @@
   .journey[data-state="ready"][data-beat="0"] .shade {
     background: linear-gradient(
       0deg,
-      rgba(10, 19, 17, 0.94),
-      rgba(10, 19, 17, 0.72) 26%,
+      rgba(13, 10, 8, 0.94),
+      rgba(13, 10, 8, 0.7) 26%,
       transparent 50%
     );
   }
@@ -358,4 +482,933 @@
 }
 .skip:focus {
   transform: none;
+}
+
+/* ---- Phase 01: the Grand Hall index, placeholder notes and The Maker. */
+.exhibits {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 0;
+  display: grid;
+  gap: 8px;
+}
+.editorial .exhibits button {
+  margin: 0;
+  width: 100%;
+  max-width: 360px;
+  justify-content: flex-start;
+  gap: 14px;
+  background: rgba(16, 22, 19, 0.72);
+  color: #f2e8d4;
+  border: 1px solid rgba(232, 221, 195, 0.35);
+  text-align: left;
+  letter-spacing: 0.03em;
+  font-size: 12px;
+}
+.exhibits span {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  opacity: 0.8;
+}
+.note {
+  display: block;
+  margin-top: 18px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  opacity: 0.72;
+  max-width: 340px;
+  line-height: 1.5;
+}
+.journey[data-beat="7"] .shade {
+  background:
+    linear-gradient(90deg, rgba(6, 5, 4, 0.82), transparent 30%),
+    linear-gradient(270deg, rgba(6, 5, 4, 0.82), transparent 30%);
+}
+.editorial.makerPanel {
+  left: 4.5%;
+  right: 4.5%;
+  top: 19%;
+  width: auto;
+}
+.maker {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+}
+.maker section {
+  width: min(330px, 27vw);
+}
+.maker section:last-of-type {
+  text-align: right;
+  margin-right: 62px; /* clear of the chapter rail */
+}
+.maker section:last-of-type :is(p, ol) {
+  margin-left: auto;
+}
+.editorial .maker h2 {
+  font-size: clamp(34px, 3.4vw, 54px);
+  margin: 6px 0 4px;
+}
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 9.5px !important;
+  margin: 22px 0 6px;
+  opacity: 0.78;
+}
+.maker section > .kicker:first-child {
+  margin-top: 0;
+}
+.role {
+  font-style: italic;
+  font-family: var(--font-serif);
+  font-size: 16px !important;
+  margin: 0 0 10px;
+}
+.lead {
+  font-family: var(--font-serif);
+  font-size: 19px !important;
+  line-height: 1.35 !important;
+}
+.principles {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.maker .contact {
+  margin-top: 14px;
+}
+.links {
+  display: flex;
+  gap: 18px;
+  justify-content: flex-end;
+  font-size: 11px;
+}
+.links a {
+  color: inherit;
+}
+.maker > .note {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(74svh - 19svh);
+  text-align: center;
+  margin: 0;
+}
+@media (max-width: 799px) {
+  .editorial.makerPanel {
+    left: 20px;
+    right: 20px;
+    top: auto;
+    bottom: 64px;
+    max-width: none;
+  }
+  .journey[data-beat="7"] .shade {
+    background: linear-gradient(
+      0deg,
+      rgba(6, 5, 4, 0.95),
+      rgba(6, 5, 4, 0.8) 45%,
+      transparent 70%
+    );
+  }
+  .maker {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .maker section,
+  .maker section:last-of-type {
+    width: auto;
+    text-align: left;
+    margin-right: 0;
+  }
+  .maker section:last-of-type :is(p, ol) {
+    margin-left: 0;
+  }
+  .maker .more {
+    display: none;
+  }
+  .editorial .maker h2 {
+    font-size: 30px;
+  }
+  .lead {
+    font-size: 15px !important;
+  }
+  .kicker {
+    margin: 10px 0 4px;
+  }
+  .links {
+    justify-content: flex-start;
+  }
+  .maker > .note {
+    position: static;
+    transform: none;
+    text-align: left;
+  }
+  .exhibits {
+    margin-top: 12px;
+    gap: 6px;
+  }
+  .editorial .exhibits button {
+    padding: 11px 14px;
+  }
+}
+
+/* ---- Phase 02 closure: the architecture keeps the frame. */
+@media (prefers-reduced-motion: no-preference) {
+  .journey[data-state="ready"][data-transit] .editorial:not(:focus-within) {
+    opacity: 0;
+  }
+}
+/* The hall is presented whole: its index lies along the foot of the frame, clear of A, B and C. */
+@media (min-width: 800px) {
+  .journey[data-beat="2"] .shade {
+    background: linear-gradient(
+      0deg,
+      rgba(11, 8, 6, 0.8),
+      rgba(11, 8, 6, 0.4) 17%,
+      transparent 32%
+    );
+  }
+  .journey[data-beat="2"] .editorial {
+    left: 5%;
+    right: 5%;
+    top: auto;
+    bottom: 76px;
+    width: auto;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 56px;
+    align-items: end;
+  }
+  .journey[data-beat="2"] .eyebrow {
+    grid-column: 1 / -1;
+    margin-bottom: 10px;
+  }
+  .journey[data-beat="2"] .editorial h2 {
+    font-size: clamp(26px, 2.2vw, 36px);
+    margin: 0 0 6px;
+  }
+  .journey[data-beat="2"] .editorial p:not(.eyebrow) {
+    grid-column: 1;
+    margin: 0;
+  }
+  .journey[data-beat="2"] .exhibits {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    grid-auto-flow: column;
+    justify-content: end;
+    margin: 0;
+    gap: 10px;
+  }
+  .journey[data-beat="2"] .exhibits button {
+    width: auto;
+    max-width: 260px;
+    padding: 13px 18px;
+    background: rgba(13, 10, 8, 0.62);
+  }
+}
+/* Words over the bright glazing need a wider veil; the exhibit stays clear on the right. */
+@media (min-width: 800px) {
+  .journey:is([data-beat="3"], [data-beat="4"], [data-beat="5"]) .shade {
+    background: linear-gradient(
+      90deg,
+      rgba(13, 10, 8, 0.78),
+      rgba(13, 10, 8, 0.58) 28%,
+      rgba(13, 10, 8, 0.2) 46%,
+      transparent 60%
+    );
+  }
+}
+@media (max-width: 799px) {
+  .shade {
+    background:
+      linear-gradient(180deg, rgba(13, 10, 8, 0.55), transparent 13%),
+      linear-gradient(0deg, rgba(13, 10, 8, 0.94), transparent 72%);
+  }
+  .journey[data-state="ready"][data-beat="0"] .shade {
+    background:
+      linear-gradient(180deg, rgba(13, 10, 8, 0.5), transparent 13%),
+      linear-gradient(
+        0deg,
+        rgba(13, 10, 8, 0.94),
+        rgba(13, 10, 8, 0.7) 26%,
+        transparent 50%
+      );
+  }
+  .journey:is([data-beat="3"], [data-beat="4"], [data-beat="5"]) .shade {
+    background:
+      linear-gradient(180deg, rgba(13, 10, 8, 0.55), transparent 13%),
+      linear-gradient(
+        0deg,
+        rgba(13, 10, 8, 0.95),
+        rgba(13, 10, 8, 0.78) 46%,
+        rgba(13, 10, 8, 0.5) 56%,
+        transparent 70%
+      );
+  }
+  .journey[data-beat="7"] .shade {
+    background: linear-gradient(
+      0deg,
+      rgba(6, 5, 4, 0.95),
+      rgba(6, 5, 4, 0.8) 45%,
+      transparent 70%
+    );
+  }
+}
+
+/* ---- Phase 03: the Signature Collection. */
+.editorial .exhibits .workName {
+  display: grid;
+  gap: 3px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  letter-spacing: 0;
+  line-height: 1.2;
+  opacity: 1;
+}
+.workName small {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  opacity: 0.78;
+}
+.editorial h2.work {
+  margin-bottom: 14px;
+}
+.editorial p.project {
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  margin: 0 0 16px;
+  max-width: 420px;
+}
+.project span {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 9.5px;
+  opacity: 0.75;
+  margin-right: 10px;
+}
+.editorial .details p.connection {
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  max-width: none;
+}
+.editorial .details .connection + .anatomy {
+  margin: 0 0 4px;
+}
+.archive article .workLine {
+  margin: 14px 0;
+  border-left: 1px solid #a99b82;
+  padding-left: 14px;
+}
+@media (max-width: 799px) {
+  .editorial .exhibits .workName {
+    font-size: 15px;
+  }
+  .editorial h2.work {
+    margin: 12px 0 8px;
+  }
+  .editorial p.project {
+    margin-bottom: 8px;
+    font-size: 11px;
+  }
+  .editorial.opened p.project {
+    margin-bottom: 4px;
+  }
+  .editorial .details p.connection {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+}
+/* Open notes are compact and scroll inside themselves, clear of the header and the title. */
+@media (min-width: 800px) {
+  .editorial.opened .eyebrow {
+    margin-bottom: 8px;
+  }
+  .editorial.opened h2 {
+    font-size: clamp(28px, 2.6vw, 38px);
+    margin: 0 0 8px;
+  }
+  .editorial.opened p.project {
+    margin-bottom: 8px;
+  }
+  .editorial.opened p:not(.eyebrow) {
+    line-height: 1.6;
+  }
+  .editorial.opened > p {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+  .editorial.opened button {
+    margin-top: 12px;
+    padding: 11px 18px;
+  }
+  .editorial.opened .details {
+    max-height: calc(100svh - 470px);
+    min-height: 120px;
+    overflow: auto;
+  }
+  .editorial.opened .case {
+    margin-top: 12px;
+  }
+  .editorial.opened .note {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 799px) {
+  .editorial.opened .details.label {
+    max-height: 27svh;
+  }
+  .editorial.opened .note {
+    display: none;
+  }
+}
+
+/* ---- Phase 04: the Gallery Wing. Its words lie along the foot of the frame; the walls stay free
+   for the pointer. */
+.editorial[hidden] {
+  display: none;
+}
+.journey[data-beat="6"] .editorial {
+  pointer-events: none;
+}
+.journey[data-beat="6"] .editorial :is(a, button) {
+  pointer-events: auto;
+}
+.journey[data-beat="6"] .editorial :is(h2, .eyebrow + h2 + p, .case) {
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s;
+}
+.journey[data-walking] .editorial :is(h2, h2 + p, .case) {
+  opacity: 0;
+  visibility: hidden;
+}
+@media (min-width: 800px) {
+  .journey[data-beat="6"] .shade {
+    background:
+      linear-gradient(180deg, rgba(11, 8, 6, 0.5), transparent 13%),
+      linear-gradient(
+        0deg,
+        rgba(11, 8, 6, 0.82),
+        rgba(11, 8, 6, 0.42) 16%,
+        transparent 30%
+      );
+  }
+  .journey[data-beat="6"] .editorial {
+    left: 5%;
+    right: 5%;
+    top: auto;
+    bottom: 76px;
+    width: auto;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 56px;
+    align-items: end;
+  }
+  .journey[data-beat="6"] .editorial[hidden] {
+    display: none;
+  }
+  .journey[data-beat="6"] .eyebrow {
+    grid-column: 1 / -1;
+    margin-bottom: 10px;
+  }
+  .journey[data-beat="6"] .editorial h2 {
+    font-size: clamp(26px, 2.2vw, 36px);
+    max-width: 320px;
+    margin: 0 0 6px;
+  }
+  .journey[data-beat="6"] .editorial h2 + p {
+    grid-column: 1;
+    margin: 0;
+    max-width: 300px;
+    text-wrap: balance;
+  }
+  .journey[data-beat="6"] .editorial .case {
+    grid-column: 1;
+    margin-top: 12px;
+  }
+  .journey[data-beat="6"] .editorial h2 + p + * {
+    grid-column: 2;
+    grid-row: 2 / span 3;
+    margin: 0;
+    max-width: none;
+  }
+}
+@media (max-width: 799px) {
+  .journey[data-beat="6"] .editorial {
+    right: 24px;
+    max-width: none;
+    bottom: 62px;
+  }
+  .journey[data-beat="6"] .editorial h2 {
+    font-size: 28px;
+    margin: 0 0 6px;
+  }
+  .journey[data-beat="6"] .editorial h2 + p {
+    margin: 0 0 12px;
+  }
+  .journey[data-beat="6"] .editorial .case {
+    margin-top: 10px;
+  }
+}
+/* Standing before a work: the frame belongs to it. */
+.journey[data-stand] .bottom {
+  display: none;
+}
+.journey[data-stand] .shade {
+  background:
+    linear-gradient(180deg, rgba(11, 8, 6, 0.5), transparent 12%),
+    linear-gradient(
+      0deg,
+      rgba(11, 8, 6, 0.92),
+      rgba(11, 8, 6, 0.72) 14%,
+      transparent 34%
+    );
+}
+/* Under 1100 px the details rise from the foot of the frame; the rail moves clear of them. */
+@media (max-width: 1099px) {
+  .journey[data-stand="details"] .chapters {
+    top: 84px;
+    left: 4.5%;
+    right: auto;
+    flex-direction: row;
+  }
+}
+.journey[data-stand="details"] .shade {
+  background: rgba(11, 8, 6, 0.12);
+}
+@media (max-width: 799px) {
+  .journey[data-stand] .shade {
+    background:
+      linear-gradient(180deg, rgba(11, 8, 6, 0.6), transparent 16%),
+      linear-gradient(
+        0deg,
+        rgba(11, 8, 6, 0.96),
+        rgba(11, 8, 6, 0.86) 40%,
+        transparent 58%
+      );
+  }
+  .journey[data-stand] .chapters,
+  .journey[data-stand="details"] .chapters {
+    top: 66px;
+    left: 22px;
+    right: auto;
+    flex-direction: row;
+  }
+}
+.record {
+  margin: 0 0 14px;
+  font-size: 13px;
+}
+.record summary {
+  cursor: pointer;
+  padding: 6px 0;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+.record h4 {
+  margin: 14px 0 4px;
+}
+.record :is(ul, dl) {
+  margin: 0 0 8px;
+  padding-left: 16px;
+}
+.record ul {
+  list-style: disc;
+}
+.record dt {
+  font-weight: 600;
+}
+.record dd {
+  margin: 0 0 6px;
+}
+
+/* ---- Phase 06: Quiet Luxury editorial (D48) and the directed journey (D47). */
+
+/* Nothing of the museum's interface shows before the composition has revealed it. */
+@media (scripting: enabled) {
+  .journey[data-veil="awakening"] :is(.header, .editorial, .chapters, .bottom) {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journey:not([data-veil="awakening"]) :is(.header, .chapters, .bottom) {
+    animation: settle 0.9s 0.15s var(--ease-settle) backwards;
+  }
+  .journey:not([data-veil="awakening"]) .chapters {
+    animation-delay: 0.35s;
+  }
+  .journey:not([data-veil="awakening"]) .bottom {
+    animation-delay: 0.5s;
+  }
+  /* Words wait for the camera: between compositions they step back; as it eases into one they
+     settle in order — chapter label, title, description, actions. Transitions only, so nothing
+     moves again while the visitor stays (the Gallery Wing's index never moves). */
+  .journey[data-state="ready"]:not([data-beat="6"]) .editorial > * {
+    transition:
+      opacity 0.75s var(--ease-settle),
+      transform 0.75s var(--ease-settle);
+    transition-delay: calc(var(--i, 0) * var(--stagger) + 40ms);
+  }
+  .journey[data-state="ready"]:not([data-arrived]):not([data-beat="6"])
+    .editorial:not(:focus-within)
+    > * {
+    opacity: 0;
+    transform: translateY(var(--rise));
+    pointer-events: none;
+    transition-duration: 0.25s;
+    transition-delay: 0s;
+  }
+}
+.editorial > :nth-child(2) {
+  --i: 1;
+}
+.editorial > :nth-child(3) {
+  --i: 2;
+}
+.editorial > :nth-child(4) {
+  --i: 3;
+}
+.editorial > :nth-child(5) {
+  --i: 4;
+}
+.editorial > :nth-child(n + 6) {
+  --i: 5;
+}
+.maker > section:last-child {
+  --i: 2;
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise));
+  }
+}
+
+/* A distant chapter is reached through a brief dip to dark. */
+.dip {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #0b0907;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s var(--ease-quiet);
+}
+.journey[data-dip="out"] .dip {
+  opacity: 1;
+  transition: opacity 0.32s var(--ease-quiet);
+}
+
+/* Interaction feedback: restrained, bronze and ivory, the same on every control. */
+.editorial button,
+.contact,
+.header nav a,
+.chapters button,
+.retry {
+  transition:
+    background-color var(--motion-interface) var(--ease-quiet),
+    color var(--motion-interface) var(--ease-quiet),
+    border-color var(--motion-interface) var(--ease-quiet),
+    transform var(--motion-interface) var(--ease-quiet);
+}
+.editorial button > span,
+.contact {
+  transition: transform var(--motion-interface) var(--ease-quiet);
+}
+@media (hover: hover) {
+  .editorial button:hover > span:last-child {
+    transform: translate(2px, -2px);
+  }
+  .editorial button:not(.exhibits button):hover,
+  .contact:hover {
+    background: var(--accent-ivory);
+    color: #1c1915;
+  }
+  .editorial .exhibits button:hover {
+    border-color: var(--accent-bronze);
+    background: rgba(28, 20, 13, 0.82);
+  }
+  .header nav a:hover {
+    background: rgba(28, 20, 13, 0.92);
+    color: var(--accent-bronze-light);
+  }
+  .chapters button:not([aria-current]):hover {
+    border-color: var(--accent-bronze);
+    background: rgba(28, 20, 13, 0.82);
+  }
+}
+.editorial button:active,
+.chapters button:active {
+  transform: translateY(1px);
+}
+
+/* Chapter directory: each stop names itself on hover or focus; the current chapter is named in the
+   footer line, which is the touch equivalent. */
+.chapters button {
+  position: relative;
+}
+.railName {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translate(6px, -50%);
+  white-space: nowrap;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  background: rgba(13, 10, 8, 0.78);
+  color: var(--accent-ivory);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--motion-interface) var(--ease-quiet),
+    transform var(--motion-interface) var(--ease-quiet);
+}
+@media (hover: hover) {
+  .chapters button:hover .railName {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+.chapters button:focus-visible .railName {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+@media (max-width: 1099px) {
+  .journey[data-stand] .railName {
+    display: none;
+  }
+}
+.chapterName {
+  opacity: 0.8;
+}
+.retry {
+  margin-left: 14px;
+  font: inherit;
+  letter-spacing: 0.08em;
+  color: inherit;
+  background: rgba(13, 10, 8, 0.6);
+  border: 1px solid rgba(239, 228, 207, 0.5);
+  padding: 7px 11px;
+  cursor: pointer;
+}
+.retry:hover {
+  border-color: var(--accent-bronze);
+}
+.retry:focus-visible {
+  outline: 3px solid #dd9f58;
+  outline-offset: 3px;
+}
+
+/* The Light Court: identity, tagline, hero, and the two ways forward. */
+.identity {
+  margin: 18px 0 0;
+  font-size: 10.5px !important;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.5 !important;
+}
+.journey[data-beat="0"] .editorial h2 {
+  margin-top: 10px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 26px;
+  margin-top: 25px;
+}
+.editorial .actions button {
+  margin-top: 0;
+}
+.quiet {
+  color: inherit;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  text-decoration-color: var(--accent-bronze);
+  padding: 12px 0;
+  transition: text-underline-offset var(--motion-interface) var(--ease-quiet);
+}
+.quiet:hover {
+  text-underline-offset: 0.5em;
+}
+.quiet:focus-visible {
+  outline: 3px solid #dd9f58;
+  outline-offset: 4px;
+}
+
+/* The Maker: statement, the six disciplines by name (their lines are in the archive below). */
+.statement {
+  font-family: var(--font-serif);
+  font-size: 17px !important;
+  line-height: 1.38 !important;
+  margin: 4px 0 10px;
+}
+.disciplines {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+  display: grid;
+  gap: 3px;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+}
+.disciplines li::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 1px;
+  margin: 0 10px 3px 0;
+  background: var(--accent-bronze);
+}
+
+/* The Maker in the readable archive, available without WebGL. */
+.about {
+  margin: 80px 0 40px;
+  padding-top: 40px;
+  border-top: 1px solid #a99b82;
+  max-width: 1100px;
+}
+.about > p:not(.eyebrow) {
+  max-width: 680px;
+}
+.aboutRole {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 19px;
+  margin: 0 0 18px;
+}
+.aboutLead {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  line-height: 1.35;
+}
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 56px;
+  margin-top: 36px;
+}
+.about h3 {
+  font: 11px var(--font-sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+}
+.aboutGrid > div > h3 ~ h3 {
+  margin-top: 30px;
+}
+.aboutCapabilities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 28px;
+  margin: 0;
+}
+.aboutCapabilities dt {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  margin-bottom: 4px;
+}
+.aboutCapabilities dd {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.aboutPrinciples {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.aboutLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+@media (max-width: 799px) {
+  .aboutGrid,
+  .aboutCapabilities {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .aboutLead {
+    font-size: 19px;
+  }
+  .actions {
+    gap: 6px 20px;
+    margin-top: 16px;
+  }
+  .identity {
+    margin-top: 10px;
+    font-size: 9.5px !important;
+  }
+  .journey[data-beat="0"] .editorial h2 {
+    margin-top: 6px;
+  }
+  .statement {
+    font-size: 15px !important;
+  }
+  .chapterName {
+    display: none;
+  }
+}
+
+/* Bilingual hierarchy: Vietnamese stacks diacritics above and below, so its display lines need
+   more room and less negative tracking than English. */
+.journey:lang(vi) .editorial h2,
+.archive:lang(vi) h2,
+.archive:lang(vi) h3 {
+  line-height: 1.16;
+  letter-spacing: -0.018em;
+}
+.journey:lang(vi) .eyebrow,
+.archive:lang(vi) .eyebrow,
+.journey:lang(vi) .identity {
+  letter-spacing: 0.14em;
+}
+.journey:lang(vi) .editorial p:not(.eyebrow) {
+  line-height: 1.85;
+}
+
+/* While a lost context is restored the journey keeps its length, so the visitor keeps their place. */
+.journey[data-restoring] {
+  height: 1500svh; /* museum.json journey.scroll + 100 */
+}
+
+/* Phase 06 brand copy: the Threshold carries the three-part positioning, one sentence per line. */
+@media (min-width: 800px) {
+  .journey[data-beat="1"] .editorial h2 {
+    font-size: clamp(30px, 3vw, 46px);
+    line-height: 1.12;
+    max-width: 520px;
+  }
+}
+@media (max-width: 799px) {
+  .journey[data-beat="1"] .editorial h2 {
+    font-size: 30px;
+    line-height: 1.14;
+  }
+  /* The court's taller title block (identity line, two actions) keeps its dark ground. */
+  .journey[data-state="ready"][data-beat="0"] .shade {
+    background:
+      linear-gradient(180deg, rgba(13, 10, 8, 0.5), transparent 13%),
+      linear-gradient(
+        0deg,
+        rgba(13, 10, 8, 0.94),
+        rgba(13, 10, 8, 0.74) 32%,
+        rgba(13, 10, 8, 0.36) 50%,
+        transparent 64%
+      );
+  }
 }

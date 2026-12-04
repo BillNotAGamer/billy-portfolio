@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "note": "BILLY Phase 01 architectural reconstruction. Shared by author_museum.py (Blender authoring + bake) and components/astra/scene.ts (runtime). Three Y-up metres; the entrance mouth is at z=0 and the journey runs toward -z. Dimensions are preliminary (DESIGN_DECISIONS.md section C).",
+  "sun": {
+    "direction": [-0.655, 0.435, 0.618],
+    "color": [1.0, 0.735, 0.53],
+    "strength": 6.4
+  },
+  "sky": {
+    "zenith": [0.2, 0.28, 0.46],
+    "mid": [0.62, 0.6, 0.62],
+    "horizon": [1.1, 0.8, 0.54],
+    "ground": [0.34, 0.28, 0.21],
+    "ambient": [0.62, 0.53, 0.48],
+    "strength": 1.0
+  },
+  "skyMap": {
+    "file": "tex/sky.webp",
+    "range": 3.0,
+    "strength": 1.0
+  },
+  "lightmap": {
+    "exterior": {
+      "file": "museum-exterior.jpg",
+      "range": 4.0
+    },
+    "interior": {
+      "file": "museum-interior.jpg",
+      "range": 8.0
+    },
+    "collection": {
+      "file": "museum-collection.jpg",
+      "range": 8.0,
+      "size": 1024
+    },
+    "encoding": "srgb"
+  },
+  "plan": {
+    "court": {
+      "x": [-12, 24],
+      "z": [0, 62]
+    },
+    "bridge": {
+      "x": [-9.5, 10.0],
+      "y": [5.2, 9.6],
+      "z": [-3.2, 0.8]
+    },
+    "threshold": {
+      "x": [-5, 5],
+      "z": [1, -20],
+      "height": 5.2
+    },
+    "hall": {
+      "x": [-15, 15],
+      "z": [-20, -60],
+      "height": 11.5
+    },
+    "exhibits": [
+      {
+        "id": "a",
+        "work": "The Stratified Order",
+        "center": [-7.5, -36],
+        "radius": 2.75,
+        "lights": [
+          { "name": "hall_a", "pos": [-9.5, 11.1, -32.0], "target": [-7.5, 2.6, -36], "angle": 30, "power": 900 },
+          { "name": "hall_a_fill", "pos": [6.4, 10.8, -31.0], "target": [-7.2, 2.8, -36], "angle": 18, "power": 900 }
+        ]
+      },
+      {
+        "id": "b",
+        "work": "The Art of Welcome",
+        "center": [8.5, -42],
+        "radius": 2.85,
+        "lights": [
+          { "name": "hall_b", "pos": [6.4, 10.8, -35.0], "target": [8.5, 1.8, -42], "angle": 28, "power": 1700 },
+          { "name": "hall_b_rim", "pos": [6.4, 10.8, -47.0], "target": [8.6, 2.4, -42], "angle": 34, "power": 700 },
+          { "name": "hall_b_heart", "pos": [8.5, 0.5, -41.9], "target": [9.4, 2.4, -43.2], "angle": 140, "power": 34 }
+        ]
+      },
+      {
+        "id": "c",
+        "work": "The Passage of Clarity",
+        "center": [-1.4, -51.0],
+        "radius": 3.1,
+        "lights": [
+          { "name": "hall_c", "pos": [6.4, 10.8, -43.0], "target": [-1.2, 2.6, -51.0], "angle": 24, "power": 1500 },
+          { "name": "hall_c_left", "pos": [-9.5, 11.1, -43.0], "target": [-1.6, 2.6, -51.0], "angle": 22, "power": 1300 }
+        ]
+      }
+    ],
+    "gallery": {
+      "x": [2, 16],
+      "z": [-66, -106],
+      "height": 8.0,
+      "bays": [-73, -82, -91, -100]
+    },
+    "maker": {
+      "x": [1, 17],
+      "z": [-109, -125],
+      "height": 8.0,
+      "portrait": {
+        "center": [9, 3.7, -124.84],
+        "size": [2.0, 2.9]
+      },
+      "spots": [
+        [3.8, 7.6, -119.6],
+        [6.4, 7.6, -119.6],
+        [9.0, 7.6, -119.6],
+        [11.6, 7.6, -119.6],
+        [14.2, 7.6, -119.6]
+      ]
+    }
+  },
+  "journey": {
+    "interpolation": "per-interval smoothstep",
+    "scroll": 1400,
+    "keys": [
+      {
+        "p": 0.0,
+        "pos": [-1.2, 1.7, 45.0],
+        "look": [-1.2, 1.7, 0.0],
+        "shift": 0.0,
+        "fov": 40.6,
+        "rise": 0.21
+      },
+      {
+        "p": 0.0464,
+        "pos": [-3.0, 1.7, 33.5],
+        "look": [-0.9, 1.7, 0.0],
+        "shift": 0.0,
+        "fov": 40.6,
+        "rise": 0.143
+      },
+      {
+        "p": 0.0929,
+        "pos": [-1.1, 1.68, 15.0],
+        "look": [0.2, 1.68, -20.0],
+        "shift": 0.0,
+        "fov": 41,
+        "rise": 0.225
+      },
+      {
+        "p": 0.1536,
+        "pos": [0.2, 1.7, -4.0],
+        "look": [0.2, 1.7, -40.0],
+        "shift": 0.0,
+        "fov": 44,
+        "rise": 0.06
+      },
+      {
+        "p": 0.2143,
+        "pos": [0.3, 1.72, -16.6],
+        "look": [0.3, 1.72, -50.0],
+        "shift": 0.085,
+        "fov": 46,
+        "rise": 0.125
+      },
+      {
+        "p": 0.2857,
+        "pos": [-0.2, 1.7, -26.0],
+        "look": [-7.4, 3.4, -36.4],
+        "shift": 0.14,
+        "fov": 48,
+        "rise": 0.0
+      },
+      {
+        "p": 0.3571,
+        "pos": [2.4, 1.7, -33.6],
+        "look": [8.6, 2.3, -42.2],
+        "shift": 0.14,
+        "fov": 48,
+        "rise": 0.0
+      },
+      {
+        "p": 0.4286,
+        "pos": [1.9, 1.7, -39.6],
+        "look": [-1.2, 3.1, -51.0],
+        "shift": 0.14,
+        "fov": 48,
+        "rise": 0.0
+      },
+      {
+        "p": 0.4857,
+        "pos": [9.0, 1.7, -52.4],
+        "look": [9.0, 2.4, -72.0],
+        "shift": 0.04,
+        "fov": 50,
+        "rise": 0.0
+      },
+      {
+        "p": 0.55,
+        "pos": [9.0, 1.7, -62.5],
+        "look": [9.0, 1.7, -125.0],
+        "shift": 0.0,
+        "fov": 54,
+        "rise": 0.06
+      },
+      {
+        "p": 0.9214,
+        "pos": [9.0, 1.7, -101.0],
+        "look": [9.0, 1.7, -125.0],
+        "shift": 0.0,
+        "fov": 46,
+        "rise": 0.08
+      },
+      {
+        "p": 1.0,
+        "pos": [9.0, 1.7, -109.6],
+        "look": [9.0, 3.9, -125.0],
+        "shift": 0.0,
+        "fov": 46,
+        "rise": 0.0
+      }
+    ],
+    "portrait": {
+      "maxWidth": 800,
+      "note": "Narrow viewports override any key field listed here (by key index); unlisted fields use the desktop key.",
+      "keys": {
+        "0": {
+          "pos": [0.4, 1.7, 45.0],
+          "look": [0.4, 1.7, 0.0],
+          "fov": 52,
+          "rise": -0.02
+        },
+        "1": {
+          "pos": [-1.2, 1.7, 33.0],
+          "look": [-0.4, 1.7, 0.0],
+          "fov": 54,
+          "rise": -0.02
+        },
+        "2": {
+          "pos": [0.0, 1.7, 18.0],
+          "look": [0.2, 1.7, 0.0],
+          "fov": 56,
+          "rise": -0.02
+        },
+        "3": {
+          "fov": 60,
+          "rise": 0.0
+        },
+        "4": {
+          "pos": [-0.4, 1.72, -25.8],
+          "look": [-0.8, 1.72, -50.0],
+          "fov": 64,
+          "rise": -0.02
+        },
+        "5": {
+          "pos": [0.2, 1.7, -24.4],
+          "look": [-7.2, 0.5, -36.2],
+          "fov": 66
+        },
+        "6": {
+          "pos": [1.6, 1.7, -32.4],
+          "look": [8.5, 0.0, -42.0],
+          "fov": 60
+        },
+        "7": {
+          "pos": [1.7, 1.7, -37.4],
+          "look": [-1.4, -0.1, -51.0],
+          "fov": 64
+        },
+        "8": {
+          "fov": 62
+        },
+        "9": {
+          "fov": 76,
+          "rise": -0.12
+        },
+        "10": {
+          "fov": 62,
+          "rise": -0.1
+        },
+        "11": {
+          "pos": [9.0, 1.7, -109.8],
+          "look": [9.0, 1.6, -125.0],
+          "fov": 64
+        }
+      }
+    }
+  },
+  "beats": [
+    {
+      "id": "court",
+      "chapter": 0,
+      "p": 0.0
+    },
+    {
+      "id": "threshold",
+      "chapter": 1,
+      "p": 0.0929
+    },
+    {
+      "id": "hall",
+      "chapter": 2,
+      "p": 0.2143
+    },
+    {
+      "id": "exhibit-a",
+      "chapter": 2,
+      "p": 0.2857
+    },
+    {
+      "id": "exhibit-b",
+      "chapter": 2,
+      "p": 0.3571
+    },
+    {
+      "id": "exhibit-c",
+      "chapter": 2,
+      "p": 0.4286
+    },
+    {
+      "id": "gallery",
+      "chapter": 3,
+      "p": 0.55,
+      "until": 0.9214
+    },
+    {
+      "id": "maker",
+      "chapter": 4,
+      "p": 1.0
+    }
+  ]
+}

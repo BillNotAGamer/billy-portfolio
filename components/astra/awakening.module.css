@@ -1,0 +1,295 @@
+/* The Museum Awakens (awakening.tsx). Plays from the first paint on CSS alone; the script only
+   chooses how much of it a visit needs and when the reveal may begin. Every moving part animates
+   opacity or transform only, so the compositor keeps it smooth while the main thread parses the
+   building and compiles its shaders. */
+.awakening {
+  --basalt: #0d0a08;
+  --bronze: #c48d55;
+  --bronze-deep: #8c6440;
+  --ivory: #efe4cf;
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  color: var(--ivory);
+}
+/* The basalt ground, a layer of its own so that the reveal can fade it. */
+.awakening::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--basalt);
+  transition: opacity 1.1s cubic-bezier(0.45, 0, 0.2, 1);
+}
+/* No script, no composition: the readable museum is shown as before. */
+@media (scripting: none) {
+  .awakening {
+    display: none;
+  }
+}
+
+/* First Light: a warm glow rises over the court's floor. */
+.light {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 60% 38% at 50% 78%,
+      rgba(196, 141, 85, 0.26),
+      rgba(196, 141, 85, 0.07) 55%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 90% 70% at 50% 40%,
+      rgba(120, 84, 52, 0.12),
+      transparent 70%
+    );
+  opacity: 1;
+  transform-origin: 50% 80%;
+  animation: first-light 1.4s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@keyframes first-light {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+}
+
+/* Architectural Awakening: the facade's edges, in the arrival camera's frame (height-fitted). */
+.facade {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.facade path {
+  vector-effect: non-scaling-stroke;
+}
+.structure {
+  stroke: var(--bronze);
+  stroke-width: 1.1;
+  opacity: 0.85;
+}
+.bronze {
+  stroke: var(--bronze-deep);
+  stroke-width: 0.9;
+  opacity: 0.8;
+}
+.glass {
+  stroke: var(--ivory);
+  stroke-width: 0.7;
+  opacity: 0.55;
+}
+/* Architectural Awakening: a band of warm light rises from the court's floor and uncovers the
+   facade as it passes, a drawing appearing from the ground up. */
+.curtain {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -12%;
+  height: 124%;
+  background: linear-gradient(
+    to bottom,
+    var(--basalt) 0,
+    var(--basalt) 88%,
+    rgba(196, 141, 85, 0.5) 89.2%,
+    rgba(196, 141, 85, 0.14) 90.5%,
+    transparent 100%
+  );
+  transform: translateY(-100%);
+  will-change: transform;
+  animation: rise 1.7s 0.6s cubic-bezier(0.5, 0.05, 0.25, 1) backwards;
+}
+@keyframes rise {
+  from {
+    transform: translateY(0);
+  }
+}
+.portrait {
+  display: none;
+}
+@media (max-width: 799.98px) {
+  .desktop {
+    display: none;
+  }
+  .portrait {
+    display: inline;
+  }
+}
+
+/* The mark: BILLY, the museum's name, and a quiet status line. */
+.mark {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 48px));
+  text-align: center;
+  animation: mark 1s 0.55s ease backwards;
+}
+@keyframes mark {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+.billy {
+  margin: 0;
+  font:
+    300 clamp(30px, 3.4vw, 44px) / 1 var(--font-serif),
+    serif;
+  letter-spacing: 0.42em;
+  margin-right: -0.42em; /* the tracking after the last letter */
+}
+.name {
+  margin: 12px 0 0;
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+.awakening :lang(vi) .name,
+.awakening:lang(vi) .name {
+  letter-spacing: 0.2em;
+}
+.status {
+  margin: 22px 0 0;
+  min-height: 1.5em;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  opacity: 0.66;
+  animation: status 0.6s 2.6s ease backwards;
+}
+@keyframes status {
+  from {
+    opacity: 0;
+  }
+}
+.actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 18px 0 0;
+}
+.actions :is(button, a),
+.escape {
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 12px 18px;
+  border: 1px solid rgba(239, 228, 207, 0.45);
+  background: transparent;
+  color: var(--ivory);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+.actions button {
+  background: var(--ivory);
+  color: #1c1915;
+  border-color: var(--ivory);
+}
+.actions :is(button, a):hover {
+  border-color: var(--bronze);
+}
+.actions a:hover {
+  color: #f6d9b4;
+}
+.actions :is(button, a):focus-visible,
+.escape:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 4px;
+}
+/* If the scripts never take over, a way to the readable archive appears on its own. */
+.escape {
+  position: absolute;
+  left: 50%;
+  bottom: 3%;
+  transform: translateX(-50%);
+  opacity: 0;
+  visibility: hidden;
+}
+.awakening[data-visit="pending"] .escape {
+  animation: escape 0.4s 9s ease both;
+}
+@keyframes escape {
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* Visits that need less: a later page in the same session starts drawn; a returning visitor
+   sees a shorter drawing. */
+.awakening[data-visit="session"] :is(.light, .mark, .curtain) {
+  animation: none;
+}
+.awakening[data-visit="returning"] .curtain {
+  animation-duration: 1s;
+  animation-delay: 0.2s;
+}
+.awakening[data-visit="returning"] :is(.light, .mark) {
+  animation-delay: 0s;
+}
+
+/* Grand Reveal: the basalt clears, the drawing glows on the facade it describes, then dissolves
+   into the rendered museum. */
+.awakening[data-awakening="revealing"] {
+  pointer-events: none;
+}
+.awakening[data-awakening="revealing"]::before {
+  opacity: 0;
+}
+.awakening[data-awakening="revealing"] .facade {
+  animation: lines-out 1.1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.awakening[data-awakening="revealing"] .light {
+  animation: light-out 0.9s ease forwards;
+}
+.awakening[data-awakening="revealing"] .mark {
+  animation: mark-out 0.5s ease forwards;
+}
+@keyframes lines-out {
+  0%,
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes light-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes mark-out {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .awakening :is(.light, .mark, .status, .curtain) {
+    animation: none !important;
+  }
+  .awakening::before {
+    transition-duration: 0.2s;
+  }
+  .awakening[data-awakening="revealing"] :is(.facade, .light, .mark) {
+    animation: none !important;
+    opacity: 0;
+    transition: opacity 0.2s linear;
+  }
+}

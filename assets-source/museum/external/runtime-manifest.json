@@ -1,0 +1,249 @@
+{
+  "note": "Runtime files derived from the CC0 sources by process_assets.py.",
+  "files": [
+    {
+      "file": "public/museum/architecture/tex/stone_c.webp",
+      "bytes": 462978,
+      "sha256": "e283ab2f9d19a1026502ae5a1235891a9ce533911621cdf1aac585041e9344be",
+      "size": [
+        1536,
+        1536
+      ],
+      "from": [
+        "sandstone_cracks"
+      ]
+    },
+    {
+      "file": "public/museum/architecture/tex/stone_n.webp",
+      "bytes": 293228,
+      "sha256": "4462fa2d9dd6a33675118f7d293f8c0b9fc5f4a2baf88db59ee2ecfe6e2ed48d",
+      "size": [
+        1536,
+        1536
+      ],
+      "from": [
+        "sandstone_cracks"
+      ]
+    },
+    {
+      "file": "public/museum/architecture/tex/floor_c.webp",
+      "bytes": 45890,
+      "sha256": "170dd7c1f81aeb98ee2f32252eec789c909dcd8764736aeb9e11c470764476dc",
+      "size": [
+        1024,
+        1024
+      ],
+      "from": [
+        "Marble007",
+        "Marble024"
+      ]
+    },
+    {
+      "file": "public/museum/architecture/tex/floor_n.webp",
+      "bytes": 47528,
+      "sha256": "f9720a5b77aed8805651e1d9051d0d7d470c60a9c91f5a424483b7ca0f10a7d1",
+      "size": [
+        1024,
+        1024
+      ],
+      "from": [
+        "Marble007",
+        "Marble024"
+      ]
+    },
+    {
+      "file": "public/museum/architecture/tex/oxide_c.webp",
+      "bytes": 47462,
+      "sha256": "b2a286291c75ffd30f69073c5678d1f4226273eee7f0532189e0b1da400f863d",
+      "size": [
+        1024,
+        1024
+      ],
+      "from": [
+        "Rust009",
+        "red_plaster_weathered"
+      ]
+    },
+    {
+      "file": "public/museum/architecture/tex/oxide_n.webp",
+      "bytes": 55742,
+      "sha256": "cb222981d5a89b13eb9ffe947c271675d12b05c7572ede5907d82063cc2039e5",
+      "size": [
+        1024,
+        1024
+      ],
+      "from": [
+        "Rust009",
+        "red_plaster_weathered"
+      ]
+    },
+    {
+      "file": "public/museum/architecture/tex/bronze_c.webp",
+      "bytes": 20838,
+      "sha256": "11389b0da7fd803c97342c51272c20ba667f0fab36067dbf1832f83ed1dfc2bb",
+      "size": [
+        768,
+        768
+      ],
+      "from": [
+        "Metal025"
+      ]
+    },
+    {
+      "file": "public/museum/architecture/tex/bronze_n.webp",
+      "bytes": 31770,
+      "sha256": "6c5dd98fd923ae2e6b537b82764c73c1c45b484beaca649f5308f17de77e05d8",
+      "size": [
+        768,
+        768
+      ],
+      "from": [
+        "Metal025"
+      ]
+    },
+    {
+      "file": "public/museum/architecture/tex/pebble_c.webp",
+      "bytes": 261980,
+      "sha256": "01d97300990e077b0ca941c55e5ca9b2bb15adc2e42763ea095019bdf43d3627",
+      "size": [
+        1024,
+        1024
+      ],
+      "from": [
+        "Rocks006"
+      ]
+    },
+    {
+      "file": "public/museum/architecture/tex/pebble_n.webp",
+      "bytes": 475800,
+      "sha256": "c131282966c65ebdffb96588fb5f5dcd7dfd1f2b433b7863440e9139a0b0e129",
+      "size": [
+        1024,
+        1024
+      ],
+      "from": [
+        "Rocks006"
+      ]
+    },
+    {
+      "file": "public/museum/architecture/tex/lawn_c.webp",
+      "bytes": 65516,
+      "sha256": "3cba2f89ae1c19ffde25aef0c00bde39a9711fbd7fda0dc6eac5757d968f8387",
+      "size": [
+        512,
+        512
+      ],
+      "from": [
+        "Grass004"
+      ]
+    },
+    {
+      "file": "public/museum/architecture/tex/lawn_n.webp",
+      "bytes": 64126,
+      "sha256": "e2347d4fe5042b63ec9d72d0c1487b97212dcb3e20370317f72976c3064ac9a4",
+      "size": [
+        512,
+        512
+      ],
+      "from": [
+        "Grass004"
+      ]
+    },
+    {
+      "file": "public/museum/architecture/tex/bark_c.webp",
+      "bytes": 51346,
+      "sha256": "70f8e3ba6c8a02f9ce547dcc4fb265f1207ebf7c1a24460b036dbb5dd6b24da4",
+      "size": [
+        512,
+        512
+      ],
+      "from": [
+        "Bark014"
+      ]
+    },
+    {
+      "file": "public/museum/architecture/tex/bark_n.webp",
+      "bytes": 23320,
+      "sha256": "d59d999ba4706f28f55524b638c8db65c0c21e0883703a0ed594ed4102f02771",
+      "size": [
+        512,
+        512
+      ],
+      "from": [
+        "Bark014"
+      ]
+    },
+    {
+      "file": "public/museum/architecture/tex/boulder_c.webp",
+      "bytes": 191680,
+      "sha256": "9d0e98bbfc17d25c470e9f9f44023f1db4e352550762181a83b830cf5954f19e",
+      "size": [
+        1024,
+        1024
+      ],
+      "from": [
+        "namaqualand_boulder_05"
+      ]
+    },
+    {
+      "file": "public/museum/architecture/tex/boulder_n.webp",
+      "bytes": 319740,
+      "sha256": "2501fd05144837b8dfa38b1d92de09f7c9e28e8d2bfcd256da273dfc34903b84",
+      "size": [
+        1024,
+        1024
+      ],
+      "from": [
+        "namaqualand_boulder_05"
+      ]
+    },
+    {
+      "file": "public/museum/architecture/tex/shrub.webp",
+      "bytes": 50700,
+      "sha256": "ff11a149fe77a3da6cbbaf368005dba3fa0fa49b5caf415f7b4741729813c01c",
+      "size": [
+        512,
+        512
+      ],
+      "from": [
+        "shrub_02"
+      ]
+    },
+    {
+      "file": "public/museum/architecture/tex/leaf.webp",
+      "bytes": 119594,
+      "sha256": "831ca30d7f2d860308b378456437696a2d350d1b8d17251142bfbe2e4af5b2c3",
+      "size": [
+        1024,
+        1024
+      ],
+      "from": [
+        "LeafSet010"
+      ]
+    },
+    {
+      "file": "public/museum/architecture/tex/grass.webp",
+      "bytes": 38908,
+      "sha256": "2eaaf8f781661ff0692f47f2844a1cf667d1d2dc748e065fcbd5c58481a9ed19",
+      "size": [
+        512,
+        512
+      ],
+      "from": [
+        "grass_medium_02"
+      ]
+    },
+    {
+      "file": "public/museum/architecture/tex/sky.webp",
+      "bytes": 104854,
+      "sha256": "09ab65664fc978f8d1a7a6f1ce0b4172c545c1510b7c8d0e6a1e4ca5e3638713",
+      "size": [
+        4096,
+        1024
+      ],
+      "from": [
+        "kloppenheim_06_puresky"
+      ]
+    }
+  ]
+}

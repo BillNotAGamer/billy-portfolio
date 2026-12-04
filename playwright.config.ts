@@ -2,7 +2,12 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./tests/e2e",
-  testMatch: ["portfolio.spec.ts", "phase-1-4-showcase.spec.ts"],
+  testMatch: [
+    "portfolio.spec.ts",
+    "phase-1-4-showcase.spec.ts",
+    "museum-runtime.spec.ts",
+    "gallery.spec.ts",
+  ],
   fullyParallel: true,
   forbidOnly: true,
   retries: 0,

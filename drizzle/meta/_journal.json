@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796279288471,
+      "tag": "0000_museum_init",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796279305015,
+      "tag": "0001_museum_security",
+      "breakpoints": true
+    }
+  ]
+}

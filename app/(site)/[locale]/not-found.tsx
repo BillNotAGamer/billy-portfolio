@@ -6,7 +6,7 @@ export default function NotFound() {
       <p className="eyebrow">404 / Record not found</p>
       <h1>This route has no documented record.</h1>
       <Link className="button-link" href="/en">
-        Return to portfolio ↗
+        Return to Museum ↗
       </Link>
     </main>
   );
