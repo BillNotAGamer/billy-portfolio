@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 740">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+      refX="6" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6Z" fill="#a7793e"/>
+    </marker>
+    <style>
+      text {font-family:Arial,sans-serif;fill:#343027}
+      .title {font-size:25px;font-weight:bold}
+      .label {font-size:18px;font-weight:bold}
+      .note {font-size:14px}
+      .wall {fill:#d5cbb9;stroke:#827866;stroke-width:2}
+      .room {fill:#eee9df;stroke:#827866;stroke-width:2}
+      .glass {fill:#b9d1d5;stroke:#628d98;stroke-width:2}
+      .exhibit {fill:#b5a48b;stroke:#756954;stroke-width:2}
+      .route {fill:none;stroke:#a7793e;stroke-width:3;
+        stroke-dasharray:9 6;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="960" height="740" fill="#faf7f0"/>
+  <text x="40" y="38" class="title">The Maker / The Final Portrait</text>
+  <text x="40" y="62" class="note">BILLY / Conceptual schematic / Not to scale</text>
+  <rect x="40" y="90" width="880" height="540" fill="#211f1c"/>
+<path d="M40 90 L145 165 H815 L920 90Z" fill="#363129"/>
+<path d="M40 90 L145 165 V535 L40 630Z" fill="#40382e"/>
+<path d="M920 90 L815 165 V535 L920 630Z" fill="#40382e"/>
+<rect x="145" y="165" width="670" height="370" fill="#302b24"/>
+<path d="M40 630 L145 535 H815 L920 630Z" fill="#5b5040"/>
+<g fill="#eac38a" opacity=".11">
+ <path d="M210 135 L375 460 H585Z"/>
+ <path d="M345 135 L375 460 H585Z"/>
+ <path d="M480 135 L375 460 H585Z"/>
+ <path d="M615 135 L375 460 H585Z"/>
+ <path d="M750 135 L375 460 H585Z"/>
+</g>
+<g fill="#efd19a" stroke="#171613" stroke-width="3">
+ <circle cx="210" cy="135" r="8"/>
+ <circle cx="345" cy="135" r="8"/>
+ <circle cx="480" cy="135" r="8"/>
+ <circle cx="615" cy="135" r="8"/>
+ <circle cx="750" cy="135" r="8"/>
+</g>
+<rect x="375" y="220" width="210" height="260"
+ fill="#746b4b" stroke="#b8954d" stroke-width="12"/>
+<rect x="391" y="236" width="178" height="228" fill="#c4bba7"/>
+<text x="480" y="332" text-anchor="middle" class="label">PORTRAIT</text>
+<text x="480" y="358" text-anchor="middle" class="note">Owner supplied</text>
+<text x="480" y="380" text-anchor="middle" class="note">Mona Lisa-inspired</text>
+<text x="480" y="505" text-anchor="middle" fill="#e2cda4"
+ style="fill:#e2cda4;letter-spacing:3px">THE MAKER</text>
+<g fill="#e3d5ba" style="fill:#e3d5ba">
+ <text x="180" y="290" style="fill:#e3d5ba">THE CREATOR</text>
+ <text x="180" y="315" style="fill:#e3d5ba;font-size:13px">Introduction</text>
+ <text x="180" y="337" style="fill:#e3d5ba;font-size:13px">Professional capabilities</text>
+ <text x="630" y="290" style="fill:#e3d5ba">PHILOSOPHY</text>
+ <text x="630" y="315" style="fill:#e3d5ba;font-size:13px">Working approach</text>
+ <text x="630" y="375" style="fill:#e3d5ba">CONTACT</text>
+ <text x="630" y="400" style="fill:#e3d5ba;font-size:13px">Collaboration</text>
+</g>
+<path d="M480 630 V540" class="route"/>
+<text x="45" y="665" class="label">Exactly five aimed architectural spotlights</text>
+<text x="45" y="690" class="note">Proposed symmetrical framing and dark backdrop.</text>
+<text x="45" y="714" class="note">Neutral placeholder only; portrait supplied by owner later.</text>
+</svg>

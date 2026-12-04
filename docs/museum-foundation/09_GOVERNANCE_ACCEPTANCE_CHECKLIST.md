@@ -24,7 +24,7 @@ Use this checklist in a fresh session or by an independent reviewer. Record evid
 
 ## Creative and privacy boundaries
 
-- [ ] The five repository concept images match `references/visual-v1/manifest.json` byte counts and SHA-256 hashes.
+- [ ] The five repository concept images match `references/visual-v1/manifest.json` byte counts and SHA-256 hashes. (Since D58 the set is in the release archive outside Git; check it there.)
 - [ ] Concept images are described as art-direction targets, not screenshots, geometry, verified UI, technical proof, or client claims.
 - [ ] The owner portrait is absent from Git, the governance review archive, application assets, and deployment paths.
 - [ ] The AI-rendered Maker likeness/signature is not treated as the owner's photograph/signature.

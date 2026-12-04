@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1100">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+      refX="6" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6Z" fill="#a7793e"/>
+    </marker>
+    <style>
+      text {font-family:Arial,sans-serif;fill:#343027}
+      .title {font-size:25px;font-weight:bold}
+      .label {font-size:18px;font-weight:bold}
+      .note {font-size:14px}
+      .wall {fill:#d5cbb9;stroke:#827866;stroke-width:2}
+      .room {fill:#eee9df;stroke:#827866;stroke-width:2}
+      .glass {fill:#b9d1d5;stroke:#628d98;stroke-width:2}
+      .exhibit {fill:#b5a48b;stroke:#756954;stroke-width:2}
+      .route {fill:none;stroke:#a7793e;stroke-width:3;
+        stroke-dasharray:9 6;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="960" height="1100" fill="#faf7f0"/>
+  <text x="40" y="38" class="title">Architectural Masterplan</text>
+  <text x="40" y="62" class="note">BILLY / Conceptual schematic / Not to scale</text>
+  <rect x="180" y="90" width="600" height="205" class="room"/>
+<path d="M180 90 H285 L340 295 H180Z" class="wall"/>
+<path d="M780 90 Q650 165 710 295 H780Z" class="wall"/>
+<path d="M766 105 Q654 170 701 284" fill="none"
+ stroke="#628d98" stroke-width="10"/>
+<g fill="#8f9b75">
+ <circle cx="287" cy="140" r="22"/>
+ <circle cx="320" cy="240" r="19"/>
+ <circle cx="690" cy="140" r="22"/>
+</g>
+<text x="365" y="135" class="label">01 LIGHT COURT</text>
+<text x="365" y="158" class="note">Monumental arrival</text>
+
+<rect x="325" y="295" width="310" height="38" class="glass"/>
+<text x="377" y="319" class="note">Elevated glass bridge above</text>
+
+<rect x="350" y="333" width="260" height="100" class="room"/>
+<rect x="595" y="333" width="15" height="100" fill="#99583e"/>
+<text x="382" y="367" class="label">02 THRESHOLD</text>
+<text x="382" y="390" class="note">Compression and release</text>
+
+<rect x="180" y="433" width="600" height="280" class="room"/>
+<rect x="180" y="445" width="10" height="255" class="glass"/>
+<text x="330" y="466" class="label">03 UNIFIED GRAND HALL</text>
+<text x="330" y="487" class="note">Natural daylight / Three exhibits</text>
+<rect x="240" y="520" width="135" height="80" class="exhibit"/>
+<rect x="590" y="540" width="135" height="80" class="exhibit"/>
+<rect x="410" y="620" width="135" height="65" class="exhibit"/>
+<text x="278" y="565">Exhibit A</text>
+<text x="628" y="585">Exhibit B</text>
+<text x="448" y="655">Exhibit C</text>
+
+<rect x="380" y="713" width="200" height="28" class="room"/>
+<rect x="180" y="741" width="600" height="145" class="room"/>
+<text x="285" y="766" class="label">04 DEDICATED GALLERY WING</text>
+<g fill="#987b52" stroke="#746349">
+ <rect x="205" y="780" width="92" height="17"/>
+ <rect x="317" y="780" width="92" height="17"/>
+ <rect x="429" y="780" width="92" height="17"/>
+ <rect x="541" y="780" width="92" height="17"/>
+ <rect x="653" y="780" width="92" height="17"/>
+</g>
+<text x="225" y="858" class="note">Representative modular bays; capacity undecided</text>
+
+<rect x="380" y="886" width="200" height="25" class="room"/>
+<rect x="290" y="911" width="380" height="145" class="room"/>
+<text x="380" y="935" class="label">05 THE MAKER</text>
+<rect x="445" y="1023" width="70" height="25" fill="#9c7940"/>
+<g fill="#c0a06a">
+ <circle cx="380" cy="975" r="5"/>
+ <circle cx="430" cy="975" r="5"/>
+ <circle cx="480" cy="975" r="5"/>
+ <circle cx="530" cy="975" r="5"/>
+ <circle cx="580" cy="975" r="5"/>
+</g>
+
+<path class="route" d="M480 180 V440 Q480 495 405 540
+ Q390 600 565 655 Q650 690 480 730 V825
+ Q700 825 700 870 Q600 900 480 900 V1010"/>
+
+<text x="40" y="1080" class="note">Connected topology only. Geometry and camera must be resolved together.</text>
+</svg>

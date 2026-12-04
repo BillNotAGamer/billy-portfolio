@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 870">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+      refX="6" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6Z" fill="#a7793e"/>
+    </marker>
+    <style>
+      text {font-family:Arial,sans-serif;fill:#343027}
+      .title {font-size:25px;font-weight:bold}
+      .label {font-size:18px;font-weight:bold}
+      .note {font-size:14px}
+      .wall {fill:#d5cbb9;stroke:#827866;stroke-width:2}
+      .room {fill:#eee9df;stroke:#827866;stroke-width:2}
+      .glass {fill:#b9d1d5;stroke:#628d98;stroke-width:2}
+      .exhibit {fill:#b5a48b;stroke:#756954;stroke-width:2}
+      .route {fill:none;stroke:#a7793e;stroke-width:3;
+        stroke-dasharray:9 6;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="960" height="870" fill="#faf7f0"/>
+  <text x="40" y="38" class="title">Cinematic Guided Journey</text>
+  <text x="40" y="62" class="note">BILLY / Conceptual schematic / Not to scale</text>
+  <g class="room">
+ <rect x="180" y="95" width="600" height="100"/>
+ <rect x="180" y="225" width="600" height="100"/>
+ <rect x="180" y="355" width="600" height="190"/>
+ <rect x="180" y="575" width="600" height="100"/>
+ <rect x="180" y="705" width="600" height="100"/>
+</g>
+<g class="label">
+ <text x="210" y="125">01 LIGHT COURT</text>
+ <text x="210" y="255">02 THRESHOLD</text>
+ <text x="210" y="385">03 GRAND HALL</text>
+ <text x="210" y="605">04 GALLERY WING</text>
+ <text x="210" y="735">05 THE MAKER</text>
+</g>
+<g class="note">
+ <text x="210" y="150">Near-frontal establishing composition</text>
+ <text x="210" y="280">Continuous architectural transition</text>
+ <text x="210" y="410">Unified establishing view</text>
+ <text x="210" y="630">Sequential project viewing positions</text>
+ <text x="210" y="760">Frontal concluding portrait composition</text>
+</g>
+<g class="exhibit">
+ <rect x="215" y="450" width="135" height="55"/>
+ <rect x="413" y="450" width="135" height="55"/>
+ <rect x="610" y="450" width="135" height="55"/>
+</g>
+<text x="260" y="483">Exhibit A</text>
+<text x="460" y="483">Exhibit B</text>
+<text x="655" y="483">Exhibit C</text>
+<path d="M760 165 V430 H282 V525 H760 V785" class="route"/>
+<path d="M155 780 V125" class="route"/>
+<text x="140" y="520" class="note"
+ transform="rotate(-90 140 520)">Reverse traversal supported</text>
+<text x="220" y="845" class="note">Scroll-driven movement and direct chapter navigation. No free roaming.</text>
+</svg>

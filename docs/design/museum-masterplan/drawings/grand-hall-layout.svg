@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+      refX="6" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6Z" fill="#a7793e"/>
+    </marker>
+    <style>
+      text {font-family:Arial,sans-serif;fill:#343027}
+      .title {font-size:25px;font-weight:bold}
+      .label {font-size:18px;font-weight:bold}
+      .note {font-size:14px}
+      .wall {fill:#d5cbb9;stroke:#827866;stroke-width:2}
+      .room {fill:#eee9df;stroke:#827866;stroke-width:2}
+      .glass {fill:#b9d1d5;stroke:#628d98;stroke-width:2}
+      .exhibit {fill:#b5a48b;stroke:#756954;stroke-width:2}
+      .route {fill:none;stroke:#a7793e;stroke-width:3;
+        stroke-dasharray:9 6;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="960" height="720" fill="#faf7f0"/>
+  <text x="40" y="38" class="title">Unified Grand Hall</text>
+  <text x="40" y="62" class="note">BILLY / Conceptual schematic / Not to scale</text>
+  <rect x="180" y="100" width="600" height="510" class="room"/>
+<rect x="180" y="115" width="15" height="480" class="glass"/>
+<g fill="#d9bb80" opacity=".23">
+ <path d="M195 145 L620 215 V260 L195 190Z"/>
+ <path d="M195 275 L620 345 V390 L195 320Z"/>
+ <path d="M195 405 L620 475 V520 L195 450Z"/>
+</g>
+<rect x="250" y="350" width="145" height="110" class="exhibit"/>
+<rect x="590" y="305" width="145" height="110" class="exhibit"/>
+<rect x="415" y="155" width="145" height="110" class="exhibit"/>
+<text x="275" y="407" class="label">Exhibit A</text>
+<text x="615" y="362" class="label">Exhibit B</text>
+<text x="440" y="212" class="label">Exhibit C</text>
+<g stroke="#928a7b" stroke-dasharray="5 5" fill="none">
+ <path d="M480 580 L322 405"/>
+ <path d="M480 580 L662 360"/>
+ <path d="M480 580 L488 210"/>
+</g>
+<path d="M480 660 V580 Q440 500 450 435
+ Q460 390 535 390 Q550 300 605 265
+ Q680 220 700 115" class="route"/>
+<rect x="420" y="604" width="120" height="12" fill="#faf7f0"/>
+<rect x="650" y="94" width="100" height="12" fill="#faf7f0"/>
+<text x="390" y="688" class="note">Entrance / Establishing view</text>
+<text x="560" y="88" class="note">To Gallery Wing</text>
+<text x="95" y="350" class="note" transform="rotate(-90 95 350)">Full-height glazing / Natural daylight</text>
+<text x="200" y="115" class="note">Proposed asymmetric triangular layout</text>
+</svg>

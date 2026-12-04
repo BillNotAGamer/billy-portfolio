@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+      refX="6" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6Z" fill="#a7793e"/>
+    </marker>
+    <style>
+      text {font-family:Arial,sans-serif;fill:#343027}
+      .title {font-size:25px;font-weight:bold}
+      .label {font-size:18px;font-weight:bold}
+      .note {font-size:14px}
+      .wall {fill:#d5cbb9;stroke:#827866;stroke-width:2}
+      .room {fill:#eee9df;stroke:#827866;stroke-width:2}
+      .glass {fill:#b9d1d5;stroke:#628d98;stroke-width:2}
+      .exhibit {fill:#b5a48b;stroke:#756954;stroke-width:2}
+      .route {fill:none;stroke:#a7793e;stroke-width:3;
+        stroke-dasharray:9 6;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="960" height="720" fill="#faf7f0"/>
+  <text x="40" y="38" class="title">Modular Exhibition Bay System</text>
+  <text x="40" y="62" class="note">BILLY / Conceptual schematic / Not to scale</text>
+  <g transform="translate(55 125)">
+ <rect width="260" height="350" class="wall"/>
+ <rect x="23" y="25" width="214" height="10" fill="#c7a16a"/>
+ <path d="M35 40 L12 250 H248 L225 40Z"
+  fill="#e3c18a" opacity=".17"/>
+ <rect x="28" y="75" width="204" height="135"
+  fill="#554939" stroke="#987a4c" stroke-width="5"/>
+ <rect x="39" y="86" width="182" height="113" fill="#b7c1c1"/>
+ <rect x="48" y="97" width="164" height="91" fill="#707d81"/>
+ <text x="130" y="148" text-anchor="middle"
+  font-size="17" fill="#ffffff">PROJECT IMAGE</text>
+ <text x="28" y="245" class="label">PROJECT TITLE</text>
+ <text x="28" y="272" class="note">Technical stack</text>
+ <text x="28" y="295" class="note">Problem / Solution</text>
+ <text x="28" y="326" class="note">Extended information</text>
+</g><g transform="translate(350 125)">
+ <rect width="260" height="350" class="wall"/>
+ <rect x="23" y="25" width="214" height="10" fill="#c7a16a"/>
+ <path d="M35 40 L12 250 H248 L225 40Z"
+  fill="#e3c18a" opacity=".17"/>
+ <rect x="28" y="75" width="204" height="135"
+  fill="#554939" stroke="#987a4c" stroke-width="5"/>
+ <rect x="39" y="86" width="182" height="113" fill="#b7c1c1"/>
+ <rect x="48" y="97" width="164" height="91" fill="#707d81"/>
+ <text x="130" y="148" text-anchor="middle"
+  font-size="17" fill="#ffffff">PROJECT IMAGE</text>
+ <text x="28" y="245" class="label">PROJECT TITLE</text>
+ <text x="28" y="272" class="note">Technical stack</text>
+ <text x="28" y="295" class="note">Problem / Solution</text>
+ <text x="28" y="326" class="note">Extended information</text>
+</g><g transform="translate(645 125)">
+ <rect width="260" height="350" class="wall"/>
+ <rect x="23" y="25" width="214" height="10" fill="#c7a16a"/>
+ <path d="M35 40 L12 250 H248 L225 40Z"
+  fill="#e3c18a" opacity=".17"/>
+ <rect x="28" y="75" width="204" height="135"
+  fill="#554939" stroke="#987a4c" stroke-width="5"/>
+ <rect x="39" y="86" width="182" height="113" fill="#b7c1c1"/>
+ <rect x="48" y="97" width="164" height="91" fill="#707d81"/>
+ <text x="130" y="148" text-anchor="middle"
+  font-size="17" fill="#ffffff">PROJECT IMAGE</text>
+ <text x="28" y="245" class="label">PROJECT TITLE</text>
+ <text x="28" y="272" class="note">Technical stack</text>
+ <text x="28" y="295" class="note">Problem / Solution</text>
+ <text x="28" y="326" class="note">Extended information</text>
+</g><path d="M55 475 H905 L950 580 H10Z" fill="#d8cfc0"/>
+<path d="M90 550 H870" class="route"/>
+<text x="70" y="610" class="label">Reusable architectural bay</text>
+<text x="70" y="638" class="note">One display system; multiple project records.</text>
+<text x="70" y="662" class="note">Capacity and final interaction design remain undecided.</text>
+</svg>

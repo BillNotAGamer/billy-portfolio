@@ -39,7 +39,7 @@ Read `docs/ACTIVE_PROJECT_CONTEXT.md` first for the current owner direction and 
 ## Creative fidelity
 
 - Preserve semantic content and the existing editorial system while pursuing the approved museum vision: Editorial & Sculptural Hero, Folio Core, Abstract Spatial Architecture, Monumental Moments, Eclipse, Shadow Gallery, Freight Operational Monolith, Hospitality Duality Sculpture, Client Portal Bilingual Signal, Artifact-to-Editorial transitions, and The Maker / Commission.
-- Treat the five files under `docs/museum-foundation/references/visual-v1/concepts/` as approved art-direction references, not application screenshots, production geometry, verified interface copy, technical evidence, or client claims.
+- Treat the seven approved concept images in `docs/design/museum-masterplan/concepts/` as the visual authority (D02): art-direction references, not application screenshots, production geometry, verified interface copy, technical evidence, or client claims. The earlier `visual-v1` reference set is superseded and kept in the release archive outside Git (D58).
 - Treat reference imagery, geometry, lighting, camera, typography, and choreography as separate reviewable inputs.
 - Never present placeholders, generated concepts, or unapproved media as final art direction or authentic project evidence.
 - Essential content must remain usable without WebGL and with reduced motion.

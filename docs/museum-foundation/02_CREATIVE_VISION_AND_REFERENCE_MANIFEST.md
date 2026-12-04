@@ -53,6 +53,8 @@ On 2026-11-15, the package `README.md` and `manifest.json` were read, its exact 
 
 The five approved concept sources were copied without transformation to `docs/museum-foundation/references/visual-v1/concepts/` and remain byte-for-byte identical to the archive.
 
+> Archived (2026-12-04, D58): this reference set is superseded by the Design Master Package (`docs/design/museum-masterplan/`) and is kept, with the hashes below, in the release archive outside Git.
+
 For implementation and fidelity review, each direction still requires:
 
 - source image, video, storyboard, sketch, or motion reference;
