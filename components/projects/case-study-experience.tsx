@@ -6,6 +6,7 @@ import { WorkflowTrace } from "@/components/experience/workflow-trace";
 import { EvidenceFrame } from "@/components/projects/evidence-frame";
 import type { Locale, PortfolioContent } from "@/content/portfolio";
 import type { PublicWork } from "@/lib/cms/view";
+import { studioCaseStudyInquiryHref } from "@/lib/studio/evidence";
 
 type CaseStudyExperienceProps = {
   locale: Locale;
@@ -100,9 +101,19 @@ export function CaseStudyExperience(props: CaseStudyExperienceProps) {
         </p>
         <h2 id="next-title">{content.caseStudy.nextTitle}</h2>
         <p>{content.caseStudy.nextBody}</p>
-        <a className="button-link button-link--ink" href={`mailto:${email}`}>
-          {content.caseStudy.contact} ↗
-        </a>
+        <div className="case-contact__actions">
+          <Link
+            className="button-link button-link--ink"
+            href={studioCaseStudyInquiryHref(locale, work.slug)}
+            prefetch={false}
+            data-case-studio-cta
+          >
+            {en ? "Discuss a similar project" : "Trao đổi dự án tương tự"} →
+          </Link>
+          <a className="button-link" href={`mailto:${email}`}>
+            {en ? "Send direct email" : "Gửi email trực tiếp"} ↗
+          </a>
+        </div>
       </section>
     </>
   );

@@ -527,7 +527,7 @@
 .editorial.makerPanel {
   left: 4.5%;
   right: 4.5%;
-  top: 19%;
+  top: clamp(92px, 14svh, 154px);
   width: auto;
 }
 .maker {
@@ -536,24 +536,24 @@
   gap: 32px;
 }
 .maker section {
-  width: min(330px, 27vw);
+  width: min(340px, 27.5vw);
 }
 .maker section:last-of-type {
   text-align: right;
-  margin-right: 62px; /* clear of the chapter rail */
+  margin-right: 72px; /* clear of the chapter rail */
 }
 .maker section:last-of-type :is(p, ol) {
   margin-left: auto;
 }
 .editorial .maker h2 {
-  font-size: clamp(34px, 3.4vw, 54px);
+  font-size: clamp(32px, 3.2vw, 50px);
   margin: 6px 0 4px;
 }
 .kicker {
   text-transform: uppercase;
   letter-spacing: 0.2em;
   font-size: 9.5px !important;
-  margin: 22px 0 6px;
+  margin: 15px 0 5px;
   opacity: 0.78;
 }
 .maker section > .kicker:first-child {
@@ -588,6 +588,93 @@
 }
 .links a {
   color: inherit;
+}
+/* STUDIO-03C: Restrained architectural invitation into The Private Studio */
+.header nav a.studioNavLink {
+  border: 1px solid rgba(216, 173, 120, 0.45);
+  color: #f5eddc;
+}
+.studioInvite {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(216, 173, 120, 0.36);
+}
+.studioInviteEyebrow {
+  margin: 0 0 6px !important;
+  color: #d8ad78;
+  font-size: 9px !important;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.4 !important;
+  text-transform: uppercase;
+}
+.studioInviteHeading {
+  margin: 0 0 6px !important;
+  font-family: var(--font-serif);
+  font-size: 18px !important;
+  line-height: 1.25 !important;
+  color: #f5eddc;
+}
+.studioInviteBody {
+  margin: 0 0 12px !important;
+  font-size: 11.5px !important;
+  line-height: 1.62 !important;
+  color: rgba(245, 237, 220, 0.84);
+}
+.studioPortalCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 40px;
+  padding: 9px 15px;
+  border: 1px solid rgba(216, 173, 120, 0.65);
+  background: rgba(19, 15, 11, 0.78);
+  color: #f5eddc;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background-color var(--motion-interface) var(--ease-quiet),
+    border-color var(--motion-interface) var(--ease-quiet),
+    color var(--motion-interface) var(--ease-quiet),
+    transform var(--motion-interface) var(--ease-quiet);
+}
+.studioPortalCta:hover,
+.studioPortalCta:focus-visible {
+  background: #f2ebde;
+  border-color: #f2ebde;
+  color: #151411;
+}
+.aboutStudio {
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid #a99b82;
+}
+.aboutStudio p:not(.eyebrow):not(.aboutLead) {
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 8px 0 16px;
+}
+.aboutStudioCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border: 1px solid #252a24;
+  background: #252a24;
+  color: #f3efe4 !important;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.aboutStudioCta:hover,
+.aboutStudioCta:focus-visible {
+  background: #13110e;
+  border-color: #13110e;
 }
 .maker > .note {
   position: absolute;
@@ -641,6 +728,26 @@
   .links {
     justify-content: flex-start;
   }
+  .studioInvite {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+  .studioInviteHeading {
+    font-size: 15px !important;
+  }
+  .studioPortalCta {
+    min-height: 36px;
+    padding: 8px 13px;
+    font-size: 10px;
+  }
+  .header nav {
+    gap: 8px;
+    font-size: 10.5px;
+  }
+  .header nav a {
+    padding: 8px 9px;
+    white-space: nowrap;
+  }
   .maker > .note {
     position: static;
     transform: none;
@@ -652,6 +759,18 @@
   }
   .editorial .exhibits button {
     padding: 11px 14px;
+  }
+}
+@media (max-width: 480px) {
+  .header > a span {
+    display: none;
+  }
+  .header nav {
+    gap: 6px;
+    font-size: 10px;
+  }
+  .header nav a {
+    padding: 7px 8px;
   }
 }
 

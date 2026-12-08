@@ -1,0 +1,273 @@
+{
+  "schemaVersion": "1.0.0",
+  "phase": "BILLY v1.1.0 — STUDIO-03D-R1",
+  "iteration": "iter2_polish",
+  "description": "Iteration 2 — Gamma-calibrated honed floor & basalt roughness maps (eliminating wet-mirror glare on Desktop & Mobile), metal-safe specular occlusion (eliminating upper bronze fin shadow banding), AgX-saturated exterior woodland foliage, refined golden sun intensity (8.6) with zero clipped highlights, and grounded dark honed floor reflection.",
+  "assets": {
+    "useR1Lightmaps": true,
+    "useR1EnvProbe": true,
+    "useR1Sky": true,
+    "useR1Terrain": true
+  },
+  "renderer": {
+    "toneMapping": "AgX",
+    "toneMappingExposure": 1.02,
+    "lookContrast": 1.14,
+    "lookSaturation": 1.07,
+    "lookShadowLift": -0.006,
+    "lookWarmth": [1.01, 1.0, 0.98],
+    "specularOcclusion": {
+      "enabled": true,
+      "strength": 0.84,
+      "minFloor": 0.16,
+      "irradianceRef": 0.95
+    }
+  },
+  "sun": {
+    "directionThree": [0.9461, 0.242, 0.215],
+    "color": [1.0, 0.71, 0.39],
+    "intensity": 8.6,
+    "shadowBias": -0.00024,
+    "shadowNormalBias": 0.024,
+    "shadowRadiusDesktop": 2.2,
+    "shadowRadiusMobile": 1.6
+  },
+  "lightmaps": {
+    "archScale": 0.8,
+    "heroScale": 0.92,
+    "extArchScale": 0.96
+  },
+  "environment": {
+    "envIntensityGlobal": 0.95,
+    "skyExposureScale": 1.05,
+    "skyWarmth": [1.04, 1.0, 0.94],
+    "terrainScale": 1.04,
+    "terrainTint": [1.02, 1.0, 0.98],
+    "exteriorFog": {
+      "enabled": false,
+      "color": [0.78, 0.74, 0.68],
+      "density": 0.0
+    }
+  },
+  "planarReflection": {
+    "desktopStrength": 0.26,
+    "roughnessAttenuation": 0.82,
+    "maxLuminanceClamp": 1.45,
+    "fresnelBase": 0.03,
+    "fresnelPower": 4.4,
+    "tint": [0.9, 0.84, 0.76]
+  },
+  "architecturalAccents": {
+    "enabled": true,
+    "lights": [
+      {
+        "id": "accent_alabaster_halo",
+        "type": "point",
+        "positionThree": [-3.79, 1.04, -2.95],
+        "color": [1.0, 0.68, 0.3],
+        "intensity": 1.65,
+        "distance": 3.4,
+        "decay": 2.0
+      },
+      {
+        "id": "accent_consultation_table",
+        "type": "point",
+        "positionThree": [2.15, 1.85, -6.4],
+        "color": [1.0, 0.82, 0.56],
+        "intensity": 1.15,
+        "distance": 4.2,
+        "decay": 2.0
+      }
+    ]
+  },
+  "materials": {
+    "ST_Floor_Interior": {
+      "color": [0.24, 0.22, 0.195],
+      "roughness": 0.74,
+      "env": 0.24,
+      "normalScale": 0.16,
+      "lmScale": 0.76
+    },
+    "ST_Floor_Exterior": {
+      "color": [0.38, 0.36, 0.32],
+      "roughness": 0.96,
+      "env": 0.14,
+      "normalScale": 0.28,
+      "lmScale": 0.84
+    },
+    "ST_Limestone_Wall": {
+      "color": [0.95, 0.89, 0.81],
+      "roughness": 0.94,
+      "env": 0.16,
+      "normalScale": 0.48
+    },
+    "ST_Limestone_Exterior": {
+      "color": [1.02, 0.95, 0.86],
+      "roughness": 0.95,
+      "env": 0.16,
+      "normalScale": 0.55
+    },
+    "ST_Plaster_Ceiling": {
+      "color": [0.9, 0.86, 0.8],
+      "roughness": 0.86,
+      "env": 0.1,
+      "normalScale": 0.12
+    },
+    "ST_Basalt_Monolith": {
+      "color": [0.64, 0.61, 0.57],
+      "roughness": 0.88,
+      "env": 0.44,
+      "normalScale": 0.46,
+      "lmScale": 0.86
+    },
+    "ST_Basalt_Sample": {
+      "color": [0.64, 0.61, 0.58],
+      "roughness": 0.9,
+      "env": 0.42,
+      "normalScale": 0.48
+    },
+    "ST_Bronze_Portal": {
+      "color": [0.42, 0.275, 0.14],
+      "metalness": 0.96,
+      "roughness": 0.28,
+      "env": 1.5,
+      "normalScale": 0.07
+    },
+    "ST_Bronze_Arch": {
+      "color": [0.34, 0.225, 0.115],
+      "metalness": 0.95,
+      "roughness": 0.3,
+      "env": 1.38,
+      "normalScale": 0.07
+    },
+    "ST_Bronze_Table": {
+      "color": [0.5, 0.34, 0.175],
+      "metalness": 0.97,
+      "roughness": 0.27,
+      "env": 1.55,
+      "normalScale": 0.07
+    },
+    "ST_Bronze_Bowl": {
+      "color": [0.4, 0.27, 0.14],
+      "metalness": 0.96,
+      "roughness": 0.3,
+      "env": 1.42,
+      "normalScale": 0.08
+    },
+    "ST_Bronze_Dark": {
+      "color": [0.11, 0.082, 0.058],
+      "metalness": 0.88,
+      "roughness": 0.44,
+      "env": 0.95,
+      "normalScale": 0.08
+    },
+    "ST_Brass_Satin": {
+      "color": [0.84, 0.63, 0.3],
+      "metalness": 0.98,
+      "roughness": 0.23,
+      "env": 1.6,
+      "normalScale": 0.06
+    },
+    "ST_Walnut_Credenza": {
+      "color": [0.9, 0.82, 0.72],
+      "roughness": 0.86,
+      "env": 0.44,
+      "normalScale": 0.38,
+      "clearcoat": 0.2,
+      "clearcoatRoughness": 0.36
+    },
+    "ST_Walnut_Chair": {
+      "color": [0.86, 0.78, 0.68],
+      "roughness": 0.82,
+      "env": 0.48,
+      "normalScale": 0.38,
+      "clearcoat": 0.22,
+      "clearcoatRoughness": 0.34
+    },
+    "ST_Walnut_Sample": {
+      "color": [0.94, 0.84, 0.74],
+      "roughness": 0.84,
+      "env": 0.46,
+      "clearcoat": 0.18,
+      "clearcoatRoughness": 0.36
+    },
+    "ST_Boucle_Ivory": {
+      "color": [1.02, 0.97, 0.9],
+      "roughness": 0.94,
+      "env": 0.12,
+      "normalScale": 0.88,
+      "sheen": 0.42,
+      "sheenRoughness": 0.72,
+      "sheenColor": [1.0, 0.94, 0.84]
+    },
+    "ST_Jute_Rug": {
+      "color": [0.95, 0.83, 0.67],
+      "roughness": 0.96,
+      "env": 0.08,
+      "normalScale": 1.0
+    },
+    "ST_Jute_Border": {
+      "color": [0.74, 0.64, 0.5],
+      "roughness": 0.95,
+      "env": 0.08
+    },
+    "RT_Atlas_Evidence_Wall": {
+      "color": [0.98, 0.97, 0.95],
+      "roughness": 0.88,
+      "env": 0.1,
+      "lmScale": 1.05
+    },
+    "RT_Atlas_Table_Drawings": {
+      "color": [0.98, 0.97, 0.95],
+      "roughness": 0.88,
+      "env": 0.1,
+      "lmScale": 1.05
+    },
+    "ST_Glass_Panoramic": {
+      "color": [0.88, 0.91, 0.9],
+      "roughness": 0.02,
+      "metalness": 0.04,
+      "reflectivity": 0.88,
+      "opacity": 0.1,
+      "env": 1.15
+    },
+    "ST_Alabaster_Lamp": {
+      "color": [0.62, 0.4, 0.2],
+      "emissive": [1.0, 0.74, 0.38],
+      "emissiveIntensity": 1.75,
+      "roughness": 0.26,
+      "env": 0.45
+    },
+    "ST_Leaf_Golden": {
+      "color": [0.48, 0.3, 0.05],
+      "roughness": 0.78,
+      "env": 0.1,
+      "foliageBacklight": [0.72, 0.44, 0.08],
+      "foliageBacklightStrength": 0.025
+    },
+    "ST_Leaf_Olive": {
+      "color": [0.11, 0.2, 0.045],
+      "roughness": 0.8,
+      "env": 0.09,
+      "foliageBacklight": [0.22, 0.3, 0.06],
+      "foliageBacklightStrength": 0.015
+    },
+    "ST_Leaf_Russet": {
+      "color": [0.38, 0.15, 0.032],
+      "roughness": 0.8,
+      "env": 0.09,
+      "foliageBacklight": [0.55, 0.22, 0.05],
+      "foliageBacklightStrength": 0.02
+    },
+    "ST_Shrub": {
+      "color": [0.46, 0.42, 0.22],
+      "roughness": 0.8,
+      "env": 0.12
+    },
+    "ST_Grass_Dry": {
+      "color": [0.56, 0.48, 0.28],
+      "roughness": 0.82,
+      "env": 0.1
+    }
+  }
+}

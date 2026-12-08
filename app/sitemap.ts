@@ -24,14 +24,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ),
     ),
   );
-  const entries: MetadataRoute.Sitemap = LOCALES.map((l) => ({
-    url: at(`/${l}`),
-    changeFrequency: "monthly",
-    priority: 1,
-    alternates: {
-      languages: Object.fromEntries(LOCALES.map((x) => [x, at(`/${x}`)])),
-    },
-  }));
+  const entries: MetadataRoute.Sitemap = [
+    ...LOCALES.map((l) => ({
+      url: at(`/${l}`),
+      changeFrequency: "monthly" as const,
+      priority: 1,
+      alternates: {
+        languages: Object.fromEntries(LOCALES.map((x) => [x, at(`/${x}`)])),
+      },
+    })),
+    ...LOCALES.map((l) => ({
+      url: at(`/${l}/work-with-me`),
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+      alternates: {
+        languages: Object.fromEntries(
+          LOCALES.map((x) => [x, at(`/${x}/work-with-me`)]),
+        ),
+      },
+    })),
+  ];
   for (const l of LOCALES)
     for (const slug of works[l]) {
       const languages = LOCALES.filter((x) => works[x].has(slug));

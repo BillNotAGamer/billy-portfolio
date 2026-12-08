@@ -1,10 +1,17 @@
 "use client";
 import Link from "next/link";
 import { preload } from "react-dom";
+import type { MouseEvent } from "react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import type { BayId } from "@/lib/gallery/contract";
 import type { MuseumClientView } from "@/lib/cms/view";
 import { bayNumber } from "@/lib/gallery/contract";
+import {
+  consumeMuseumReturnState,
+  requestStudioPortal,
+  saveMuseumReturnState,
+  type MuseumReturnState,
+} from "@/lib/studio/portal";
 import { firstFrameFiles } from "./assets";
 import { Awakening, type AwakeningProblem } from "./awakening";
 import { BEATS as beats, GALLERY_BEAT, beatAt, distanceTo } from "./beats";
@@ -90,7 +97,9 @@ export function Museum({
     /** WebGL contexts lost in this visit (one is recovered automatically). */
     losses = useRef(0),
     /** A running directed glide or dip, so that it can be cancelled. */
-    motion = useRef<{ stop: () => void } | null>(null);
+    motion = useRef<{ stop: () => void } | null>(null),
+    /** One-shot saved chapter position when returning from The Private Studio. */
+    pendingReturn = useRef<MuseumReturnState | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "fallback">(
       "loading",
     ),
@@ -234,6 +243,22 @@ export function Museum({
     addEventListener("keydown", key);
     return () => removeEventListener("keydown", key);
   }, [standing]);
+  // Consume a fresh return-from-Studio chapter record once on mount (never alters reloads or #hash links).
+  useEffect(() => {
+    if (typeof window === "undefined" || window.location.hash) return;
+    const saved = consumeMuseumReturnState(locale);
+    if (saved) pendingReturn.current = saved;
+  }, [locale]);
+  // Once the 3D Museum reaches data-state="ready" (1500svh height committed), restore the saved scroll & camera.
+  useEffect(() => {
+    if (status !== "ready") return;
+    const restored = pendingReturn.current;
+    if (!restored || !root.current || !handle.current) return;
+    pendingReturn.current = null;
+    const targetTop = scrollFor(root.current, restored.p);
+    scrollTo({ top: targetTop, behavior: "instant" });
+    handle.current.jump(restored.p);
+  }, [status]);
   useEffect(() => {
     if (!enabled) return;
     const controller = new AbortController();
@@ -265,7 +290,8 @@ export function Museum({
       if (alive) setProblem((p) => p ?? "slow");
     }, SLOW_MS);
     const observer = new IntersectionObserver((es) => {
-      if (es.some((e) => e.isIntersecting)) {
+      // Browser Back can restore a deep scroll position before the journey regains its height.
+      if (pendingReturn.current || es.some((e) => e.isIntersecting)) {
         observer.disconnect();
         import("./scene")
           .then((m) => {
@@ -296,8 +322,20 @@ export function Museum({
             }
             clearTimeout(slow);
             handle.current = h;
-            // Begin where the visitor is (after a recovery, or a scroll during loading).
-            if (root.current) h.jump(progressOf(root.current));
+            // Restore the visitor's previous chapter when returning from The Private Studio,
+            // or otherwise begin wherever the visitor currently stands in the journey.
+            const restored = pendingReturn.current;
+            if (root.current) {
+              if (restored) {
+                const targetTop = scrollFor(root.current, restored.p);
+                scrollTo({ top: targetTop, behavior: "instant" });
+                h.jump(restored.p);
+                setBeat(beatAt(restored.p));
+                setArrivedAt(beatAt(restored.p));
+              } else {
+                h.jump(progressOf(root.current));
+              }
+            }
             setStatus("ready");
             setProblem(null);
             setUnsupported(false);
@@ -436,11 +474,57 @@ export function Museum({
       })),
   ];
   const capabilityList = maker.capabilityList ?? [];
+  const studioHref = `/${locale}/work-with-me`;
+  const immersiveHref = `/${locale}/studio`;
+  function recordMuseumReturn() {
+    const el = root.current;
+    const currentProgress = el ? progressOf(el) : (beats[beat]?.p ?? 0);
+    saveMuseumReturnState({
+      locale,
+      beat,
+      p: currentProgress,
+    });
+  }
+  function handleStudioPortalClick(e: MouseEvent<HTMLAnchorElement>) {
+    // Allow native browser handling for new-tab / modifier clicks.
+    if (
+      e.defaultPrevented ||
+      e.button !== 0 ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      e.altKey
+    ) {
+      return;
+    }
+    leave(false);
+    stopMotion();
+    recordMuseumReturn();
+    const accepted = requestStudioPortal({
+      locale,
+      href: immersiveHref,
+      source: "maker",
+    });
+    if (accepted) {
+      e.preventDefault();
+    }
+  }
   const t = {
     creator: vi ? "Người sáng tạo" : "The creator",
     capabilities: vi ? "Năng lực" : "Capabilities",
     philosophy: vi ? "Triết lý" : "Philosophy",
     contact: vi ? "Liên hệ" : "Contact",
+    workWithMe: vi ? "Hợp tác" : "Work with me",
+    studioEyebrow: vi
+      ? "Chương VI · Không gian Studio riêng"
+      : "Chapter VI · The Private Studio",
+    studioHeading: vi
+      ? "Thế giới tiếp theo bắt đầu từ đây."
+      : "The next world begins here.",
+    studioBody: vi
+      ? "Bảo tàng lưu giữ những gì đã được kiến tạo. Không gian Studio riêng là lời mời cùng khám phá điều chúng ta có thể xây dựng tiếp theo."
+      : "The Museum is a record of what has been built. The Private Studio is an invitation to explore what we could build together.",
+    studioCta: vi ? "Bước vào Private Studio" : "Enter the Private Studio",
   };
   return (
     <>
@@ -473,6 +557,19 @@ export function Museum({
               </span>
             </Link>
             <nav aria-label={vi ? "Điều hướng" : "Navigation"}>
+              <Link
+                href={studioHref}
+                prefetch={false}
+                className={s.studioNavLink}
+                data-museum-studio-nav
+                onClick={() => {
+                  leave(false);
+                  stopMotion();
+                  recordMuseumReturn();
+                }}
+              >
+                {t.workWithMe}
+              </Link>
               <Link
                 href={"/" + locale + "#collection"}
                 onClick={() => leave(false)}
@@ -673,6 +770,23 @@ export function Museum({
                       LinkedIn ↗
                     </a>
                   </p>
+                  <div className={s.studioInvite} data-maker-studio-invite>
+                    <p className={s.studioInviteEyebrow}>{t.studioEyebrow}</p>
+                    <p className={s.studioInviteHeading}>{t.studioHeading}</p>
+                    <p className={s.studioInviteBody + " " + s.more}>
+                      {t.studioBody}
+                    </p>
+                    <Link
+                      href={immersiveHref}
+                      prefetch={false}
+                      className={s.studioPortalCta}
+                      data-studio-portal-trigger="maker"
+                      onClick={handleStudioPortalClick}
+                    >
+                      <span>{t.studioCta}</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
                 </section>
               </div>
             )}
@@ -839,6 +953,19 @@ export function Museum({
                   LinkedIn ↗
                 </a>
               </p>
+              <div className={s.aboutStudio} data-archive-studio-invite>
+                <p className={s.eyebrow}>{t.studioEyebrow}</p>
+                <p className={s.aboutLead}>{t.studioHeading}</p>
+                <p>{t.studioBody}</p>
+                <Link
+                  href={immersiveHref}
+                  prefetch={false}
+                  className={s.aboutStudioCta}
+                  onClick={() => recordMuseumReturn()}
+                >
+                  {t.studioCta} →
+                </Link>
+              </div>
             </div>
           </div>
         </section>

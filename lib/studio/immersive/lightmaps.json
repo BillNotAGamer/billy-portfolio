@@ -1,0 +1,355 @@
+{
+  "phase": "BILLY v1.1.0 \u2014 STUDIO-03D-R1",
+  "device": "OPTIX (NVIDIA GeForce RTX 3070 Ti Laptop GPU)",
+  "totalBakeWallSeconds": 278.92,
+  "geometryLocked": true,
+  "sourceBlendCopiedFrom": "F:\\Coding\\Web development\\Personal Portfolio\\_billy_studio_design\\v1.1.0\\realtime\\authoring\\studio-realtime.blend",
+  "r1BakeBlend": "F:\\Coding\\Web development\\Personal Portfolio\\_billy_studio_design\\v1.1.0\\realtime\\refinements\\studio-03d-r1\\authoring\\studio-realtime-r1.blend",
+  "lightingRefinements": {
+    "Light_Alabaster_Core": {
+      "energy": 95.0,
+      "color": [
+        1.0,
+        0.65,
+        0.26
+      ],
+      "radius": 0.2
+    },
+    "Light_CT_Accent_00..03": {
+      "energy": 128.0,
+      "spotDeg": 31.0,
+      "blend": 0.72,
+      "color": [
+        1.0,
+        0.89,
+        0.7
+      ]
+    },
+    "Light_EW_TrackSpot_00..09": {
+      "energy": 235.0,
+      "spotDeg": 38.0,
+      "blend": 0.72,
+      "color": [
+        1.0,
+        0.85,
+        0.63
+      ]
+    },
+    "Light_Ext_Bench_ToeKick": {
+      "energy": 98.0,
+      "color": [
+        1.0,
+        0.72,
+        0.36
+      ]
+    },
+    "Light_Ext_Plaque_Downwash": {
+      "energy": 135.0,
+      "color": [
+        1.0,
+        0.76,
+        0.42
+      ],
+      "spreadDeg": 96.0
+    },
+    "Light_Portal_Soffit": {
+      "energy": 155.0,
+      "color": [
+        1.0,
+        0.82,
+        0.54
+      ]
+    },
+    "World_Background_Strength": {
+      "from": 1.18,
+      "to": 1.04
+    }
+  },
+  "satinMaterialMaps": {
+    "bronzeRough": {
+      "desktop": {
+        "file": "bronze_rough.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 62152,
+        "sha256": "3107ff594790815add0634ffc4579e7804602379a8b343daaabde49c561d14b1"
+      },
+      "mobile": {
+        "file": "bronze_rough.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 12020,
+        "sha256": "e25cec9d5207314136fa820cd8444fab8658ad8ad1ca16951d2f402e220d73ad"
+      }
+    },
+    "bronzeNorm": {
+      "desktop": {
+        "file": "bronze_norm.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 874,
+        "sha256": "1a8cdc99e8b81e60ab50c5e502f3276c2e379e2ef90d430792a8f3bd06392c65"
+      },
+      "mobile": {
+        "file": "bronze_norm.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 246,
+        "sha256": "52e576c14069b2318790ee919d1b2f7c270e3090868374e510c5831c74d2e495"
+      }
+    }
+  },
+  "lightmaps": {
+    "arch": {
+      "resolutionDesktop": 2048,
+      "resolutionMobile": 1024,
+      "samples": 192,
+      "softenSigma": 0.679,
+      "range": 11.76,
+      "meanIrradiance": 1.1565,
+      "p99Irradiance": 4.7582,
+      "p998Irradiance": 10.1373,
+      "bakeSeconds": 69.74,
+      "files": {
+        "desktop": {
+          "file": "lm_arch.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 236186,
+          "sha256": "01269e249ad4c2e3f4c4c5bbe3ba034c2362b3e23239c6943717ceeaa3bf4c24"
+        },
+        "mobile": {
+          "file": "lm_arch.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 77088,
+          "sha256": "d124f66a128145352a9dc5b21bef1b25c82cf5ee370305ce2bcdb756cea49a0a"
+        }
+      },
+      "meshNames": [
+        "RT_Arch_ST_Black_Anodized",
+        "RT_Arch_ST_Brass_Satin",
+        "RT_Arch_ST_Bronze_Arch",
+        "RT_Arch_ST_Bronze_Dark",
+        "RT_Arch_ST_Bronze_Portal",
+        "RT_Arch_ST_Floor_Interior",
+        "RT_Arch_ST_Grout_Dark",
+        "RT_Arch_ST_Limestone_Wall",
+        "RT_Arch_ST_Plaster_Ceiling",
+        "RT_Arch_ST_Walnut_Credenza"
+      ]
+    },
+    "hero": {
+      "resolutionDesktop": 2048,
+      "resolutionMobile": 1024,
+      "samples": 192,
+      "softenSigma": 0.679,
+      "range": 6.58,
+      "meanIrradiance": 0.7453,
+      "p99Irradiance": 3.7293,
+      "p998Irradiance": 5.6764,
+      "bakeSeconds": 174.63,
+      "tableDrawingsTopMeanEncoded": 0.3503,
+      "tableDrawingsTopMinEncoded": 0.0,
+      "files": {
+        "desktop": {
+          "file": "lm_hero.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 575450,
+          "sha256": "64fef6a9340d70a5a391934b6f059ae115ed186cfab422ffa6d3d85b2f7867c8"
+        },
+        "mobile": {
+          "file": "lm_hero.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 187592,
+          "sha256": "25400ca207f83c11340c374921d2dc9e96cfbfb5dabc223dedb37374ef2fb39f"
+        }
+      },
+      "meshNames": [
+        "RT_Hero_RT_Atlas_Evidence_Wall",
+        "RT_Hero_RT_Atlas_Table_Drawings",
+        "RT_Hero_ST_Basalt_Monolith",
+        "RT_Hero_ST_Basalt_Sample",
+        "RT_Hero_ST_Black_Anodized",
+        "RT_Hero_ST_Book_Bronze",
+        "RT_Hero_ST_Book_Charcoal",
+        "RT_Hero_ST_Book_Ivory",
+        "RT_Hero_ST_Book_Taupe",
+        "RT_Hero_ST_Boucle_Ivory",
+        "RT_Hero_ST_Brass_Satin",
+        "RT_Hero_ST_Bronze_Arch",
+        "RT_Hero_ST_Bronze_Bowl",
+        "RT_Hero_ST_Bronze_Dark",
+        "RT_Hero_ST_Bronze_Table",
+        "RT_Hero_ST_Graphite",
+        "RT_Hero_ST_Jute_Border",
+        "RT_Hero_ST_Jute_Rug",
+        "RT_Hero_ST_Leaf_Vase",
+        "RT_Hero_ST_Limestone_Sample_Honed",
+        "RT_Hero_ST_Limestone_Sample_Rough",
+        "RT_Hero_ST_Model_Basswood",
+        "RT_Hero_ST_Model_Glass",
+        "RT_Hero_ST_Model_Plinth",
+        "RT_Hero_ST_Model_Tree_Foliage",
+        "RT_Hero_ST_Oxide_Sample",
+        "RT_Hero_ST_Paper_Cream",
+        "RT_Hero_ST_Pencil_TipWood",
+        "RT_Hero_ST_Pencil_Wood",
+        "RT_Hero_ST_Tree_Bark",
+        "RT_Hero_ST_Walnut_Chair",
+        "RT_Hero_ST_Walnut_Sample"
+      ]
+    },
+    "ext_arch": {
+      "resolutionDesktop": 1024,
+      "resolutionMobile": 512,
+      "samples": 160,
+      "softenSigma": 0.48,
+      "range": 14.0,
+      "meanIrradiance": 1.4301,
+      "p99Irradiance": 6.2433,
+      "p998Irradiance": 23.2435,
+      "bakeSeconds": 22.64,
+      "files": {
+        "desktop": {
+          "file": "lm_ext_arch.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 104820,
+          "sha256": "e2f6a9ad9006ecd36ebb1c4c059afd046a0b2497abdf0cddb559ef5153d15e10"
+        },
+        "mobile": {
+          "file": "lm_ext_arch.webp",
+          "width": 512,
+          "height": 512,
+          "bytes": 32398,
+          "sha256": "7892eb260ba23a71c45e3725140b6acc3387f784c87469bcbc7ba38896b8adec"
+        }
+      },
+      "meshNames": [
+        "RT_ExtArch_ST_Bronze_Dark",
+        "RT_ExtArch_ST_Floor_Exterior",
+        "RT_ExtArch_ST_Grout_Dark",
+        "RT_ExtArch_ST_Limestone_Exterior",
+        "RT_ExtArch_ST_Pebble_Gravel"
+      ]
+    }
+  },
+  "specialMaps": {
+    "alabasterEmissive": {
+      "desktop": {
+        "file": "alabaster_emissive.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 36450,
+        "sha256": "b35a3531dcac714160d2c2efe442d769e0f28d5c2301a444a9a6ee0cf2fc410a"
+      },
+      "mobile": {
+        "file": "alabaster_emissive.webp",
+        "width": 256,
+        "height": 256,
+        "bytes": 8092,
+        "sha256": "44dbab0daf05a417cb50b4ca3744909b513c98c7b76a362b65ac9e03de0e04ad"
+      },
+      "range": 3.2
+    },
+    "terrainBaked": {
+      "desktop": {
+        "file": "terrain_baked.webp",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 84040,
+        "sha256": "ac777d6f2ce1bf5b2dbb538928b1a07ff95d7bbaebd89a01336e4e16ccc52306"
+      },
+      "mobile": {
+        "file": "terrain_baked.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 25988,
+        "sha256": "119fecd60759065d9f3ed4ed6319b7d3959e3cbc84ed69422d302c210e17f135"
+      },
+      "range": 1.39
+    }
+  },
+  "environment": {
+    "interiorProbeHdr": {
+      "file": "env_studio_interior.hdr",
+      "width": 512,
+      "height": 256,
+      "bytes": 392520,
+      "sha256": "4db7c8da2b52c7ae36855254cf4bf3f63b74907e631156d0de99b6924c9516f9",
+      "renderSeconds": 1.88
+    },
+    "skyDome": {
+      "range": 4.0,
+      "files": {
+        "desktop": {
+          "file": "sky_studio.webp",
+          "width": 2048,
+          "height": 1024,
+          "bytes": 44710,
+          "sha256": "1714db1aca2d37191889d21259871db82928f82f8800141364d10be02b005b38"
+        },
+        "mobile": {
+          "file": "sky_studio.webp",
+          "width": 1024,
+          "height": 512,
+          "bytes": 13616,
+          "sha256": "61c56f4b87418e0eb60686cdce32025881a6582a692681b8253144a1ed30236b"
+        }
+      }
+    }
+  },
+  "calibratedStoneRoughnessMaps": {
+    "floor_rough.webp": {
+      "sourceMean": 0.219,
+      "calibratedMean": 0.4995,
+      "calibratedRange": [
+        0.378,
+        0.5971
+      ],
+      "files": {
+        "desktop": {
+          "file": "floor_rough.webp",
+          "width": 512,
+          "height": 512,
+          "bytes": 4326,
+          "sha256": "ca1eea0364bc275edd3d71117057f1bc7f8c1df189b5dca32ab8fe61983fd941"
+        },
+        "mobile": {
+          "file": "floor_rough.webp",
+          "width": 256,
+          "height": 256,
+          "bytes": 1652,
+          "sha256": "b56dc313e05ed7f8423973393782cfcdf29760745f4f5df9241d570c4d65e9af"
+        }
+      }
+    },
+    "basalt_rough.webp": {
+      "sourceMean": 0.2951,
+      "calibratedMean": 0.5737,
+      "calibratedRange": [
+        0.4681,
+        0.7998
+      ],
+      "files": {
+        "desktop": {
+          "file": "basalt_rough.webp",
+          "width": 512,
+          "height": 512,
+          "bytes": 24558,
+          "sha256": "8276cb58325a3739099db62f9cdf36b4b4c2662c562046f57022180a845e732e"
+        },
+        "mobile": {
+          "file": "basalt_rough.webp",
+          "width": 256,
+          "height": 256,
+          "bytes": 3654,
+          "sha256": "2bb4f68c80634f01cc7085e20430f97a497318e24962f2d962b6aeb8f05200e1"
+        }
+      }
+    }
+  }
+}

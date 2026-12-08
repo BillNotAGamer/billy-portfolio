@@ -13,8 +13,18 @@ import {
  */
 export default async function setup() {
   const url = process.env.SUPABASE_DATABASE_URL;
-  if (!url)
-    throw new Error("SUPABASE_DATABASE_URL is required for integration tests");
+  if (
+    process.env.BILLY_IT_NON_PRODUCTION !== "1" ||
+    !url ||
+    url !== process.env.BILLY_IT_DATABASE_URL ||
+    !process.env.IMAGEKIT_PRIVATE_KEY ||
+    process.env.IMAGEKIT_PRIVATE_KEY !==
+      process.env.BILLY_IT_IMAGEKIT_PRIVATE_KEY
+  ) {
+    throw new Error(
+      "Use npm run test:integration with dedicated non-production fixtures.",
+    );
+  }
   const name = await createTestSchema(url);
   process.env.BILLY_DB_SCHEMA = name;
   process.env.BILLY_IT_FOLDER = `/billy-it/${name}`;

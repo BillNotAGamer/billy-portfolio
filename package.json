@@ -13,7 +13,7 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "test:integration": "node scripts/test-integration.mjs",
     "db:generate": "drizzle-kit generate",
     "db:inspect": "tsx --env-file=.env --env-file-if-exists=.env.local scripts/db.ts inspect",
     "db:migrate": "tsx --env-file=.env --env-file-if-exists=.env.local scripts/db.ts migrate",
@@ -63,5 +63,11 @@
   },
   "engines": {
     "node": ">=24.0.0"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.2",
+    "@esbuild-kit/core-utils": {
+      "esbuild": "0.25.12"
+    }
   }
 }

@@ -55,10 +55,13 @@ export function publicMetadata(input: {
   type?: "website" | "article";
   /** Languages in which this page is published (defaults to both). */
   languages?: Locale[];
+  /** Optional route-specific Open Graph / Twitter artwork override. */
+  image?: { url: string; width: number; height: number; alt: string };
 }): Metadata {
   const { locale, path, title, description } = input;
   const languages = input.languages ?? ["en", "vi"];
   const other = locale === "en" ? "vi" : "en";
+  const image = input.image ?? OG_IMAGE(locale);
   return {
     metadataBase: new URL(siteOrigin()),
     title,
@@ -78,13 +81,13 @@ export function publicMetadata(input: {
       url: `/${locale}${path}`,
       locale: OG_LOCALE[locale],
       alternateLocale: languages.includes(other) ? [OG_LOCALE[other]] : [],
-      images: [OG_IMAGE(locale)],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [OG_IMAGE(locale).url],
+      images: [image.url],
     },
     robots: indexable()
       ? { index: true, follow: true }

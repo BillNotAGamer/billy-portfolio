@@ -40,8 +40,8 @@ const publicHeaders = [
  * (components/astra/assets.ts), so they can be cached for a year: a re-exported building gets new
  * URLs, never a stale copy.
  */
-function museumAssetsVersion() {
-  const root = path.join(process.cwd(), "public", "museum", "architecture");
+function directoryAssetsVersion(relativeParts: string[]) {
+  const root = path.join(process.cwd(), ...relativeParts);
   const hash = createHash("sha256");
   const files = (readdirSync(root, { recursive: true }) as string[])
     .map((f) => String(f).replace(/\\/g, "/"))
@@ -55,12 +55,41 @@ function museumAssetsVersion() {
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
-  env: { NEXT_PUBLIC_MUSEUM_ASSETS: museumAssetsVersion() },
+  env: {
+    NEXT_PUBLIC_MUSEUM_ASSETS: directoryAssetsVersion([
+      "public",
+      "museum",
+      "architecture",
+    ]),
+    NEXT_PUBLIC_STUDIO_ASSETS: directoryAssetsVersion([
+      "public",
+      "studio",
+      "artwork",
+    ]),
+  },
   async headers() {
     return [
       { source: "/:path*", headers: publicHeaders },
       {
         source: "/museum/architecture/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/studio/artwork/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/studio/immersive/:version/:path*",
         headers: [
           {
             key: "Cache-Control",

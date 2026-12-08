@@ -29,6 +29,7 @@ export default defineConfig({
         "museum-runtime.spec.ts",
         "gallery.spec.ts",
         "phase-06-captures.spec.ts",
+        "studio.spec.ts",
       ],
       fullyParallel: true,
       use: { ...devices["Desktop Chrome"], channel: "chrome" },
@@ -51,7 +52,7 @@ export default defineConfig({
       ] as const
     ).map(([name, device]) => ({
       name,
-      testMatch: ["compat.spec.ts"],
+      testMatch: ["compat.spec.ts", "studio.spec.ts"],
       dependencies: ["admin"],
       // Playwright's own engine builds (Chromium for the Android emulation).
       use: { ...device },

@@ -30,6 +30,9 @@ export function SiteHeader({
 
         <nav className="desktop-nav" aria-label={content.nav.menu}>
           <Link href={`/${locale}#collection`}>{content.nav.work}</Link>
+          <Link href={`/${locale}/work-with-me`} prefetch={false}>
+            {locale === "en" ? "Work with me" : "Hợp tác"}
+          </Link>
           <a href={`mailto:${publicContact.email}`}>{content.nav.contact}</a>
         </nav>
 
@@ -52,6 +55,9 @@ export function SiteHeader({
           <summary>{content.nav.menu}</summary>
           <nav aria-label={`${content.nav.menu} mobile`}>
             <Link href={`/${locale}#collection`}>{content.nav.work}</Link>
+            <Link href={`/${locale}/work-with-me`} prefetch={false}>
+              {locale === "en" ? "Work with me" : "Hợp tác"}
+            </Link>
             <a href={`mailto:${publicContact.email}`}>{content.nav.contact}</a>
           </nav>
         </details>

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { beVietnamPro, newsreader } from "@/app/fonts";
+import { StudioPortalHost } from "@/components/studio/studio-portal";
 import { isLocale, locales } from "@/content/portfolio";
 import "@/app/globals.css";
 
@@ -24,7 +25,10 @@ export default async function LocaleLayout({
       className={`${newsreader.variable} ${beVietnamPro.variable}`}
       data-scroll-behavior="smooth"
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <StudioPortalHost />
+      </body>
     </html>
   );
 }

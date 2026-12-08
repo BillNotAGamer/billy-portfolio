@@ -7,6 +7,8 @@ export default defineConfig({
     "phase-1-4-showcase.spec.ts",
     "museum-runtime.spec.ts",
     "gallery.spec.ts",
+    "studio.spec.ts",
+    "studio-immersive.spec.ts",
   ],
   fullyParallel: true,
   forbidOnly: true,

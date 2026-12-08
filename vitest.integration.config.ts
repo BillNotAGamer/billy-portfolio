@@ -1,4 +1,3 @@
-import { existsSync } from "node:fs";
 import { defineConfig } from "vitest/config";
 import { BaseSequencer, type TestSpecification } from "vitest/node";
 
@@ -9,11 +8,6 @@ class InNameOrder extends BaseSequencer {
     return [...files].sort((a, b) => a.moduleId.localeCompare(b.moduleId));
   }
 }
-
-// Integration tests use the owner's database and ImageKit account, but only through a disposable
-// schema (billy_it_<random>) and a test folder (/billy-it/<schema>) that the run removes again.
-for (const file of [".env.local", ".env"])
-  if (existsSync(file)) process.loadEnvFile(file);
 
 export default defineConfig({
   test: {

@@ -1,0 +1,512 @@
+{
+  "cameras": {
+    "portal": {
+      "threePos": [
+        0.0,
+        1.62,
+        6.45
+      ],
+      "threeTarget": [
+        0.0,
+        1.56,
+        -5.2
+      ],
+      "fovDesktopDeg": 50.0,
+      "fovMobileDeg": 60.0,
+      "near": 0.15,
+      "far": 900.0
+    },
+    "overview": {
+      "threePos": [
+        0.0,
+        1.66,
+        -0.35
+      ],
+      "threeTarget": [
+        0.0,
+        1.44,
+        -11.4
+      ],
+      "fovDesktopDeg": 56.0,
+      "fovMobileDeg": 66.0,
+      "near": 0.15,
+      "far": 900.0
+    },
+    "the-arrival": {
+      "threePos": [
+        -1.18,
+        1.56,
+        1.25
+      ],
+      "threeTarget": [
+        0.88,
+        1.5,
+        -11.2
+      ],
+      "fovDesktopDeg": 50.0,
+      "fovMobileDeg": 60.0,
+      "near": 0.15,
+      "far": 900.0
+    },
+    "the-creation-table": {
+      "threePos": [
+        -1.72,
+        1.62,
+        -2.25
+      ],
+      "threeTarget": [
+        0.22,
+        0.96,
+        -5.55
+      ],
+      "fovDesktopDeg": 44.0,
+      "fovMobileDeg": 54.0,
+      "near": 0.12,
+      "far": 900.0
+    },
+    "the-evidence-wall": {
+      "threePos": [
+        -0.35,
+        1.58,
+        -2.15
+      ],
+      "threeTarget": [
+        -4.22,
+        1.66,
+        -6.25
+      ],
+      "fovDesktopDeg": 48.0,
+      "fovMobileDeg": 58.0,
+      "near": 0.12,
+      "far": 900.0
+    },
+    "the-craft": {
+      "threePos": [
+        0.92,
+        1.32,
+        -2.28
+      ],
+      "threeTarget": [
+        -0.04,
+        0.9,
+        -4.18
+      ],
+      "fovDesktopDeg": 38.0,
+      "fovMobileDeg": 48.0,
+      "near": 0.1,
+      "far": 900.0
+    },
+    "the-conversation": {
+      "threePos": [
+        0.22,
+        1.44,
+        -1.92
+      ],
+      "threeTarget": [
+        2.62,
+        0.96,
+        -5.42
+      ],
+      "fovDesktopDeg": 46.0,
+      "fovMobileDeg": 56.0,
+      "near": 0.12,
+      "far": 900.0
+    }
+  },
+  "entrance": [
+    {
+      "t": 0.0,
+      "threePos": [
+        0.0,
+        1.62,
+        6.45
+      ],
+      "threeTarget": [
+        0.0,
+        1.56,
+        -5.2
+      ],
+      "fovDesktop": 50.0,
+      "fovMobile": 60.0
+    },
+    {
+      "t": 0.3,
+      "threePos": [
+        0.0,
+        1.62,
+        4.15
+      ],
+      "threeTarget": [
+        0.0,
+        1.54,
+        -6.8
+      ],
+      "fovDesktop": 51.5,
+      "fovMobile": 61.5
+    },
+    {
+      "t": 0.62,
+      "threePos": [
+        0.0,
+        1.61,
+        1.25
+      ],
+      "threeTarget": [
+        0.0,
+        1.5,
+        -9.2
+      ],
+      "fovDesktop": 53.5,
+      "fovMobile": 63.5
+    },
+    {
+      "t": 0.84,
+      "threePos": [
+        0.0,
+        1.63,
+        0.15
+      ],
+      "threeTarget": [
+        0.0,
+        1.47,
+        -10.8
+      ],
+      "fovDesktop": 55.0,
+      "fovMobile": 65.0
+    },
+    {
+      "t": 1.0,
+      "threePos": [
+        0.0,
+        1.66,
+        -0.35
+      ],
+      "threeTarget": [
+        0.0,
+        1.44,
+        -11.4
+      ],
+      "fovDesktop": 56.0,
+      "fovMobile": 66.0
+    }
+  ],
+  "anchors": [
+    {
+      "id": "the-arrival",
+      "threePos": [
+        0.0,
+        3.12,
+        -11.4
+      ],
+      "order": 1,
+      "titleEn": "The Arrival",
+      "titleVi": "Điểm khởi đầu",
+      "subtitleEn": "The Invitation",
+      "subtitleVi": "Lời mời kiến tạo",
+      "commercialSectionId": "invitation"
+    },
+    {
+      "id": "the-creation-table",
+      "threePos": [
+        -0.08,
+        1.48,
+        -5.55
+      ],
+      "order": 2,
+      "titleEn": "The Creation Table",
+      "titleVi": "Bàn Kiến Tạo",
+      "subtitleEn": "The Solutions",
+      "subtitleVi": "Giải pháp",
+      "commercialSectionId": "solutions"
+    },
+    {
+      "id": "the-evidence-wall",
+      "threePos": [
+        -4.05,
+        2.08,
+        -7.15
+      ],
+      "order": 3,
+      "titleEn": "The Evidence Wall",
+      "titleVi": "Bức Tường Minh Chứng",
+      "subtitleEn": "Published Evidence",
+      "subtitleVi": "Minh chứng đã công bố",
+      "commercialSectionId": "evidence"
+    },
+    {
+      "id": "the-craft",
+      "threePos": [
+        0.32,
+        1.02,
+        -3.62
+      ],
+      "order": 4,
+      "titleEn": "The Craft",
+      "titleVi": "Phương Pháp & Thủ Công",
+      "subtitleEn": "The Method & Engagement",
+      "subtitleVi": "Quy trình & Hình thức hợp tác",
+      "commercialSectionId": "method"
+    },
+    {
+      "id": "the-conversation",
+      "threePos": [
+        2.75,
+        1.08,
+        -5.35
+      ],
+      "order": 5,
+      "titleEn": "The Conversation",
+      "titleVi": "Không Gian Trao Đổi",
+      "subtitleEn": "Project Inquiry",
+      "subtitleVi": "Bắt đầu cuộc trò chuyện",
+      "commercialSectionId": "conversation"
+    }
+  ],
+  "edges": [
+    {
+      "from": "overview",
+      "to": "the-arrival",
+      "waypointsThree": [
+        [
+          0.0,
+          1.66,
+          -0.35
+        ],
+        [
+          -1.18,
+          1.56,
+          1.25
+        ]
+      ]
+    },
+    {
+      "from": "overview",
+      "to": "the-creation-table",
+      "waypointsThree": [
+        [
+          0.0,
+          1.66,
+          -0.35
+        ],
+        [
+          -1.72,
+          1.62,
+          -2.25
+        ]
+      ]
+    },
+    {
+      "from": "overview",
+      "to": "the-evidence-wall",
+      "waypointsThree": [
+        [
+          0.0,
+          1.66,
+          -0.35
+        ],
+        [
+          -0.35,
+          1.58,
+          -2.15
+        ]
+      ]
+    },
+    {
+      "from": "overview",
+      "to": "the-craft",
+      "waypointsThree": [
+        [
+          0.0,
+          1.66,
+          -0.35
+        ],
+        [
+          0.92,
+          1.32,
+          -2.28
+        ]
+      ]
+    },
+    {
+      "from": "overview",
+      "to": "the-conversation",
+      "waypointsThree": [
+        [
+          0.0,
+          1.66,
+          -0.35
+        ],
+        [
+          0.22,
+          1.44,
+          -1.92
+        ]
+      ]
+    },
+    {
+      "from": "the-arrival",
+      "to": "the-creation-table",
+      "waypointsThree": [
+        [
+          -1.18,
+          1.56,
+          1.25
+        ],
+        [
+          0.65,
+          1.46,
+          -1.85
+        ],
+        [
+          -1.72,
+          1.62,
+          -2.25
+        ]
+      ]
+    },
+    {
+      "from": "the-arrival",
+      "to": "the-evidence-wall",
+      "waypointsThree": [
+        [
+          -1.18,
+          1.56,
+          1.25
+        ],
+        [
+          -0.35,
+          1.58,
+          -2.15
+        ]
+      ]
+    },
+    {
+      "from": "the-arrival",
+      "to": "the-craft",
+      "waypointsThree": [
+        [
+          -1.18,
+          1.56,
+          1.25
+        ],
+        [
+          0.92,
+          1.32,
+          -2.28
+        ]
+      ]
+    },
+    {
+      "from": "the-arrival",
+      "to": "the-conversation",
+      "waypointsThree": [
+        [
+          -1.18,
+          1.56,
+          1.25
+        ],
+        [
+          0.22,
+          1.44,
+          -1.92
+        ]
+      ]
+    },
+    {
+      "from": "the-creation-table",
+      "to": "the-evidence-wall",
+      "waypointsThree": [
+        [
+          -1.72,
+          1.62,
+          -2.25
+        ],
+        [
+          -0.35,
+          1.58,
+          -2.15
+        ]
+      ]
+    },
+    {
+      "from": "the-creation-table",
+      "to": "the-craft",
+      "waypointsThree": [
+        [
+          -1.72,
+          1.62,
+          -2.25
+        ],
+        [
+          0.92,
+          1.32,
+          -2.28
+        ]
+      ]
+    },
+    {
+      "from": "the-creation-table",
+      "to": "the-conversation",
+      "waypointsThree": [
+        [
+          -1.72,
+          1.62,
+          -2.25
+        ],
+        [
+          0.22,
+          1.44,
+          -1.92
+        ]
+      ]
+    },
+    {
+      "from": "the-evidence-wall",
+      "to": "the-craft",
+      "waypointsThree": [
+        [
+          -0.35,
+          1.58,
+          -2.15
+        ],
+        [
+          0.92,
+          1.32,
+          -2.28
+        ]
+      ]
+    },
+    {
+      "from": "the-evidence-wall",
+      "to": "the-conversation",
+      "waypointsThree": [
+        [
+          -0.35,
+          1.58,
+          -2.15
+        ],
+        [
+          0.22,
+          1.44,
+          -1.92
+        ]
+      ]
+    },
+    {
+      "from": "the-craft",
+      "to": "the-conversation",
+      "waypointsThree": [
+        [
+          0.92,
+          1.32,
+          -2.28
+        ],
+        [
+          0.22,
+          1.44,
+          -1.92
+        ]
+      ]
+    }
+  ]
+}

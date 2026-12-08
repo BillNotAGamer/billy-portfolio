@@ -460,6 +460,13 @@ h3 {
   letter-spacing: -0.055em;
 }
 
+.case-contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.15rem;
+}
+
 .case-contact > p:not(.eyebrow) {
   max-width: 36rem;
 }
