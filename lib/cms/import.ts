@@ -25,6 +25,7 @@ import {
   seedGallery,
   seedProfile,
   seedSignature,
+  seedStudio,
   seedWorks,
 } from "./seed";
 import { createItem, publishItem, saveDraft } from "./service";
@@ -61,6 +62,27 @@ export async function importRepositoryContent(db: Database, actor: Actor) {
     idOf.set(work.slug, id);
     report.created.push(`work:${work.slug}`);
   }
+  const existingPubs = await db.select().from(publication);
+  const pubLocalesByItem = new Map<string, Set<string>>();
+  for (const p of existingPubs) {
+    const set = pubLocalesByItem.get(p.itemId) ?? new Set<string>();
+    set.add(p.locale);
+    pubLocalesByItem.set(p.itemId, set);
+  }
+  const archivedIds = new Set(
+    existing.filter((e) => e.archivedAt).map((e) => e.id),
+  );
+  const workIdBySlug: Record<string, string> = {};
+  const publishedOrCreatingWorkIds = new Set<string>();
+  for (const [slug, itemId] of idOf.entries()) {
+    if (archivedIds.has(itemId)) continue;
+    workIdBySlug[slug] = itemId;
+    const isCreatedNow = report.created.includes(`work:${slug}`);
+    const locales = pubLocalesByItem.get(itemId);
+    if (isCreatedNow || (locales && LOCALES.every((l) => locales.has(l)))) {
+      publishedOrCreatingWorkIds.add(itemId);
+    }
+  }
   const singletons = [
     {
       kind: "signature" as const,
@@ -80,6 +102,16 @@ export async function importRepositoryContent(db: Database, actor: Actor) {
       kind: "profile" as const,
       key: SINGLETONS.profile,
       payloads: seedProfile(),
+      slots: {} as Record<string, string>,
+      allowed: [] as readonly string[],
+    },
+    {
+      kind: "studio" as const,
+      key: SINGLETONS.studio,
+      payloads: seedStudio({
+        workIdBySlug,
+        publishedWorkIds: publishedOrCreatingWorkIds,
+      }),
       slots: {} as Record<string, string>,
       allowed: [] as readonly string[],
     },
@@ -116,7 +148,9 @@ export async function importRepositoryContent(db: Database, actor: Actor) {
         ? 1
         : key === SINGLETONS.gallery
           ? 2
-          : 3;
+          : key === SINGLETONS.profile
+            ? 3
+            : 4;
   for (const item of items.sort(
     (a, b) => order(a.internalKey) - order(b.internalKey),
   )) {
@@ -141,6 +175,76 @@ export async function importRepositoryContent(db: Database, actor: Actor) {
       detail: { created: report.created },
     });
   return report;
+}
+
+/**
+ * Idempotent bootstrap of the Private Studio singleton onto an existing v1.1.0 database.
+ * Never overwrites an existing Studio record and never mutates Museum items.
+ */
+export async function importStudioContent(
+  db: Database,
+  actor: Actor,
+  options: { publish?: boolean } = {},
+) {
+  const [existing] = await db
+    .select()
+    .from(contentItem)
+    .where(eq(contentItem.internalKey, SINGLETONS.studio));
+  if (existing) {
+    return { itemId: existing.id, created: false, published: false };
+  }
+  const [items, slugs, pubs] = await Promise.all([
+    db.select().from(contentItem),
+    db.select().from(workSlug),
+    db.select().from(publication),
+  ]);
+  const archivedIds = new Set(
+    items.filter((i) => i.archivedAt).map((i) => i.id),
+  );
+  const pubLocalesByItem = new Map<string, Set<string>>();
+  for (const p of pubs) {
+    const set = pubLocalesByItem.get(p.itemId) ?? new Set<string>();
+    set.add(p.locale);
+    pubLocalesByItem.set(p.itemId, set);
+  }
+  const workIdBySlug: Record<string, string> = {};
+  const publishedWorkIds = new Set<string>();
+  for (const s of slugs) {
+    if (archivedIds.has(s.itemId)) continue;
+    workIdBySlug[s.slug] = s.itemId;
+    const locales = pubLocalesByItem.get(s.itemId);
+    if (locales && LOCALES.every((l) => locales.has(l))) {
+      publishedWorkIds.add(s.itemId);
+    }
+  }
+  const payloads = seedStudio({ workIdBySlug, publishedWorkIds });
+  const itemId = await db.transaction((tx) =>
+    createItem(tx, actor, {
+      kind: "studio",
+      payloads,
+    }),
+  );
+  let published = false;
+  if (options.publish !== false) {
+    const drafts = await db
+      .select()
+      .from(contentDraft)
+      .where(eq(contentDraft.itemId, itemId));
+    const expected = Object.fromEntries(
+      drafts.map((d) => [d.locale, d.version]),
+    ) as Record<"en" | "vi", number>;
+    await publishItem(db, actor, {
+      itemId,
+      expected,
+      operationId: token(),
+    });
+    published = true;
+  }
+  await audit(db, actor, "content.imported", {
+    itemId,
+    detail: { key: SINGLETONS.studio, created: true, published },
+  });
+  return { itemId, created: true, published };
 }
 
 /**

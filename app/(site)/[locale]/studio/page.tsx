@@ -1,33 +1,42 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ImmersiveStudio } from "@/components/studio/immersive/immersive-studio";
 import {
-  StudioInvitation,
-  StudioSolutions,
-  StudioEvidence,
-  StudioMethod,
   StudioConversation,
+  StudioEvidence,
+  StudioInvitation,
+  StudioMethod,
+  StudioSolutions,
 } from "@/components/studio/studio-chapters";
 import { isLocale } from "@/content/portfolio";
-import { getStudioContent } from "@/content/studio";
+import { indexable, publicMetadata } from "@/lib/site";
 import { STUDIO_OG_ARTWORK } from "@/lib/studio/artwork";
 import { readStudioPublicData } from "@/lib/studio/evidence";
-import { indexable, publicMetadata } from "@/lib/site";
 
-type Props = { params: Promise<{ locale: string }> };
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const copy = getStudioContent(locale);
+  const data = await readStudioPublicData(locale);
+  const copy = data.copy;
+
   const metadata = publicMetadata({
     locale,
     path: "/studio",
     title:
       locale === "vi" ? "Không gian Studio 3D" : "The Private Studio in 3D",
     description: copy.meta.description,
-    image: { ...STUDIO_OG_ARTWORK, alt: copy.meta.ogAlt },
+    image: {
+      url: STUDIO_OG_ARTWORK.url,
+      width: STUDIO_OG_ARTWORK.width,
+      height: STUDIO_OG_ARTWORK.height,
+      alt: copy.meta.ogAlt,
+    },
   });
+
   return {
     ...metadata,
     alternates: {
@@ -38,18 +47,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function Studio({ params }: Props) {
+export default async function ImmersiveStudioPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const copy = getStudioContent(locale);
-  const data = await readStudioPublicData(
-    locale,
-    copy.evidence.billyEntry.title,
-  );
-  const props = { locale, copy, data };
+
+  const data = await readStudioPublicData(locale);
+  const props = { locale, copy: data.copy, data };
   return (
     <ImmersiveStudio
       locale={locale}
+      invitationHeadline={data.copy.invitation.headline}
+      inquiryLabel={data.copy.chrome.primaryCta}
       chapters={{
         "the-arrival": <StudioInvitation {...props} immersive />,
         "the-creation-table": <StudioSolutions {...props} />,

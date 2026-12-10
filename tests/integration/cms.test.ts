@@ -15,6 +15,7 @@ import {
   LOCALES,
   type WorkPayload,
   type GalleryPayload,
+  type StudioPayload,
 } from "../../lib/cms/payloads";
 import {
   CmsError,
@@ -35,9 +36,11 @@ import {
   galleryId,
   op,
   signatureId,
+  studioId,
   testOwner,
   workIdBySlug,
 } from "./support";
+import { projectStudioBundle } from "../../lib/studio/evidence";
 
 const strip = (m: ReturnType<typeof toMuseum>) => ({
   ...m,
@@ -82,8 +85,8 @@ describe("isolation of the schema from Supabase's Data API roles", () => {
 describe("import and publication", () => {
   it("imports the verified content and publishes it unchanged (database round trip)", async () => {
     const report = await importRepositoryContent(db(), SYSTEM);
-    expect(report.created).toHaveLength(6);
-    expect(report.published).toHaveLength(6);
+    expect(report.created).toHaveLength(7);
+    expect(report.published).toHaveLength(7);
     for (const locale of LOCALES) {
       const fromDb = toMuseum(
         await readBundle(db(), locale, "published"),
@@ -517,5 +520,104 @@ describe("unpublishing", () => {
         slots: { "exhibit-a": await workIdBySlug("freight-operations") },
       }),
     ).rejects.toMatchObject({ code: "validation" });
+  });
+});
+
+describe("Private Studio CMS (CURATOR-01)", () => {
+  it("isolates Studio drafts, publishes EN+VI atomically, and enforces published-only Evidence references", async () => {
+    const owner = await testOwner();
+    const id = await studioId();
+    const original = await drafts(id);
+    const enOriginal = (original.payloads.en as StudioPayload).text.invitation
+      .headline;
+
+    // 1. Draft edits stay private and appear only in draft preview
+    const nextPayloads = {
+      en: structuredClone(original.payloads.en) as StudioPayload,
+      vi: structuredClone(original.payloads.vi) as StudioPayload,
+    };
+    nextPayloads.en.text.invitation.headline = "Studio draft headline (EN)";
+    nextPayloads.vi.text.invitation.headline = "Tiêu đề bản nháp Studio (VI)";
+    const saved = await saveDraft(db(), owner, {
+      itemId: id,
+      expected: original.expected,
+      payloads: nextPayloads,
+    });
+
+    const pubBefore = projectStudioBundle(
+      "en",
+      await readBundle(db(), "en", "published"),
+      publicMediaUrl,
+    );
+    expect(pubBefore.copy.invitation.headline).toBe(enOriginal);
+    const draftPreview = projectStudioBundle(
+      "en",
+      await readBundle(db(), "en", "draft"),
+      publicMediaUrl,
+    );
+    expect(draftPreview.copy.invitation.headline).toBe(
+      "Studio draft headline (EN)",
+    );
+
+    // 2. Publishing updates both EN & VI atomically
+    await publishItem(db(), owner, {
+      itemId: id,
+      expected: saved.versions,
+      operationId: op(),
+    });
+    const pubEn = projectStudioBundle(
+      "en",
+      await readBundle(db(), "en", "published"),
+      publicMediaUrl,
+    );
+    const pubVi = projectStudioBundle(
+      "vi",
+      await readBundle(db(), "vi", "published"),
+      publicMediaUrl,
+    );
+    expect(pubEn.copy.invitation.headline).toBe("Studio draft headline (EN)");
+    expect(pubVi.copy.invitation.headline).toBe("Tiêu đề bản nháp Studio (VI)");
+
+    // 3. Cannot publish a visible Evidence entry referencing an unpublished project
+    const unpublishedWorkId = await createWork(db(), owner, {
+      slug: "studio-draft-only-work",
+      title: { en: "Draft Only Project", vi: "Dự án nháp" },
+    });
+    const withDraftRef = await drafts(id);
+    for (const locale of LOCALES) {
+      const p = withDraftRef.payloads[locale] as StudioPayload;
+      p.shared.evidence.projects.push({
+        workId: unpublishedWorkId,
+        visible: true,
+        solutions: ["custom-software-platforms"],
+        mediaAssetId: null,
+      });
+    }
+    const savedWithDraftRef = await saveDraft(db(), owner, {
+      itemId: id,
+      expected: withDraftRef.expected,
+      payloads: withDraftRef.payloads,
+    });
+    await expect(
+      publishItem(db(), owner, {
+        itemId: id,
+        expected: savedWithDraftRef.versions,
+        operationId: op(),
+      }),
+    ).rejects.toMatchObject({ code: "validation" });
+
+    // 4. Restoring original Studio payloads succeeds and cleans up unpublished test work
+    const cur = await drafts(id);
+    const restored = await saveDraft(db(), owner, {
+      itemId: id,
+      expected: cur.expected,
+      payloads: original.payloads,
+    });
+    await publishItem(db(), owner, {
+      itemId: id,
+      expected: restored.versions,
+      operationId: op(),
+    });
+    await deleteUnpublishedWork(db(), owner, unpublishedWorkId);
   });
 });

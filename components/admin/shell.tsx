@@ -11,6 +11,7 @@ const NAV = [
   { href: "/admin/media", label: "Media Library", icon: "▣" },
   { href: "/admin/gallery", label: "Gallery Curator", icon: "▥" },
   { href: "/admin/museum", label: "Museum Content", icon: "◰" },
+  { href: "/admin/studio", label: "Private Studio", icon: "◫" },
   { href: "/admin/publishing", label: "Publishing", icon: "◎" },
   { href: "/admin/account", label: "Account & Security", icon: "◇" },
 ];
@@ -82,6 +83,9 @@ export function AdminNav({
         </span>
         <a href="/en" target="_blank" rel="noreferrer">
           Open the museum ↗
+        </a>
+        <a href="/en/studio" target="_blank" rel="noreferrer">
+          Open the studio ↗
         </a>
         <SignOut />
       </div>

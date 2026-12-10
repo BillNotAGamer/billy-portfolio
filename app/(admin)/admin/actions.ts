@@ -11,6 +11,7 @@ import {
   requireOwnerMutation,
 } from "@/lib/auth/owner";
 import { audit } from "@/lib/cms/audit";
+import { importStudioContent } from "@/lib/cms/import";
 import type { Issue } from "@/lib/cms/payloads";
 import { PUBLIC_TAG } from "@/lib/cms/public";
 import {
@@ -330,6 +331,24 @@ export async function refreshPublicPages(input: { csrf: string }) {
     const owner = await requireOwnerMutation({ csrf: v.csrf });
     refreshPublicSite();
     await audit(database(), actorOf(owner), "cache.revalidated");
+  });
+}
+
+/**
+ * Idempotently initializes the Private Studio singleton draft from the verified v1.1.0 baseline.
+ * Never overwrites an existing Studio record and never publishes automatically.
+ */
+export async function initializeStudioContent(input: { csrf: string }) {
+  return run(async () => {
+    const v = z.object({ csrf }).parse(input);
+    const owner = await requireOwnerMutation({ csrf: v.csrf });
+    const res = await importStudioContent(database(), actorOf(owner), {
+      publish: false,
+    });
+    revalidatePath("/admin/studio");
+    revalidatePath("/admin");
+    revalidatePath("/admin/publishing");
+    return res;
   });
 }
 

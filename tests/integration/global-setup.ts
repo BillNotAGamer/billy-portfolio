@@ -6,6 +6,83 @@ import {
   removeTestFolder,
 } from "../../lib/db/testing";
 
+export type FixtureSetupHooks = {
+  /** Optional test-only hook invoked after schema creation and role creation to verify S-05 rollback. */
+  afterRoleGrant?: (ctx: {
+    schema: string;
+    role: string | null;
+  }) => Promise<void>;
+};
+
+/**
+ * Provision one disposable schema (and optional least-privilege runtime role) with
+ * exception-safe cleanup (S-05): if any post-schema initialization step fails, only the
+ * resources created by this fixture run are dropped, residual cleanup errors are logged,
+ * and the original error is rethrown.
+ */
+export async function provisionTestFixture(
+  url: string,
+  options: { runtimeRole: boolean; hooks?: FixtureSetupHooks },
+) {
+  const name = await createTestSchema(url);
+  let role: string | null = null;
+  try {
+    if (options.runtimeRole) {
+      role = `billy_it_rt_${name.slice("billy_it_".length)}`;
+      const sql = postgres(url, { max: 1, ssl: "require", onnotice: () => {} });
+      try {
+        const [{ v }] = await sql<
+          { v: string }[]
+        >`select current_setting('server_version_num')::int as v`;
+        await sql.begin(async (tx) => {
+          await tx.unsafe(`CREATE ROLE "${role}" NOLOGIN NOINHERIT`);
+          await tx.unsafe(
+            Number(v) >= 160000
+              ? `GRANT "${role}" TO CURRENT_USER WITH SET TRUE, INHERIT TRUE`
+              : `GRANT "${role}" TO CURRENT_USER`,
+          );
+          for (const statement of runtimeGrants(name, role!))
+            await tx.unsafe(statement);
+        });
+      } finally {
+        await sql.end({ timeout: 5 });
+      }
+    }
+    if (options.hooks?.afterRoleGrant) {
+      await options.hooks.afterRoleGrant({ schema: name, role });
+    }
+    return { schema: name, role };
+  } catch (err) {
+    const residual: string[] = [];
+    if (role) {
+      const sql = postgres(url, { max: 1, ssl: "require", onnotice: () => {} });
+      try {
+        await sql.unsafe(`DROP OWNED BY "${role}"`).catch(() => undefined);
+        await sql.unsafe(`DROP ROLE IF EXISTS "${role}"`);
+      } catch (cleanupErr) {
+        residual.push(
+          `role ${role}: ${cleanupErr instanceof Error ? cleanupErr.message : String(cleanupErr)}`,
+        );
+      } finally {
+        await sql.end({ timeout: 5 }).catch(() => undefined);
+      }
+    }
+    try {
+      await dropTestSchema(url, name);
+    } catch (cleanupErr) {
+      residual.push(
+        `schema ${name}: ${cleanupErr instanceof Error ? cleanupErr.message : String(cleanupErr)}`,
+      );
+    }
+    if (residual.length) {
+      console.error(
+        `[S-05 cleanup residual] failed to clean fixture resources: ${residual.join("; ")}`,
+      );
+    }
+    throw err;
+  }
+}
+
 /**
  * One disposable schema and one ImageKit test folder per run; both removed at the end.
  * With BILLY_IT_RUNTIME_ROLE=1 the whole suite also runs as a disposable least-privilege runtime
@@ -13,43 +90,29 @@ import {
  */
 export default async function setup() {
   const url = process.env.SUPABASE_DATABASE_URL;
+  const pgOnly = process.env.BILLY_IT_PG_ONLY === "1";
+  const imageKitValid =
+    pgOnly ||
+    (Boolean(process.env.IMAGEKIT_PRIVATE_KEY) &&
+      process.env.IMAGEKIT_PRIVATE_KEY ===
+        process.env.BILLY_IT_IMAGEKIT_PRIVATE_KEY);
   if (
     process.env.BILLY_IT_NON_PRODUCTION !== "1" ||
     !url ||
     url !== process.env.BILLY_IT_DATABASE_URL ||
-    !process.env.IMAGEKIT_PRIVATE_KEY ||
-    process.env.IMAGEKIT_PRIVATE_KEY !==
-      process.env.BILLY_IT_IMAGEKIT_PRIVATE_KEY
+    !imageKitValid
   ) {
     throw new Error(
       "Use npm run test:integration with dedicated non-production fixtures.",
     );
   }
-  const name = await createTestSchema(url);
+  const { schema: name, role } = await provisionTestFixture(url, {
+    runtimeRole: process.env.BILLY_IT_RUNTIME_ROLE === "1",
+  });
   process.env.BILLY_DB_SCHEMA = name;
   process.env.BILLY_IT_FOLDER = `/billy-it/${name}`;
   console.log(`integration schema: ${name}`);
-  let role: string | null = null;
-  if (process.env.BILLY_IT_RUNTIME_ROLE === "1") {
-    role = `billy_it_rt_${name.slice("billy_it_".length)}`;
-    const sql = postgres(url, { max: 1, ssl: "require", onnotice: () => {} });
-    try {
-      const [{ v }] = await sql<
-        { v: string }[]
-      >`select current_setting('server_version_num')::int as v`;
-      await sql.begin(async (tx) => {
-        await tx.unsafe(`CREATE ROLE "${role}" NOLOGIN NOINHERIT`);
-        await tx.unsafe(
-          Number(v) >= 160000
-            ? `GRANT "${role}" TO CURRENT_USER WITH SET TRUE, INHERIT TRUE`
-            : `GRANT "${role}" TO CURRENT_USER`,
-        );
-        for (const statement of runtimeGrants(name, role!))
-          await tx.unsafe(statement);
-      });
-    } finally {
-      await sql.end({ timeout: 5 });
-    }
+  if (role) {
     process.env.BILLY_DB_ROLE = role;
     console.log(`runtime role for this run: ${role}`);
   }
@@ -70,7 +133,7 @@ export default async function setup() {
         await sql.end({ timeout: 5 });
       }
     }
-    if (process.env.IMAGEKIT_PRIVATE_KEY)
+    if (!pgOnly && process.env.IMAGEKIT_PRIVATE_KEY)
       console.log(
         "test folder:",
         await removeTestFolder(

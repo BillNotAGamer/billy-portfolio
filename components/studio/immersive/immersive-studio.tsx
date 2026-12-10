@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import {
@@ -287,9 +287,13 @@ function useStudioScene(attempt: number) {
 export function ImmersiveStudio({
   locale,
   chapters,
+  invitationHeadline,
+  inquiryLabel,
 }: {
   locale: Locale;
   chapters: Record<Destination, ReactNode>;
+  invitationHeadline?: string;
+  inquiryLabel?: string;
 }) {
   const [attempt, setAttempt] = useState(0);
   const [query, setQuery] = useState("");
@@ -434,7 +438,14 @@ export function ImmersiveStudio({
           className={s.canvas}
           aria-hidden="true"
         />
-        {fallback ? null : <StudioThreshold key={attempt} locale={locale} ready={!loading} />}
+        {fallback ? null : (
+          <StudioThreshold
+            key={attempt}
+            locale={locale}
+            ready={!loading}
+            invitationHeadline={invitationHeadline}
+          />
+        )}
         <header className={s.header}>
           <div hidden={loading}>
             <p>{copy.chapter}</p>
@@ -507,7 +518,7 @@ export function ImmersiveStudio({
                   type="button"
                   onClick={() => choose("the-conversation")}
                 >
-                  {copy.inquiry}
+                  {inquiryLabel ?? copy.inquiry}
                 </button>
               ) : null}
               <nav

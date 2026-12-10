@@ -360,11 +360,329 @@ const envelope = <K extends string, S extends z.ZodType, T extends z.ZodType>(
     })
     .strict();
 
+// ---- Private Studio -------------------------------------------------------------------------
+
+export const SOLUTION_IDS = [
+  "digital-brand-experiences",
+  "business-operations-automation",
+  "custom-software-platforms",
+  "technical-consulting-architecture",
+  "digital-product-reinvention",
+] as const;
+export type StudioSolutionId = (typeof SOLUTION_IDS)[number];
+
+export const METHOD_STAGE_IDS = [
+  "discover",
+  "architect",
+  "design-build",
+  "validate",
+  "deliver",
+] as const;
+export type StudioMethodStageId = (typeof METHOD_STAGE_IDS)[number];
+
+export const ENGAGEMENT_MODEL_IDS = [
+  "end-to-end-product-development",
+  "technical-advisory-consulting",
+  "long-term-technical-partnership",
+] as const;
+export type StudioEngagementModelId = (typeof ENGAGEMENT_MODEL_IDS)[number];
+
+const solutionIdSchema = z.enum(SOLUTION_IDS);
+const methodStageIdSchema = z.enum(METHOD_STAGE_IDS);
+const engagementModelIdSchema = z.enum(ENGAGEMENT_MODEL_IDS);
+
+export const studioEvidenceProjectShared = z
+  .object({
+    /** Existing CMS work item UUID (or canonical slug in offline repository mode). */
+    workId: line(120).refine((s) => s.trim().length > 0, {
+      message: "Project identifier is required.",
+    }),
+    /** Independent Studio Evidence Wall visibility (does not change Museum visibility). */
+    visible: z.boolean(),
+    /** Solution pillars this project evidences inside the Studio. */
+    solutions: z
+      .array(solutionIdSchema)
+      .max(SOLUTION_IDS.length)
+      .refine((ids) => new Set(ids).size === ids.length, {
+        message: "Duplicate solution mapping.",
+      }),
+    /** Optional approved Media Library image displayed for this project in Studio Evidence. */
+    mediaAssetId: z.uuid().nullable(),
+  })
+  .strict();
+
+export const studioShared = z
+  .object({
+    /** Display order of the five canonical solution pillars (stable IDs preserved). */
+    solutionOrder: z
+      .array(solutionIdSchema)
+      .length(SOLUTION_IDS.length)
+      .refine((ids) => new Set(ids).size === SOLUTION_IDS.length, {
+        message: "Every solution must appear once.",
+      }),
+    evidence: z
+      .object({
+        /** Whether BILLY itself is shown as live architectural proof on the Evidence Wall. */
+        showBillyEntry: z.boolean(),
+        /** Solution pillars evidenced by BILLY itself. */
+        billySolutions: z
+          .array(solutionIdSchema)
+          .max(SOLUTION_IDS.length)
+          .refine((ids) => new Set(ids).size === ids.length, {
+            message: "Duplicate solution mapping.",
+          }),
+        /** Ordered list of curated CMS projects for the Studio Evidence Wall. */
+        projects: z
+          .array(studioEvidenceProjectShared)
+          .max(30)
+          .refine(
+            (items) =>
+              new Set(items.map((item) => item.workId)).size === items.length,
+            {
+              message:
+                "Each project may appear at most once in the Studio Evidence Wall.",
+            },
+          ),
+      })
+      .strict(),
+  })
+  .strict();
+
+const studioSolutionItemText = z
+  .object({
+    id: solutionIdSchema,
+    number: line(12),
+    title: line(160),
+    tagline: clean(400),
+    relevantTo: clean(500),
+    challenge: clean(1400),
+    whenAppropriate: clean(1400),
+    approach: clean(1400),
+    deliverables: lines(300, 12),
+  })
+  .strict();
+
+const studioEvidenceProjectOverrideText = z
+  .object({
+    summary: clean(1600).optional(),
+    mediaAlt: clean(500).optional(),
+    mediaCaption: clean(500).optional(),
+  })
+  .strict();
+
+const studioMethodStageText = z
+  .object({
+    id: methodStageIdSchema,
+    number: line(12),
+    title: line(120),
+    summary: clean(1200),
+    commercialValue: clean(1200),
+    focus: clean(500),
+  })
+  .strict();
+
+const studioEngagementItemText = z
+  .object({
+    id: engagementModelIdSchema,
+    number: line(12),
+    title: line(160),
+    bestFor: clean(1000),
+    summary: clean(1200),
+    howItWorks: lines(360, 8),
+  })
+  .strict();
+
+const studioShareItemText = z
+  .object({
+    title: line(180),
+    detail: clean(600),
+  })
+  .strict();
+
+export const studioText = z
+  .object({
+    meta: z
+      .object({
+        title: line(180),
+        description: clean(500),
+        ogAlt: clean(320),
+      })
+      .strict(),
+    chrome: z
+      .object({
+        currentLocationLabel: line(120),
+        primaryCta: line(120),
+        footerNote: clean(320),
+        footerChapter: line(180),
+        sections: z
+          .object({
+            solutions: line(80),
+            evidence: line(80),
+            method: line(80),
+            conversation: line(80),
+          })
+          .strict(),
+      })
+      .strict(),
+    invitation: z
+      .object({
+        eyebrow: line(160),
+        identity: line(180),
+        headline: line(320),
+        positioning: clean(600),
+        narrative: clean(1600),
+        capabilities: lines(120, 8),
+        primaryCta: line(120),
+        secondaryCta: line(120),
+        pillars: z.tuple([line(120), line(120), line(120)]),
+      })
+      .strict(),
+    solutions: z
+      .object({
+        eyebrow: line(160),
+        title: line(320),
+        intro: clean(1400),
+        note: clean(1400),
+        noPublishedLink: clean(500),
+        items: z
+          .array(studioSolutionItemText)
+          .length(SOLUTION_IDS.length)
+          .refine(
+            (items) =>
+              new Set(items.map((item) => item.id)).size ===
+              SOLUTION_IDS.length,
+            {
+              message: "Every solution must appear once.",
+            },
+          ),
+      })
+      .strict(),
+    evidence: z
+      .object({
+        eyebrow: line(160),
+        title: line(320),
+        intro: clean(1400),
+        plateCaption: clean(400),
+        billyEntry: z
+          .object({
+            index: line(12),
+            category: line(180),
+            title: line(220),
+            summary: clean(1600),
+            highlights: lines(400, 6),
+            cta: line(120),
+            badge: line(120),
+          })
+          .strict(),
+        publishedWorksHeading: line(220),
+        readCaseStudy: line(120),
+        approvalPendingLabel: line(180).optional(),
+        documentedLabel: line(180).optional(),
+        openMuseumLabel: line(120).optional(),
+        conceptualVisualNote: clean(600),
+        mappedToLabel: line(120),
+        emptyState: z
+          .object({
+            title: line(240),
+            body: clean(1200),
+          })
+          .strict(),
+        unavailableState: z
+          .object({
+            title: line(240),
+            body: clean(1200),
+          })
+          .strict(),
+        projectOverrides: z.record(
+          line(120),
+          studioEvidenceProjectOverrideText,
+        ),
+      })
+      .strict(),
+    method: z
+      .object({
+        eyebrow: line(160),
+        title: line(320),
+        intro: clean(1400),
+        plateCaption: clean(400),
+        aiDisciplineTitle: line(240),
+        aiDisciplineBody: clean(1600),
+        stages: z
+          .array(studioMethodStageText)
+          .length(METHOD_STAGE_IDS.length)
+          .refine(
+            (stages) =>
+              new Set(stages.map((s) => s.id)).size === METHOD_STAGE_IDS.length,
+            {
+              message: "Every method stage must appear once.",
+            },
+          ),
+        engagements: z
+          .object({
+            eyebrow: line(160),
+            title: line(320),
+            intro: clean(1400),
+            bestForLabel: line(120),
+            commercialNote: clean(1000),
+            items: z
+              .array(studioEngagementItemText)
+              .length(ENGAGEMENT_MODEL_IDS.length)
+              .refine(
+                (items) =>
+                  new Set(items.map((item) => item.id)).size ===
+                  ENGAGEMENT_MODEL_IDS.length,
+                {
+                  message: "Every engagement model must appear once.",
+                },
+              ),
+          })
+          .strict(),
+      })
+      .strict(),
+    conversation: z
+      .object({
+        eyebrow: line(160),
+        title: line(320),
+        intro: clean(1400),
+        plateCaption: clean(400),
+        shareHeading: line(220),
+        shareItems: z.array(studioShareItemText).max(8),
+        channelsHeading: line(180),
+        directEmailLabel: line(120),
+        githubLabel: line(180),
+        linkedinLabel: line(180),
+        composer: z
+          .object({
+            heading: line(220),
+            intro: clean(800),
+            topicLabel: line(120),
+            topicDefault: line(180),
+            modelLabel: line(140),
+            modelAny: line(180),
+            contextLabel: line(180),
+            contextPlaceholder: clean(400),
+            constraintsLabel: line(180),
+            constraintsPlaceholder: clean(400),
+            openDraftCta: line(120),
+            copyEmailCta: line(120),
+            prefilledFromNote: line(220),
+            referenceProjectPrefix: line(160),
+            disclosure: clean(1000),
+            noJsNote: clean(500),
+            draftSubjectPrefix: line(180),
+          })
+          .strict(),
+      })
+      .strict(),
+  })
+  .strict();
+
 export const PAYLOADS = {
   work: envelope("work", workShared, workText),
   profile: envelope("profile", profileShared, profileText),
   signature: envelope("signature", noShared, signatureText),
   gallery: envelope("gallery", noShared, galleryText),
+  studio: envelope("studio", studioShared, studioText),
 } as const;
 export type PayloadKind = keyof typeof PAYLOADS;
 export type Payload<K extends PayloadKind> = z.output<(typeof PAYLOADS)[K]>;
@@ -372,8 +690,13 @@ export type WorkPayload = Payload<"work">;
 export type ProfilePayload = Payload<"profile">;
 export type SignaturePayload = Payload<"signature">;
 export type GalleryPayload = Payload<"gallery">;
+export type StudioPayload = Payload<"studio">;
 export type AnyPayload =
-  WorkPayload | ProfilePayload | SignaturePayload | GalleryPayload;
+  | WorkPayload
+  | ProfilePayload
+  | SignaturePayload
+  | GalleryPayload
+  | StudioPayload;
 
 /** Which content_item kind stores a payload kind. */
 export const ITEM_KIND_OF: Record<
@@ -384,12 +707,14 @@ export const ITEM_KIND_OF: Record<
   profile: "profile",
   signature: "exhibition",
   gallery: "exhibition",
+  studio: "profile",
 };
 /** Internal keys of the singleton items. */
 export const SINGLETONS = {
   profile: "museum-profile",
   signature: "exhibition:signature-collection",
   gallery: "exhibition:gallery-wing",
+  studio: "private-studio",
 } as const;
 
 export function parsePayload<K extends PayloadKind>(kind: K, value: unknown) {
@@ -403,6 +728,12 @@ export function mediaUses(payload: AnyPayload): Map<string, string> {
     uses.set("representative", payload.shared.image.assetId);
   if (payload.kind === "profile" && payload.shared.portrait)
     uses.set("maker-portrait", payload.shared.portrait.assetId);
+  if (payload.kind === "studio") {
+    for (const project of payload.shared.evidence.projects) {
+      if (project.mediaAssetId)
+        uses.set(`evidence:${project.workId}`, project.mediaAssetId);
+    }
+  }
   return uses;
 }
 
@@ -505,6 +836,135 @@ export function publishIssues(
           locale: "both",
           path: "shared.technologies",
           message: "List at least one technology.",
+        });
+    }
+    if (result.data.kind === "studio") {
+      const s = result.data;
+      if (s.text.invitation.capabilities.length === 0)
+        issues.push({
+          locale,
+          path: "text.invitation.capabilities",
+          message: "List at least one capability.",
+        });
+      if (s.text.evidence.billyEntry.highlights.length === 0)
+        issues.push({
+          locale,
+          path: "text.evidence.billyEntry.highlights",
+          message: "List at least one highlight.",
+        });
+      if (s.text.conversation.shareItems.length === 0)
+        issues.push({
+          locale,
+          path: "text.conversation.shareItems",
+          message: "List at least one conversation prompt.",
+        });
+      for (const item of s.text.solutions.items) {
+        if (item.deliverables.length === 0)
+          issues.push({
+            locale,
+            path: `text.solutions.items.${item.id}.deliverables`,
+            message: "List at least one deliverable.",
+          });
+      }
+      for (const item of s.text.method.engagements.items) {
+        if (item.howItWorks.length === 0)
+          issues.push({
+            locale,
+            path: `text.method.engagements.items.${item.id}.howItWorks`,
+            message: "List at least one collaboration point.",
+          });
+      }
+    }
+  }
+  // Optional Studio overrides & list parity across EN and VI.
+  if (parsed.en?.kind === "studio" && parsed.vi?.kind === "studio") {
+    const en = parsed.en.text;
+    const vi = parsed.vi.text;
+    if (en.conversation.shareItems.length !== vi.conversation.shareItems.length)
+      issues.push({
+        locale: "both",
+        path: "text.conversation.shareItems",
+        message: "English and Vietnamese need the same number of entries here.",
+      });
+    for (const [path, a, b] of [
+      [
+        "text.evidence.approvalPendingLabel",
+        en.evidence.approvalPendingLabel,
+        vi.evidence.approvalPendingLabel,
+      ],
+      [
+        "text.evidence.documentedLabel",
+        en.evidence.documentedLabel,
+        vi.evidence.documentedLabel,
+      ],
+      [
+        "text.evidence.openMuseumLabel",
+        en.evidence.openMuseumLabel,
+        vi.evidence.openMuseumLabel,
+      ],
+    ] as const) {
+      if ((a === undefined) !== (b === undefined)) {
+        issues.push({
+          locale: a === undefined ? "en" : "vi",
+          path,
+          message:
+            "Provide this customer-facing Evidence label in both languages, or clear both to use the default.",
+        });
+      }
+    }
+    const projectIds = new Set(
+      parsed.en.shared.evidence.projects.map((p) => p.workId),
+    );
+    for (const project of parsed.en.shared.evidence.projects) {
+      const enOv = en.evidence.projectOverrides[project.workId];
+      const viOv = vi.evidence.projectOverrides[project.workId];
+      if (Boolean(enOv?.summary) !== Boolean(viOv?.summary))
+        issues.push({
+          locale: enOv?.summary ? "vi" : "en",
+          path: `text.evidence.projectOverrides.${project.workId}.summary`,
+          message:
+            "Provide the Studio project summary in both languages, or leave both empty.",
+        });
+      if (Boolean(enOv?.mediaCaption) !== Boolean(viOv?.mediaCaption))
+        issues.push({
+          locale: enOv?.mediaCaption ? "vi" : "en",
+          path: `text.evidence.projectOverrides.${project.workId}.mediaCaption`,
+          message:
+            "Provide the Studio image caption in both languages, or leave both empty.",
+        });
+      if (project.mediaAssetId && project.visible) {
+        if (!enOv?.mediaAlt)
+          issues.push({
+            locale: "en",
+            path: `text.evidence.projectOverrides.${project.workId}.mediaAlt`,
+            message:
+              "Add alternative text for the selected Evidence Wall image before publishing.",
+          });
+        if (!viOv?.mediaAlt)
+          issues.push({
+            locale: "vi",
+            path: `text.evidence.projectOverrides.${project.workId}.mediaAlt`,
+            message:
+              "Add Vietnamese alternative text for the selected Evidence Wall image before publishing.",
+          });
+      }
+    }
+    for (const key of Object.keys(en.evidence.projectOverrides)) {
+      if (!projectIds.has(key))
+        issues.push({
+          locale: "en",
+          path: `text.evidence.projectOverrides.${key}`,
+          message:
+            "Override refers to a project not in the Studio Evidence list.",
+        });
+    }
+    for (const key of Object.keys(vi.evidence.projectOverrides)) {
+      if (!projectIds.has(key))
+        issues.push({
+          locale: "vi",
+          path: `text.evidence.projectOverrides.${key}`,
+          message:
+            "Override refers to a project not in the Studio Evidence list.",
         });
     }
   }

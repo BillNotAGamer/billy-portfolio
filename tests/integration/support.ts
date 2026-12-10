@@ -78,6 +78,7 @@ export const galleryId = async () => (await itemByKey(SINGLETONS.gallery)).id;
 export const signatureId = async () =>
   (await itemByKey(SINGLETONS.signature)).id;
 export const profileId = async () => (await itemByKey(SINGLETONS.profile)).id;
+export const studioId = async () => (await itemByKey(SINGLETONS.studio)).id;
 
 /** An in-memory provider whose failures can be switched on. */
 export function fakeProvider() {

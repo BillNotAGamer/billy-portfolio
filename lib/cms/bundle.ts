@@ -19,6 +19,7 @@ import {
   type Locale,
   type ProfilePayload,
   type SignaturePayload,
+  type StudioPayload,
 } from "./payloads";
 import {
   SEED_BAYS,
@@ -26,6 +27,7 @@ import {
   seedGallery,
   seedProfile,
   seedSignature,
+  seedStudio,
   seedWorks,
 } from "./seed";
 import type { Bundle, MediaRef } from "./view";
@@ -96,6 +98,7 @@ export async function readBundle(
         profile: null,
         signature: null,
         gallery: null,
+        studio: null,
         media: {},
       };
       const workIds = rows.filter((r) => r.kind === "work").map((r) => r.id);
@@ -194,12 +197,15 @@ export async function readBundle(
                 ),
               );
       const profileId = rows.find((r) => r.key === SINGLETONS.profile)?.id;
+      const studioId = rows.find((r) => r.key === SINGLETONS.studio)?.id;
       for (const m of mediaRows) {
         if (m.width == null || m.height == null) continue;
         const key =
           m.itemId === profileId
             ? `profile:${m.useKey}`
-            : `${m.itemId}:${m.useKey}`;
+            : m.itemId === studioId
+              ? `studio:${m.useKey}`
+              : `${m.itemId}:${m.useKey}`;
         bundle.media[key] = {
           ref: m.ref,
           width: m.width,
@@ -217,6 +223,9 @@ export async function readBundle(
         } else if (row.key === SINGLETONS.profile) {
           const parsed = parsePayload("profile", row.payload);
           if (parsed.success) bundle.profile = parsed.data;
+        } else if (row.key === SINGLETONS.studio) {
+          const parsed = parsePayload("studio", row.payload);
+          if (parsed.success) bundle.studio = parsed.data;
         } else if (row.key === SINGLETONS.signature) {
           const parsed = parsePayload("signature", row.payload);
           if (parsed.success)
@@ -268,6 +277,7 @@ export function repositoryBundle(locale: Locale): Bundle {
       payload: seedGallery()[locale] as GalleryPayload,
       slots: { ...SEED_BAYS },
     },
+    studio: seedStudio()[locale] as StudioPayload,
     media: {},
   };
 }

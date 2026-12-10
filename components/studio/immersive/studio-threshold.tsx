@@ -25,10 +25,12 @@ export function StudioThreshold({
   locale,
   crossing = false,
   ready = false,
+  invitationHeadline,
 }: {
   locale: Locale;
   crossing?: boolean;
   ready?: boolean;
+  invitationHeadline?: string;
 }) {
   const copy = labels[locale];
   const setClock = useCallback(
@@ -103,7 +105,7 @@ export function StudioThreshold({
         <p className="billy-threshold__chapter">{copy.chapter}</p>
         <h1 className="billy-threshold__title">{copy.title}</h1>
         <p className="billy-threshold__invitation">
-          {studioInvitationHeadline[locale]}
+          {invitationHeadline ?? studioInvitationHeadline[locale]}
         </p>
         <p
           className="billy-threshold__status"

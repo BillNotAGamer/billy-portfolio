@@ -12,6 +12,7 @@ export const dynamic = "force-dynamic";
 const KIND = {
   work: "Project",
   profile: "Museum rooms",
+  studio: "Private Studio",
   signature: "Grand Hall",
   gallery: "Gallery Wing",
 } as const;
@@ -34,9 +35,11 @@ export default async function PublishingPage() {
       ? `/admin/projects/${i.id}`
       : i.kind === "gallery"
         ? "/admin/gallery"
-        : i.kind === "signature"
-          ? "/admin/museum?room=grand-hall"
-          : "/admin/museum";
+        : i.kind === "studio"
+          ? "/admin/studio"
+          : i.kind === "signature"
+            ? "/admin/museum?room=grand-hall"
+            : "/admin/museum";
   return (
     <>
       <header className="a-head">

@@ -28,6 +28,7 @@ import {
 import { audit, type Actor } from "./audit";
 import {
   BAY_SLOTS,
+  ITEM_KIND_OF,
   LOCALES,
   SCHEMA_VERSION,
   SIGNATURE_SLOTS,
@@ -71,6 +72,7 @@ export function payloadKindOf(item: {
 }): PayloadKind {
   if (item.kind === "work") return "work";
   if (item.internalKey === SINGLETONS.profile) return "profile";
+  if (item.internalKey === SINGLETONS.studio) return "studio";
   if (item.internalKey === SINGLETONS.signature) return "signature";
   if (item.internalKey === SINGLETONS.gallery) return "gallery";
   throw new CmsError("state", "Unknown content item.");
@@ -207,12 +209,7 @@ export async function createItem(
 ) {
   {
     const id = randomUUID();
-    const itemKind =
-      input.kind === "work"
-        ? "work"
-        : input.kind === "profile"
-          ? "profile"
-          : "exhibition";
+    const itemKind = ITEM_KIND_OF[input.kind];
     const key =
       input.internalKey ??
       (input.kind === "work"
@@ -364,10 +361,42 @@ export async function saveDraft(
     ];
     await checkAssets(tx, assets, ["quarantined", "validated"]);
 
+    if (kind === "studio" && parsed.en.kind === "studio") {
+      const refIds = parsed.en.shared.evidence.projects.map((p) => p.workId);
+      if (refIds.length) {
+        const existingWorks = await tx
+          .select({ id: contentItem.id, archivedAt: contentItem.archivedAt })
+          .from(contentItem)
+          .where(
+            and(inArray(contentItem.id, refIds), eq(contentItem.kind, "work")),
+          )
+          .for("share");
+        const activeIds = new Set(
+          existingWorks.filter((w) => !w.archivedAt).map((w) => w.id),
+        );
+        const invalid = refIds.filter((id) => !activeIds.has(id));
+        if (invalid.length)
+          throw new CmsError(
+            "validation",
+            "Some selected Studio Evidence projects do not exist or are archived.",
+            invalid.map((id) => ({
+              locale: "both",
+              path: `shared.evidence.projects.${id}`,
+              message: "Project does not exist or is archived.",
+            })),
+          );
+      }
+    }
+
     if (input.slug !== undefined && kind === "work")
       await changeSlug(tx, item.id, input.slug);
     let reordered = false;
-    if (input.slots && kind !== "work" && kind !== "profile") {
+    if (
+      input.slots &&
+      kind !== "work" &&
+      kind !== "profile" &&
+      kind !== "studio"
+    ) {
       await replaceSlots(tx, item.id, kind, input.slots);
       reordered = true;
     }
@@ -619,6 +648,46 @@ export async function publishItem(
             message: "Project not published",
           })),
         );
+    }
+    // Studio Evidence Wall: every visible curated Work must itself be published in both languages.
+    if (kind === "studio" && payloads.en.kind === "studio") {
+      const visibleProjects = payloads.en.shared.evidence.projects.filter(
+        (p) => p.visible,
+      );
+      if (visibleProjects.length) {
+        const live = await tx
+          .select({ itemId: publication.itemId, locale: publication.locale })
+          .from(publication)
+          .innerJoin(contentItem, eq(contentItem.id, publication.itemId))
+          .where(
+            and(
+              inArray(
+                publication.itemId,
+                visibleProjects.map((p) => p.workId),
+              ),
+              eq(contentItem.kind, "work"),
+              isNotNull(publication.releaseId),
+              isNull(contentItem.archivedAt),
+            ),
+          )
+          .for("share");
+        const both = (id: string) =>
+          LOCALES.every((l) =>
+            live.some((p) => p.itemId === id && p.locale === l),
+          );
+        const missing = visibleProjects.filter((p) => !both(p.workId));
+        if (missing.length)
+          throw new CmsError(
+            "validation",
+            "Publish the visible Studio Evidence projects in both languages first, or hide them from the Studio Evidence Wall.",
+            missing.map((p) => ({
+              locale: "both",
+              path: `shared.evidence.projects.${p.workId}`,
+              message:
+                "Project is not published in both languages (or is archived).",
+            })),
+          );
+      }
     }
     const releases = {} as Record<Locale, string>;
     for (const locale of LOCALES) {
@@ -1100,11 +1169,13 @@ export async function listItems(db: Database) {
         ? payload.text.title
         : payload?.kind === "profile"
           ? "Light Court, Threshold & The Maker"
-          : payload?.kind === "signature"
-            ? "Grand Hall — Signature Collection"
-            : payload?.kind === "gallery"
-              ? "Gallery Wing"
-              : item.internalKey;
+          : payload?.kind === "studio"
+            ? "The Private Studio"
+            : payload?.kind === "signature"
+              ? "Grand Hall — Signature Collection"
+              : payload?.kind === "gallery"
+                ? "Gallery Wing"
+                : item.internalKey;
     return {
       id: item.id,
       kind: payloadKindOf(item),

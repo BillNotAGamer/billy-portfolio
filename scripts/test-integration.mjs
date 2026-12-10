@@ -3,17 +3,24 @@ import { fileURLToPath } from "node:url";
 
 // Fixture credentials come from the isolated runner process. Never load the
 // developer's .env files or fall back to the normal application variables.
-const fields = {
-  SUPABASE_DATABASE_URL: "DATABASE_URL",
-  IMAGEKIT_PUBLIC_KEY: "IMAGEKIT_PUBLIC_KEY",
-  IMAGEKIT_PRIVATE_KEY: "IMAGEKIT_PRIVATE_KEY",
-  IMAGEKIT_URL_ENDPOINT: "IMAGEKIT_URL_ENDPOINT",
-  BETTER_AUTH_SECRET: "AUTH_SECRET",
-};
+const pgOnly = process.env.BILLY_IT_PG_ONLY === "1";
+
+const requiredFields = pgOnly
+  ? {
+      SUPABASE_DATABASE_URL: "DATABASE_URL",
+      BETTER_AUTH_SECRET: "AUTH_SECRET",
+    }
+  : {
+      SUPABASE_DATABASE_URL: "DATABASE_URL",
+      IMAGEKIT_PUBLIC_KEY: "IMAGEKIT_PUBLIC_KEY",
+      IMAGEKIT_PRIVATE_KEY: "IMAGEKIT_PRIVATE_KEY",
+      IMAGEKIT_URL_ENDPOINT: "IMAGEKIT_URL_ENDPOINT",
+      BETTER_AUTH_SECRET: "AUTH_SECRET",
+    };
 
 const env = { ...process.env };
 const missing = [];
-for (const [applicationName, fixtureName] of Object.entries(fields)) {
+for (const [applicationName, fixtureName] of Object.entries(requiredFields)) {
   const name = `BILLY_IT_${fixtureName}`;
   const value = process.env[name];
   if (!value) missing.push(name);
@@ -22,6 +29,13 @@ for (const [applicationName, fixtureName] of Object.entries(fields)) {
     process.exit(1);
   }
   env[applicationName] = value;
+}
+
+if (pgOnly) {
+  // Never contact real ImageKit during PostgreSQL-only runs.
+  env.IMAGEKIT_PUBLIC_KEY = "pg_only_mock_public_key";
+  env.IMAGEKIT_PRIVATE_KEY = "pg_only_mock_private_key";
+  env.IMAGEKIT_URL_ENDPOINT = "https://ik.example.invalid/pg-only";
 }
 
 if (process.env.BILLY_IT_NON_PRODUCTION !== "1" || missing.length) {
@@ -40,17 +54,22 @@ if (process.env.BILLY_IT_NON_PRODUCTION !== "1" || missing.length) {
 for (const name of ["BILLY_DB_SCHEMA", "BILLY_DB_ROLE", "BILLY_IT_FOLDER"]) {
   delete env[name];
 }
+
+const extraArgs = process.argv.slice(2);
+const pgOnlyTargets =
+  pgOnly && extraArgs.length === 0
+    ? [
+        "tests/integration/cms.test.ts",
+        "tests/integration/runtime-role.test.ts",
+        "tests/integration/studio-operational.test.ts",
+      ]
+    : extraArgs;
+
 const manifest = import.meta.resolve("vitest/package.json");
 const cli = fileURLToPath(new URL("./vitest.mjs", manifest));
 const result = spawnSync(
   process.execPath,
-  [
-    cli,
-    "run",
-    "--config",
-    "vitest.integration.config.ts",
-    ...process.argv.slice(2),
-  ],
+  [cli, "run", "--config", "vitest.integration.config.ts", ...pgOnlyTargets],
   { env, stdio: "inherit" },
 );
 if (result.error) console.error("Could not start the integration test runner.");

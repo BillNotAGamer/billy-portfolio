@@ -20,6 +20,7 @@ import {
   seedGallery,
   seedProfile,
   seedSignature,
+  seedStudio,
   seedWorks,
 } from "../../lib/cms/seed";
 import { publicMediaUrl, toMuseum } from "../../lib/cms/view";
@@ -149,6 +150,7 @@ describe("payload contract", () => {
     expect(publishIssues("profile", seedProfile())).toEqual([]);
     expect(publishIssues("signature", seedSignature())).toEqual([]);
     expect(publishIssues("gallery", seedGallery())).toEqual([]);
+    expect(publishIssues("studio", seedStudio())).toEqual([]);
   });
 
   it("refuses incomplete, mismatched or unknown content", () => {

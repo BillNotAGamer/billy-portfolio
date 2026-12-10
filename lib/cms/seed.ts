@@ -7,14 +7,18 @@ import {
 } from "../../content/portfolio";
 import { getPublicEvidenceById } from "../../content/project-evidence";
 import { getSignatureCollection } from "../../content/signature-collection";
+import { STUDIO_CONTENT } from "../../content/studio";
 import {
   LOCALES,
   SCHEMA_VERSION,
+  SOLUTION_IDS,
   type CaseStudyNarrative,
   type GalleryPayload,
   type Locale,
   type ProfilePayload,
   type SignaturePayload,
+  type StudioPayload,
+  type StudioSolutionId,
   type WorkPayload,
 } from "./payloads";
 
@@ -305,5 +309,225 @@ export function seedGallery(): Record<Locale, GalleryPayload> {
       shared: {},
       text: { ...MUSEUM_TEXT[locale].gallery },
     };
+  return out;
+}
+
+/** Default v1.1.0 Studio Evidence Wall curation and solution relationships. */
+export const SEED_STUDIO_EVIDENCE: ReadonlyArray<{
+  slug: Project["slug"];
+  solutions: StudioSolutionId[];
+}> = [
+  {
+    slug: "freight-operations",
+    solutions: [
+      "business-operations-automation",
+      "custom-software-platforms",
+      "technical-consulting-architecture",
+    ],
+  },
+  {
+    slug: "hospitality-platform",
+    solutions: ["digital-brand-experiences", "custom-software-platforms"],
+  },
+  {
+    slug: "logistics-client-portal",
+    solutions: [
+      "custom-software-platforms",
+      "business-operations-automation",
+      "digital-product-reinvention",
+    ],
+  },
+];
+
+export const SEED_STUDIO_BILLY_SOLUTIONS: StudioSolutionId[] = [
+  "digital-brand-experiences",
+  "technical-consulting-architecture",
+];
+
+/**
+ * The verified v1.1.0 Private Studio commercial content as CMS payloads (EN & VI).
+ * When `workIdBySlug` is provided (database bootstrap), curated projects reference database
+ * content_item UUIDs; in offline repository mode, canonical slugs are used directly.
+ */
+export function seedStudio(options?: {
+  workIdBySlug?: Partial<Record<string, string>>;
+  publishedWorkIds?: ReadonlySet<string>;
+}): Record<Locale, StudioPayload> {
+  const workIdBySlug = options?.workIdBySlug;
+  const publishedWorkIds = options?.publishedWorkIds;
+  const projects = SEED_STUDIO_EVIDENCE.flatMap(({ slug, solutions }) => {
+    const workId = workIdBySlug ? workIdBySlug[slug] : slug;
+    if (!workId) return [];
+    const visible = publishedWorkIds ? publishedWorkIds.has(workId) : true;
+    return [
+      {
+        workId,
+        visible,
+        solutions: [...solutions],
+        mediaAssetId: null,
+      },
+    ];
+  });
+
+  const shared: StudioPayload["shared"] = {
+    solutionOrder: [...SOLUTION_IDS],
+    evidence: {
+      showBillyEntry: true,
+      billySolutions: [...SEED_STUDIO_BILLY_SOLUTIONS],
+      projects,
+    },
+  };
+
+  const out = {} as Record<Locale, StudioPayload>;
+  for (const locale of LOCALES) {
+    const c = STUDIO_CONTENT[locale];
+    out[locale] = {
+      schemaVersion: SCHEMA_VERSION,
+      kind: "studio",
+      locale,
+      shared: structuredClone(shared),
+      text: {
+        meta: {
+          title: c.meta.title,
+          description: c.meta.description,
+          ogAlt: c.meta.ogAlt,
+        },
+        chrome: {
+          currentLocationLabel: c.chrome.currentLocationLabel,
+          primaryCta: c.chrome.primaryCta,
+          footerNote: c.chrome.footerNote,
+          footerChapter: c.chrome.footerChapter,
+          sections: {
+            solutions: c.chrome.sections.solutions,
+            evidence: c.chrome.sections.evidence,
+            method: c.chrome.sections.method,
+            conversation: c.chrome.sections.conversation,
+          },
+        },
+        invitation: {
+          eyebrow: c.invitation.eyebrow,
+          identity: c.invitation.identity,
+          headline: c.invitation.headline,
+          positioning: c.invitation.positioning,
+          narrative: c.invitation.narrative,
+          capabilities: [...c.invitation.capabilities],
+          primaryCta: c.invitation.primaryCta,
+          secondaryCta: c.invitation.secondaryCta,
+          pillars: [
+            c.invitation.pillars[0],
+            c.invitation.pillars[1],
+            c.invitation.pillars[2],
+          ],
+        },
+        solutions: {
+          eyebrow: c.solutions.eyebrow,
+          title: c.solutions.title,
+          intro: c.solutions.intro,
+          note: c.solutions.note,
+          noPublishedLink: c.solutions.labels.noPublishedLink,
+          items: c.solutions.items.map((item) => ({
+            id: item.id,
+            number: item.number,
+            title: item.title,
+            tagline: item.tagline,
+            relevantTo: item.relevantTo,
+            challenge: item.challenge,
+            whenAppropriate: item.whenAppropriate,
+            approach: item.approach,
+            deliverables: [...item.deliverables],
+          })),
+        },
+        evidence: {
+          eyebrow: c.evidence.eyebrow,
+          title: c.evidence.title,
+          intro: c.evidence.intro,
+          plateCaption: c.evidence.plateCaption,
+          billyEntry: {
+            index: c.evidence.billyEntry.index,
+            category: c.evidence.billyEntry.category,
+            title: c.evidence.billyEntry.title,
+            summary: c.evidence.billyEntry.summary,
+            highlights: [...c.evidence.billyEntry.highlights],
+            cta: c.evidence.billyEntry.cta,
+            badge: c.evidence.billyEntry.badge,
+          },
+          publishedWorksHeading: c.evidence.labels.publishedWorksHeading,
+          readCaseStudy: c.evidence.labels.readCaseStudy,
+          approvalPendingLabel: c.evidence.labels.approvalPending,
+          documentedLabel: c.evidence.labels.documented,
+          openMuseumLabel: c.evidence.labels.openMuseum,
+          conceptualVisualNote: c.evidence.labels.conceptualVisualNote,
+          mappedToLabel: c.evidence.labels.mappedToLabel,
+          emptyState: { ...c.evidence.emptyState },
+          unavailableState: { ...c.evidence.unavailableState },
+          projectOverrides: {},
+        },
+        method: {
+          eyebrow: c.method.eyebrow,
+          title: c.method.title,
+          intro: c.method.intro,
+          plateCaption: c.method.plateCaption,
+          aiDisciplineTitle: c.method.aiDisciplineTitle,
+          aiDisciplineBody: c.method.aiDisciplineBody,
+          stages: c.method.stages.map((stage) => ({
+            id: stage.id,
+            number: stage.number,
+            title: stage.title,
+            summary: stage.summary,
+            commercialValue: stage.commercialValue,
+            focus: stage.focus,
+          })),
+          engagements: {
+            eyebrow: c.method.engagements.eyebrow,
+            title: c.method.engagements.title,
+            intro: c.method.engagements.intro,
+            bestForLabel: c.method.engagements.bestForLabel,
+            commercialNote: c.method.engagements.commercialNote,
+            items: c.method.engagements.items.map((item) => ({
+              id: item.id,
+              number: item.number,
+              title: item.title,
+              bestFor: item.bestFor,
+              summary: item.summary,
+              howItWorks: [...item.howItWorks],
+            })),
+          },
+        },
+        conversation: {
+          eyebrow: c.conversation.eyebrow,
+          title: c.conversation.title,
+          intro: c.conversation.intro,
+          plateCaption: c.conversation.plateCaption,
+          shareHeading: c.conversation.shareHeading,
+          shareItems: c.conversation.shareItems.map((item) => ({ ...item })),
+          channelsHeading: c.conversation.channelsHeading,
+          directEmailLabel: c.conversation.directEmailLabel,
+          githubLabel: c.conversation.githubLabel,
+          linkedinLabel: c.conversation.linkedinLabel,
+          composer: {
+            heading: c.conversation.composer.heading,
+            intro: c.conversation.composer.intro,
+            topicLabel: c.conversation.composer.topicLabel,
+            topicDefault: c.conversation.composer.topicDefault,
+            modelLabel: c.conversation.composer.modelLabel,
+            modelAny: c.conversation.composer.modelAny,
+            contextLabel: c.conversation.composer.contextLabel,
+            contextPlaceholder: c.conversation.composer.contextPlaceholder,
+            constraintsLabel: c.conversation.composer.constraintsLabel,
+            constraintsPlaceholder:
+              c.conversation.composer.constraintsPlaceholder,
+            openDraftCta: c.conversation.composer.openDraftCta,
+            copyEmailCta: c.conversation.composer.copyEmailCta,
+            prefilledFromNote: c.conversation.composer.prefilledFromNote,
+            referenceProjectPrefix:
+              c.conversation.composer.referenceProjectPrefix,
+            disclosure: c.conversation.composer.disclosure,
+            noJsNote: c.conversation.composer.noJsNote,
+            draftSubjectPrefix: c.conversation.composer.draftSubjectPrefix,
+          },
+        },
+      },
+    };
+  }
   return out;
 }

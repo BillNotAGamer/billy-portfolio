@@ -14,6 +14,7 @@ import type {
   Locale,
   ProfilePayload,
   SignaturePayload,
+  StudioPayload,
   WorkPayload,
 } from "./payloads";
 
@@ -42,7 +43,8 @@ export type Bundle = {
     slots: Record<string, string>;
   } | null;
   gallery: { payload: GalleryPayload; slots: Record<string, string> } | null;
-  /** Keyed `${itemId}:${useKey}`. */
+  studio?: StudioPayload | null;
+  /** Keyed `${itemId}:${useKey}` (or `profile:${useKey}` / `studio:${useKey}`). */
   media: Record<string, MediaRef>;
 };
 

@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { StudioExperience } from "@/components/studio/studio-experience";
 import { isLocale } from "@/content/portfolio";
-import { getStudioContent } from "@/content/studio";
+import { SITE_NAME, jsonLd, publicMetadata, siteOrigin } from "@/lib/site";
 import { STUDIO_OG_ARTWORK } from "@/lib/studio/artwork";
 import { readStudioPublicData } from "@/lib/studio/evidence";
-import { SITE_NAME, jsonLd, publicMetadata, siteOrigin } from "@/lib/site";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -16,7 +15,9 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  const copy = getStudioContent(locale);
+  const data = await readStudioPublicData(locale);
+  const copy = data.copy;
+
   return publicMetadata({
     locale,
     path: "/work-with-me",
@@ -31,15 +32,12 @@ export async function generateMetadata({
   });
 }
 
-export default async function StudioPage({ params }: PageProps) {
+export default async function WorkWithMePage({ params }: PageProps) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  const copy = getStudioContent(locale);
-  const data = await readStudioPublicData(
-    locale,
-    copy.evidence.billyEntry.title,
-  );
+  const data = await readStudioPublicData(locale);
+  const copy = data.copy;
 
   // Restrained, factual structured data only (no fabricated reviews, ratings, prices, or addresses).
   const origin = siteOrigin();

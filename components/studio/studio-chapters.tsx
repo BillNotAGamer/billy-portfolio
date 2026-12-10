@@ -240,56 +240,60 @@ export function StudioEvidence({ copy, data, locale }: StudioExperienceProps) {
         />
 
         {/* Verified Live Architectural Proof — BILLY Itself */}
-        <div className={styles.evidenceList}>
-          <article
-            className={styles.evidenceRow}
-            data-studio-evidence-item="billy-museum"
-          >
-            <span className={styles.evidenceRowNum} aria-hidden="true">
-              {copy.evidence.billyEntry.index}
-            </span>
-            <div>
-              <p className={styles.evidenceCategory}>
-                {copy.evidence.billyEntry.category}
-              </p>
-              <h3 className={styles.evidenceTitle}>
-                {copy.evidence.billyEntry.title}
-              </h3>
-              <span className={styles.evidenceStatusBadge}>
-                {copy.evidence.billyEntry.badge}
+        {data.evidence.showBillyEntry ? (
+          <div className={styles.evidenceList}>
+            <article
+              className={styles.evidenceRow}
+              data-studio-evidence-item="billy-museum"
+            >
+              <span className={styles.evidenceRowNum} aria-hidden="true">
+                {copy.evidence.billyEntry.index}
               </span>
-            </div>
-            <div>
-              <p className={styles.evidenceSummary}>
-                {copy.evidence.billyEntry.summary}
-              </p>
-              <ul className={styles.evidenceHighlights}>
-                {copy.evidence.billyEntry.highlights.map((hl) => (
-                  <li key={hl}>{hl}</li>
-                ))}
-              </ul>
-              <div className={styles.evidenceFootRow}>
-                <p className={styles.evidenceMapped}>
-                  {copy.evidence.labels.mappedToLabel}:{" "}
-                  {[
-                    solutionTitleById.get("digital-brand-experiences"),
-                    solutionTitleById.get("technical-consulting-architecture"),
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
+              <div>
+                <p className={styles.evidenceCategory}>
+                  {copy.evidence.billyEntry.category}
                 </p>
-                <Link
-                  href={`/${locale}`}
-                  prefetch={false}
-                  className={styles.evidenceAction}
-                >
-                  <span>{copy.evidence.billyEntry.cta}</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
+                <h3 className={styles.evidenceTitle}>
+                  {copy.evidence.billyEntry.title}
+                </h3>
+                <span className={styles.evidenceStatusBadge}>
+                  {copy.evidence.billyEntry.badge}
+                </span>
               </div>
-            </div>
-          </article>
-        </div>
+              <div>
+                <p className={styles.evidenceSummary}>
+                  {copy.evidence.billyEntry.summary}
+                </p>
+                <ul className={styles.evidenceHighlights}>
+                  {copy.evidence.billyEntry.highlights.map((hl) => (
+                    <li key={hl}>{hl}</li>
+                  ))}
+                </ul>
+                <div className={styles.evidenceFootRow}>
+                  {data.evidence.billySolutions.length > 0 ? (
+                    <p className={styles.evidenceMapped}>
+                      {copy.evidence.labels.mappedToLabel}:{" "}
+                      {data.evidence.billySolutions
+                        .map((id) => solutionTitleById.get(id))
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
+                  ) : (
+                    <span />
+                  )}
+                  <Link
+                    href={`/${locale}`}
+                    prefetch={false}
+                    className={styles.evidenceAction}
+                  >
+                    <span>{copy.evidence.billyEntry.cta}</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </div>
+            </article>
+          </div>
+        ) : null}
 
         {/* Dynamic Published Case Studies from the Live CMS Read Model */}
         <p className={styles.evidenceSubheading}>
@@ -332,9 +336,21 @@ export function StudioEvidence({ copy, data, locale }: StudioExperienceProps) {
               const mappedNames = mappedIds
                 .map((id) => solutionTitleById.get(id))
                 .filter(Boolean);
-              const raster =
-                work.image?.kind === "raster" && !work.image.conceptual
-                  ? work.image
+              const curatedMedia =
+                work.studioMedia && work.studioMedia.variants.length > 0
+                  ? work.studioMedia
+                  : null;
+              const raster = curatedMedia
+                ? curatedMedia
+                : work.image?.kind === "raster" && !work.image.conceptual
+                  ? {
+                      variants: work.image.variants,
+                      width: work.image.width,
+                      height: work.image.height,
+                      alt: work.image.alt,
+                      caption: undefined as string | undefined,
+                      conceptual: false,
+                    }
                   : null;
               return (
                 <article
@@ -357,7 +373,7 @@ export function StudioEvidence({ copy, data, locale }: StudioExperienceProps) {
 
                   <div>
                     {raster && raster.variants.length > 0 && (
-                      <div className={styles.evidenceMediaPreview}>
+                      <figure className={styles.evidenceMediaPreview}>
                         {/* eslint-disable-next-line @next/next/no-img-element -- /media/p/ delivers fixed-width WebP variants directly with publication checks */}
                         <img
                           src={
@@ -375,9 +391,16 @@ export function StudioEvidence({ copy, data, locale }: StudioExperienceProps) {
                           loading="lazy"
                           decoding="async"
                         />
-                      </div>
+                        {raster.caption ? (
+                          <figcaption className={styles.evidenceMapped}>
+                            {raster.caption}
+                          </figcaption>
+                        ) : null}
+                      </figure>
                     )}
-                    <p className={styles.evidenceSummary}>{work.summary}</p>
+                    <p className={styles.evidenceSummary}>
+                      {work.studioSummary ?? work.summary}
+                    </p>
                     {work.highlights.length > 0 && (
                       <ul className={styles.evidenceHighlights}>
                         {work.highlights.map((hl) => (
@@ -385,7 +408,8 @@ export function StudioEvidence({ copy, data, locale }: StudioExperienceProps) {
                         ))}
                       </ul>
                     )}
-                    {work.evidenceStatus === "approval-pending" && (
+                    {(work.evidenceStatus === "approval-pending" ||
+                      raster?.conceptual) && (
                       <p className={styles.evidenceMapped}>
                         {copy.evidence.labels.conceptualVisualNote}
                       </p>
@@ -476,7 +500,9 @@ export function StudioMethod({
                   >
                     <summary className={styles.stageRationaleSummary}>
                       <span>
-                        {immersive ? `${copy.method.stageLabels.focus} · ` : null}
+                        {immersive
+                          ? `${copy.method.stageLabels.focus} · `
+                          : null}
                         {copy.method.stageLabels.rationaleToggle}
                       </span>
                       <span

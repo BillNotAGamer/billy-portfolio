@@ -18,7 +18,15 @@ import {
   describeDatabaseError,
 } from "../lib/db/client";
 import { BrandProposalRefused, proposeBrand } from "../lib/cms/brand";
-import { importPortrait, importRepositoryContent } from "../lib/cms/import";
+import {
+  importPortrait,
+  importRepositoryContent,
+  importStudioContent,
+} from "../lib/cms/import";
+import {
+  StudioProposalRefused,
+  proposeStudioCopy,
+} from "../lib/cms/studio-proposal";
 import { imagekit } from "../lib/media/imagekit";
 import { reconcileMedia } from "../lib/media/service";
 
@@ -31,6 +39,11 @@ async function main() {
   const system = { kind: "system" as const };
   if (command === "import") {
     console.log(await importRepositoryContent(db, system));
+    return;
+  }
+  if (command === "import-studio") {
+    const draftOnly = process.argv.includes("--draft-only");
+    console.log(await importStudioContent(db, system, { publish: !draftOnly }));
     return;
   }
   if (command === "import-portrait") {
@@ -64,12 +77,31 @@ async function main() {
     }
     return;
   }
+  if (command === "propose-studio") {
+    const apply = process.argv.includes("--apply");
+    try {
+      const result = await proposeStudioCopy(db, system, { apply });
+      console.log(JSON.stringify(result, null, 2));
+      console.log(
+        result.applied
+          ? "Saved as the Private Studio draft. Review it at /admin/studio and /admin/preview/{en,vi}/work-with-me, then publish or discard it in Private Studio."
+          : result.unchanged
+            ? "The Private Studio already carries the v1.2.0 proposed copy; nothing to do."
+            : "Dry run: nothing changed. Run again with -- --apply to save this as the Private Studio draft (never publishes automatically).",
+      );
+    } catch (e) {
+      if (!(e instanceof StudioProposalRefused)) throw e;
+      console.log("Refused:", e.message);
+      process.exitCode = 3;
+    }
+    return;
+  }
   if (command === "reconcile") {
     console.log(await reconcileMedia(db, imagekit, system));
     return;
   }
   console.log(
-    "Usage: content.ts import | import-portrait | reconcile | propose-brand [--apply]",
+    "Usage: content.ts import | import-studio [--draft-only] | import-portrait | reconcile | propose-brand [--apply] | propose-studio [--apply]",
   );
   process.exitCode = 2;
 }

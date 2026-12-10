@@ -43,6 +43,7 @@ export default async function Dashboard() {
   ]);
   const works = items.filter((i) => i.kind === "work" && !i.archivedAt);
   const gallery = items.find((i) => i.kind === "gallery");
+  const studio = items.find((i) => i.kind === "studio");
   const pending = items.filter(
     (i) =>
       i.status === "changed" || (i.status === "draft-only" && !i.archivedAt),
@@ -91,6 +92,19 @@ export default async function Dashboard() {
           <b>{awaiting.length}</b>
           <span>images awaiting your review</span>
         </div>
+        <div className="a-card a-stat">
+          <b>
+            {studio ? (
+              <StatusBadge status={studio.status} />
+            ) : (
+              <StatusBadge status="draft-only" />
+            )}
+          </b>
+          <span>
+            <Link href="/admin/studio">Private Studio</Link>{" "}
+            {studio ? "" : "(not yet initialized)"}
+          </span>
+        </div>
       </div>
       <div className="a-grid cols-2 a-section">
         <section className="a-card">
@@ -107,7 +121,9 @@ export default async function Dashboard() {
                         ? `/admin/projects/${i.id}`
                         : i.kind === "gallery"
                           ? "/admin/gallery"
-                          : "/admin/museum"
+                          : i.kind === "studio"
+                            ? "/admin/studio"
+                            : "/admin/museum"
                     }
                   >
                     {i.title}
