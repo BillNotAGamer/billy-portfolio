@@ -14,8 +14,9 @@
 import path from "node:path";
 import {
   closeDatabase,
-  database,
+  closeMaintenanceDatabase,
   describeDatabaseError,
+  maintenanceDatabase,
 } from "../lib/db/client";
 import { BrandProposalRefused, proposeBrand } from "../lib/cms/brand";
 import {
@@ -35,7 +36,24 @@ const PORTRAIT =
 
 async function main() {
   const command = process.argv[2];
-  const db = database();
+  const validCommands = new Set([
+    "import",
+    "import-studio",
+    "import-portrait",
+    "propose-brand",
+    "propose-studio",
+    "reconcile",
+  ]);
+  if (!command || !validCommands.has(command)) {
+    console.log(
+      "Usage: content.ts import | import-studio [--draft-only] | import-portrait | reconcile | propose-brand [--apply] | propose-studio [--apply]",
+    );
+    process.exitCode = 2;
+    return;
+  }
+  const db = maintenanceDatabase({
+    requireDirectOrSession: `content:${command}`,
+  });
   const system = { kind: "system" as const };
   if (command === "import") {
     console.log(await importRepositoryContent(db, system));
@@ -116,4 +134,7 @@ main()
     );
     process.exitCode = 1;
   })
-  .finally(() => closeDatabase());
+  .finally(async () => {
+    await closeMaintenanceDatabase();
+    await closeDatabase();
+  });

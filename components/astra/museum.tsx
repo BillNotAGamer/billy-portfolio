@@ -5,6 +5,11 @@ import type { MouseEvent } from "react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import type { BayId } from "@/lib/gallery/contract";
 import type { MuseumClientView } from "@/lib/cms/view";
+import {
+  scopedRoutes,
+  scopedWorkHref,
+  type RouteScope,
+} from "@/lib/preview/routes";
 import { bayNumber } from "@/lib/gallery/contract";
 import {
   consumeMuseumReturnState,
@@ -71,12 +76,18 @@ export function Museum({
   locale,
   museum,
   anatomy,
+  routeScope = "public",
+  previewWorkIds,
 }: {
   locale: "en" | "vi";
   /** Published content of this locale (lib/cms/public.ts). */
   museum: MuseumClientView;
   /** Cross-sections by project slug, for the Grand Hall's exhibit notes. */
   anatomy: Record<string, Anatomy>;
+  /** Keeps private draft preview links inside `/admin/preview/[locale]` when set to `"preview"`. */
+  routeScope?: RouteScope;
+  /** Maps project slugs to CMS item IDs for draft work previews. */
+  previewWorkIds?: Record<string, string>;
 }) {
   // The first frame's files start downloading with the HTML, not after the scripts (D51).
   for (const file of firstFrameFiles())
@@ -450,6 +461,7 @@ export function Museum({
         (w) => w.slug === gallery.bays.find((b) => b.id === stand.bay)?.slug,
       )
     : undefined;
+  const routes = scopedRoutes(locale, routeScope);
   // The archive holds every published project: those of the hall, then any others.
   const archive = [
     ...works.map(({ project, ...work }) => ({
@@ -459,7 +471,7 @@ export function Museum({
       category: project.category,
       summary: project.summary,
       work,
-      href: "/" + locale + "/work/" + project.slug,
+      href: scopedWorkHref(locale, project.slug, routeScope, previewWorkIds),
     })),
     ...gallery.works
       .filter((w) => !works.some((x) => x.slug === w.slug))
@@ -470,12 +482,15 @@ export function Museum({
         category: w.category,
         summary: w.summary,
         work: null,
-        href: w.caseStudyHref,
+        href:
+          routeScope === "preview"
+            ? scopedWorkHref(locale, w.slug, routeScope, previewWorkIds)
+            : w.caseStudyHref,
       })),
   ];
   const capabilityList = maker.capabilityList ?? [];
-  const studioHref = `/${locale}/work-with-me`;
-  const immersiveHref = `/${locale}/studio`;
+  const studioHref = routes.studioEditorial;
+  const immersiveHref = routes.studioImmersive;
   function recordMuseumReturn() {
     const el = root.current;
     const currentProgress = el ? progressOf(el) : (beats[beat]?.p ?? 0);
@@ -548,7 +563,7 @@ export function Museum({
           <div ref={host} className={s.world} aria-hidden="true" data-scene />
           <div className={s.shade} />
           <header className={s.header}>
-            <Link href={"/" + locale}>
+            <Link href={routes.museumHome}>
               BILLY
               <span>
                 THE MUSEUM
@@ -571,12 +586,15 @@ export function Museum({
                 {t.workWithMe}
               </Link>
               <Link
-                href={"/" + locale + "#collection"}
+                href={routes.museumArchiveAnchor}
                 onClick={() => leave(false)}
               >
                 {vi ? "Hồ sơ" : "Archive"} ↗
               </Link>
-              <Link href={"/" + (vi ? "en" : "vi")} hrefLang={vi ? "en" : "vi"}>
+              <Link
+                href={routes.museumAlternateLocale}
+                hrefLang={routes.otherLocale}
+              >
                 {vi ? "EN" : "VI"}
               </Link>
             </nav>
@@ -704,7 +722,12 @@ export function Museum({
                 )}
                 <Link
                   className={s.case}
-                  href={"/" + locale + "/work/" + selected.slug}
+                  href={scopedWorkHref(
+                    locale,
+                    selected.slug,
+                    routeScope,
+                    previewWorkIds,
+                  )}
                 >
                   {vi ? "Đọc hồ sơ dự án" : "Read the case study"} ↗
                 </Link>
@@ -720,7 +743,7 @@ export function Museum({
                   onSelect={approach}
                   onAttend={(bay) => handle.current?.attend(bay)}
                 />
-                <Link className={s.case} href={"/" + locale + "#collection"}>
+                <Link className={s.case} href={routes.museumArchiveAnchor}>
                   {vi ? "Xem hồ sơ dự án" : "Browse the archive"} ↗
                 </Link>
               </>

@@ -10,8 +10,9 @@
 import { createInterface } from "node:readline";
 import {
   closeDatabase,
-  database,
+  closeMaintenanceDatabase,
   describeDatabaseError,
+  maintenanceDatabase,
 } from "../lib/db/client";
 import {
   PASSWORD_RULE,
@@ -59,7 +60,14 @@ async function newPassword() {
 
 async function main() {
   const command = process.argv[2];
-  const db = database();
+  if (command !== "status" && command !== "setup" && command !== "recover") {
+    console.log("Usage: owner.ts setup | status | recover");
+    process.exitCode = 2;
+    return;
+  }
+  const db = maintenanceDatabase({
+    requireDirectOrSession: `owner:${command}`,
+  });
   if (command === "status") {
     console.log(await ownerStatus(db));
     return;
@@ -110,4 +118,7 @@ main()
     else console.error("Failed:", describeDatabaseError(e));
     process.exitCode = 1;
   })
-  .finally(() => closeDatabase());
+  .finally(async () => {
+    await closeMaintenanceDatabase();
+    await closeDatabase();
+  });

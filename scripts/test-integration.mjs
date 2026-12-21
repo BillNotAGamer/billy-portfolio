@@ -31,6 +31,18 @@ for (const [applicationName, fixtureName] of Object.entries(requiredFields)) {
   env[applicationName] = value;
 }
 
+if (process.env.BILLY_IT_DIRECT_URL) {
+  if (process.env.BILLY_IT_DIRECT_URL === process.env.SUPABASE_DIRECT_URL) {
+    console.error(
+      "BILLY_IT_DIRECT_URL matches the ambient application configuration.",
+    );
+    process.exit(1);
+  }
+  env.SUPABASE_DIRECT_URL = process.env.BILLY_IT_DIRECT_URL;
+} else {
+  delete env.SUPABASE_DIRECT_URL;
+}
+
 if (pgOnly) {
   // Never contact real ImageKit during PostgreSQL-only runs.
   env.IMAGEKIT_PUBLIC_KEY = "pg_only_mock_public_key";
@@ -60,6 +72,8 @@ const pgOnlyTargets =
   pgOnly && extraArgs.length === 0
     ? [
         "tests/integration/cms.test.ts",
+        "tests/integration/db-runtime-stabilization.test.ts",
+        "tests/integration/hotfix-01b2-cms.test.ts",
         "tests/integration/runtime-role.test.ts",
         "tests/integration/studio-operational.test.ts",
       ]

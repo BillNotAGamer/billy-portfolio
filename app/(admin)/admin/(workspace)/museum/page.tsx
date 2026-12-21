@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DraftRecoveryCard } from "@/components/admin/draft-recovery-card";
 import {
   ProfileEditor,
   SignatureEditor,
@@ -6,11 +7,6 @@ import {
 import { StatusBadge } from "@/components/admin/fields";
 import { requireOwnerPage } from "@/lib/auth/owner";
 import { adminItems, assetOptions } from "@/lib/cms/admin-data";
-import type {
-  GalleryPayload,
-  ProfilePayload,
-  SignaturePayload,
-} from "@/lib/cms/payloads";
 import { getEditable } from "@/lib/cms/service";
 import { database } from "@/lib/db/client";
 
@@ -90,13 +86,25 @@ export default async function MuseumPage({
           </Link>
         ))}
       </nav>
-      {room === "grand-hall" ? (
+      {!editable.ok ? (
+        <DraftRecoveryCard
+          itemId={editable.item.id}
+          internalKey={editable.item.internalKey}
+          dataIssue={editable.dataIssue}
+          everReleased={editable.everReleased}
+          releaseCount={editable.releases.length}
+          backHref="/admin"
+          backLabel="Back to dashboard"
+        />
+      ) : room === "grand-hall" &&
+        editable.payloads.en.kind === "signature" &&
+        editable.payloads.vi.kind === "signature" ? (
         <SignatureEditor
           key={`${editable.versions.en}-${editable.versions.vi}`}
           itemId={owner.id}
           initial={{
-            en: editable.payloads.en as SignaturePayload,
-            vi: editable.payloads.vi as SignaturePayload,
+            en: editable.payloads.en,
+            vi: editable.payloads.vi,
           }}
           versions={editable.versions}
           status={owner.status}
@@ -105,29 +113,45 @@ export default async function MuseumPage({
             .filter((i) => i.kind === "work" && !i.archivedAt)
             .map((w) => ({ id: w.id, title: w.title, status: w.status }))}
         />
-      ) : room === "gallery-wing" ? (
+      ) : room === "gallery-wing" && editable.payloads.en.kind === "gallery" ? (
         <section className="a-card">
           <h2>The Gallery Wing</h2>
-          <p className="a-sub">
-            {(editable.payloads.en as GalleryPayload).text.heading}
-          </p>
+          <p className="a-sub">{editable.payloads.en.text.heading}</p>
           <p>
             The wing’s introduction and its eight bays are curated together in
             the <Link href="/admin/gallery">Gallery Curator</Link>.
           </p>
         </section>
-      ) : (
+      ) : room !== "grand-hall" &&
+        room !== "gallery-wing" &&
+        editable.payloads.en.kind === "profile" &&
+        editable.payloads.vi.kind === "profile" ? (
         <ProfileEditor
           key={`${room}-${editable.versions.en}-${editable.versions.vi}`}
           itemId={owner.id}
           initial={{
-            en: editable.payloads.en as ProfilePayload,
-            vi: editable.payloads.vi as ProfilePayload,
+            en: editable.payloads.en,
+            vi: editable.payloads.vi,
           }}
           versions={editable.versions}
           status={owner.status}
           room={room}
           assets={await assetOptions()}
+        />
+      ) : (
+        <DraftRecoveryCard
+          itemId={editable.item.id}
+          internalKey={editable.item.internalKey}
+          dataIssue={{
+            code: "malformed_draft",
+            summary:
+              "Saved room draft kind does not match this destination and requires recovery.",
+            invalidLocales: ["en", "vi"],
+          }}
+          everReleased={editable.everReleased}
+          releaseCount={editable.releases.length}
+          backHref="/admin"
+          backLabel="Back to dashboard"
         />
       )}
     </>

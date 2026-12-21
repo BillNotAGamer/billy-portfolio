@@ -31,6 +31,7 @@ export default async function ImmersiveStudioPreview({
   return (
     <ImmersiveStudio
       locale={locale}
+      routeScope="preview"
       invitationHeadline={data.copy.invitation.headline}
       inquiryLabel={data.copy.chrome.primaryCta}
       chapters={{

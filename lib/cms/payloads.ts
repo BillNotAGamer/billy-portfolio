@@ -117,6 +117,17 @@ const imageCopy = z
   })
   .strict();
 
+export const CROSS_SECTION_LENS_IDS = [
+  "experience",
+  "system",
+  "evidence",
+] as const;
+export type CrossSectionLensId = (typeof CROSS_SECTION_LENS_IDS)[number];
+export const CROSS_SECTION_DEFAULT_LENS: CrossSectionLensId = "experience";
+export const CROSS_SECTION_MIN_LAYERS = 3;
+export const CROSS_SECTION_MAX_LAYERS = 4;
+export const CROSS_SECTION_LEGACY_MAX_LAYERS = 8;
+
 const section = z.object({
   eyebrow: line(120),
   title: clean(300),
@@ -133,7 +144,7 @@ const interaction = z.discriminatedUnion("kind", [
         .array(
           z
             .object({
-              id: z.enum(["experience", "system", "evidence"]),
+              id: z.enum(CROSS_SECTION_LENS_IDS),
               label: line(60),
               kicker: line(120),
               title: clean(300),
@@ -145,7 +156,7 @@ const interaction = z.discriminatedUnion("kind", [
         .length(3),
       layers: z
         .array(z.object({ label: line(60), detail: line(200) }).strict())
-        .max(8),
+        .max(CROSS_SECTION_LEGACY_MAX_LAYERS),
       disclaimer: clean(600),
     })
     .strict(),
@@ -825,6 +836,57 @@ export function publishIssues(
           path: "text.caseStudy.interaction",
           message: `The ${w.shared.caseStudyLayout} layout needs a ${want} interaction.`,
         });
+      if (w.text.caseStudy?.interaction.kind === "cross-section") {
+        const cs = w.text.caseStudy.interaction;
+        if (
+          cs.layers.length < CROSS_SECTION_MIN_LAYERS ||
+          cs.layers.length > CROSS_SECTION_MAX_LAYERS
+        ) {
+          issues.push({
+            locale,
+            path: "text.caseStudy.interaction.layers",
+            message: `Cross-section requires ${CROSS_SECTION_MIN_LAYERS} or ${CROSS_SECTION_MAX_LAYERS} operational layers for publication.`,
+          });
+        }
+        const seenModes = new Set<string>();
+        const duplicateModes = new Set<string>();
+        for (const mode of cs.modes) {
+          if (seenModes.has(mode.id)) duplicateModes.add(mode.id);
+          seenModes.add(mode.id);
+        }
+        for (const dup of duplicateModes) {
+          issues.push({
+            locale,
+            path: "text.caseStudy.interaction.modes",
+            message: `Duplicate lens id "${dup}". Each lens (experience, system, evidence) may appear only once.`,
+          });
+        }
+        const missingModes = CROSS_SECTION_LENS_IDS.filter(
+          (id) => !seenModes.has(id),
+        );
+        if (missingModes.length > 0) {
+          issues.push({
+            locale,
+            path: "text.caseStudy.interaction.modes",
+            message: `Missing required lens reference: ${missingModes.join(", ")}. Include experience, system, and evidence.`,
+          });
+        }
+      }
+      if (w.text.caseStudy) {
+        const seenNav = new Set<string>();
+        const dupNav = new Set<string>();
+        for (const nav of w.text.caseStudy.navigation) {
+          if (seenNav.has(nav.id)) dupNav.add(nav.id);
+          seenNav.add(nav.id);
+        }
+        for (const dup of dupNav) {
+          issues.push({
+            locale,
+            path: "text.caseStudy.navigation",
+            message: `Duplicate navigation section "${dup}". Each case study section id must be unique.`,
+          });
+        }
+      }
       if (w.text.detail.capabilities.length === 0)
         issues.push({
           locale,
@@ -874,6 +936,35 @@ export function publishIssues(
             message: "List at least one collaboration point.",
           });
       }
+    }
+  }
+  // Work bilingual interaction parity checks.
+  if (parsed.en?.kind === "work" && parsed.vi?.kind === "work") {
+    const enInt = parsed.en.text.caseStudy?.interaction;
+    const viInt = parsed.vi.text.caseStudy?.interaction;
+    if (
+      enInt?.kind === "cross-section" &&
+      viInt?.kind === "cross-section" &&
+      enInt.layers.length !== viInt.layers.length
+    ) {
+      issues.push({
+        locale: "both",
+        path: "text.caseStudy.interaction.layers",
+        message:
+          "English and Vietnamese must have the same number of operational layers.",
+      });
+    }
+    if (
+      enInt?.kind === "sequence" &&
+      viInt?.kind === "sequence" &&
+      enInt.steps.length !== viInt.steps.length
+    ) {
+      issues.push({
+        locale: "both",
+        path: "text.caseStudy.interaction.steps",
+        message:
+          "English and Vietnamese must have the same number of sequence steps.",
+      });
     }
   }
   // Optional Studio overrides & list parity across EN and VI.

@@ -7,6 +7,7 @@ import {
   deleteProject,
   unpublishProject,
 } from "@/app/(admin)/admin/actions";
+import { formatUtcDateTime } from "@/lib/admin/time";
 import {
   CASE_STUDY_LAYOUTS,
   ILLUSTRATIONS,
@@ -72,7 +73,12 @@ function narrativeTemplate(
                 annotation: "",
               }),
             ),
-            layers: [{ label: "", detail: "" }],
+            layers: [
+              { label: "", detail: "" },
+              { label: "", detail: "" },
+              { label: "", detail: "" },
+              { label: "", detail: "" },
+            ],
             disclaimer: "",
           }
         : {
@@ -834,7 +840,9 @@ export function ProjectEditor({
               <ul className="a-audit">
                 {releases.slice(0, 12).map((r) => (
                   <li key={`${r.locale}-${r.number}`}>
-                    <time>{new Date(r.publishedAt).toLocaleString()}</time>
+                    <time dateTime={r.publishedAt}>
+                      {formatUtcDateTime(r.publishedAt)}
+                    </time>
                     <span>
                       Release {r.number} · {r.locale.toUpperCase()}
                     </span>

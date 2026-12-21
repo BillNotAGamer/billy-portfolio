@@ -445,7 +445,8 @@ describe("CURATOR-02 PostgreSQL operational validation, backward compatibility &
   it("S-05: drops disposable schema and runtime role cleanly when initialization fails after createTestSchema", async () => {
     // Only superuser/role-creator connections can run CREATE ROLE; skip gracefully if running inside runtime-role mode.
     if (process.env.BILLY_DB_ROLE) return;
-    const url = process.env.SUPABASE_DATABASE_URL!;
+    const url =
+      process.env.SUPABASE_DIRECT_URL || process.env.SUPABASE_DATABASE_URL!;
     const activeSchema = dbSchemaName();
     let createdSchema = "";
     let createdRole: string | null = null;

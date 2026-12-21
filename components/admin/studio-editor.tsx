@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { formatUtcDate } from "@/lib/admin/time";
 import type {
   Locale,
   StudioPayload,
@@ -236,9 +237,7 @@ export function StudioEditor({
               <span>
                 {releaseNumber
                   ? `Live release No. ${releaseNumber}${
-                      publishedAt
-                        ? ` · ${new Date(publishedAt).toLocaleDateString("en-GB", { dateStyle: "medium" })}`
-                        : ""
+                      publishedAt ? ` · ${formatUtcDate(publishedAt)}` : ""
                     }`
                   : "Not yet published to visitors"}
               </span>

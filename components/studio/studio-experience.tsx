@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Locale } from "@/content/portfolio";
 import type { StudioContent } from "@/content/studio";
+import { scopedRoutes, type RouteScope } from "@/lib/preview/routes";
 import type { StudioPublicData } from "@/lib/studio/evidence";
 import {
   StudioInvitation,
@@ -16,6 +17,7 @@ export type StudioExperienceProps = {
   locale: Locale;
   copy: StudioContent;
   data: StudioPublicData;
+  routeScope?: RouteScope;
 };
 
 /**
@@ -28,8 +30,10 @@ export function StudioExperience({
   locale,
   copy,
   data,
+  routeScope = "public",
 }: StudioExperienceProps) {
-  const otherLocale: Locale = locale === "en" ? "vi" : "en";
+  const routes = scopedRoutes(locale, routeScope);
+  const otherLocale = routes.otherLocale;
 
   return (
     <div id="top" className={styles.studio} data-studio-page={locale}>
@@ -43,7 +47,7 @@ export function StudioExperience({
         <div className={styles.headerInner}>
           <div className={styles.brandGroup}>
             <Link
-              href={`/${locale}`}
+              href={routes.museumHome}
               prefetch={false}
               className={styles.brandLink}
             >
@@ -60,7 +64,7 @@ export function StudioExperience({
             aria-label={copy.chrome.sectionNavLabel}
           >
             <Link
-              href={`/${locale}`}
+              href={routes.museumHome}
               prefetch={false}
               className={styles.navLink}
             >
@@ -79,7 +83,7 @@ export function StudioExperience({
               {copy.chrome.sections.method}
             </a>
             <Link
-              href={`/${locale}/studio`}
+              href={routes.studioImmersive}
               prefetch={false}
               className={styles.navLink}
             >
@@ -99,7 +103,7 @@ export function StudioExperience({
               </span>
               <span aria-hidden="true">/</span>
               <Link
-                href={`/${otherLocale}/work-with-me`}
+                href={routes.studioEditorialAlternateLocale}
                 prefetch={false}
                 lang={otherLocale}
                 hrefLang={otherLocale}
@@ -120,13 +124,13 @@ export function StudioExperience({
                 className={styles.mobileDrawer}
                 aria-label={`${copy.chrome.menuLabel} mobile`}
               >
-                <Link href={`/${locale}`} prefetch={false}>
+                <Link href={routes.museumHome} prefetch={false}>
                   {copy.chrome.museumLinkLabel}
                 </Link>
                 <a href="#solutions">{copy.chrome.sections.solutions}</a>
                 <a href="#evidence">{copy.chrome.sections.evidence}</a>
                 <a href="#method">{copy.chrome.sections.method}</a>
-                <Link href={`/${locale}/studio`} prefetch={false}>
+                <Link href={routes.studioImmersive} prefetch={false}>
                   {locale === "vi"
                     ? "Khám phá Studio 3D"
                     : "Explore the Studio in 3D"}
@@ -176,11 +180,11 @@ export function StudioExperience({
           </div>
 
           <div className={styles.footerLinks}>
-            <Link href={`/${locale}`} prefetch={false}>
+            <Link href={routes.museumHome} prefetch={false}>
               {copy.chrome.museumLinkLabel}
             </Link>
             <Link
-              href={`/${otherLocale}/work-with-me`}
+              href={routes.studioEditorialAlternateLocale}
               prefetch={false}
               lang={otherLocale}
               hrefLang={otherLocale}

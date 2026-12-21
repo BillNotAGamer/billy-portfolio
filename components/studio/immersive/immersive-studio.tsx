@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import type { Locale } from "@/content/portfolio";
+import { scopedRoutes, type RouteScope } from "@/lib/preview/routes";
 import {
   anchors,
   requestedNode,
@@ -289,11 +290,13 @@ export function ImmersiveStudio({
   chapters,
   invitationHeadline,
   inquiryLabel,
+  routeScope = "public",
 }: {
   locale: Locale;
   chapters: Record<Destination, ReactNode>;
   invitationHeadline?: string;
   inquiryLabel?: string;
+  routeScope?: RouteScope;
 }) {
   const [attempt, setAttempt] = useState(0);
   const [query, setQuery] = useState("");
@@ -313,7 +316,8 @@ export function ImmersiveStudio({
   const index = useRef<HTMLButtonElement>(null);
   const overviewFocus = useRef(false);
   const copy = labels[locale];
-  const other: Locale = locale === "en" ? "vi" : "en";
+  const routes = scopedRoutes(locale, routeScope);
+  const other: Locale = routes.otherLocale;
   const localizedTitle = (anchor: (typeof anchors)[number]) =>
     locale === "vi" ? anchor.titleVi : anchor.titleEn;
   const node = "node" in view ? view.node : "overview";
@@ -327,8 +331,8 @@ export function ImmersiveStudio({
   const title =
     (view.phase === "moving" ? view.destination : node) ?? "overview";
   const destination = anchors.find((anchor) => anchor.id === title);
-  const editorial = `/${locale}/work-with-me${query}${focused ? `#${sectionOf(node)}` : ""}`;
-  const otherHref = `/${other}/studio${query}${focused ? `#${node}` : isDiscovery ? "#overview" : ""}`;
+  const editorial = `${routes.studioEditorial}${query}${focused ? `#${sectionOf(node)}` : ""}`;
+  const otherHref = `${routes.studioImmersiveAlternateLocale}${query}${focused ? `#${node}` : isDiscovery ? "#overview" : ""}`;
 
   useEffect(() => {
     const sync = () => setQuery(location.search);
@@ -452,7 +456,7 @@ export function ImmersiveStudio({
             <h1>{copy.title}</h1>
           </div>
           <nav aria-label={copy.modes}>
-            <Link href={`/${locale}`} prefetch={false}>
+            <Link href={routes.museumHome} prefetch={false}>
               {copy.museum}
             </Link>
             <Link href={editorial} prefetch={false}>
@@ -482,7 +486,7 @@ export function ImmersiveStudio({
               >
                 {copy.retry}
               </button>
-              <Link href={`/${locale}/work-with-me`} prefetch={false}>
+              <Link href={routes.studioEditorial} prefetch={false}>
                 {copy.editorial} <span aria-hidden="true">↗</span>
               </Link>
             </div>

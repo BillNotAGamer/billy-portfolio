@@ -46,7 +46,9 @@ export default async function Dashboard() {
   const studio = items.find((i) => i.kind === "studio");
   const pending = items.filter(
     (i) =>
-      i.status === "changed" || (i.status === "draft-only" && !i.archivedAt),
+      !!i.dataIssue ||
+      i.status === "changed" ||
+      (i.status === "draft-only" && !i.archivedAt),
   );
   const awaiting = assets.filter((a) => a.state === "quarantined");
   return (
@@ -114,7 +116,7 @@ export default async function Dashboard() {
             <ul className="a-audit">
               {pending.map((i) => (
                 <li key={i.id}>
-                  <StatusBadge status={i.status} />
+                  <StatusBadge status={i.dataIssue ? "data-issue" : i.status} />
                   <Link
                     href={
                       i.kind === "work"

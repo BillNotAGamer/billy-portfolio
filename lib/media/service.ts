@@ -534,47 +534,51 @@ export async function reconcileMedia(
 
 /** Library listing for the admin. */
 export async function listAssets(db: Database) {
-  const [assets, usage, live] = await Promise.all([
-    db
-      .select({
-        id: mediaAsset.id,
-        label: mediaAsset.label,
-        classification: mediaAsset.classification,
-        state: mediaAsset.state,
-        width: mediaAsset.width,
-        height: mediaAsset.height,
-        bytes: mediaAsset.bytes,
-        mime: mediaAsset.mime,
-        rightsStatus: mediaAsset.rightsStatus,
-        redactionState: mediaAsset.redactionState,
-        provenance: mediaAsset.provenance,
-        createdAt: mediaAsset.createdAt,
-        deletionRequestedAt: mediaAsset.deletionRequestedAt,
-      })
-      .from(mediaAsset)
-      .orderBy(sql`${mediaAsset.createdAt} desc`),
-    db
-      .select({
-        assetId: mediaUsage.assetId,
-        itemId: mediaUsage.itemId,
-        locale: mediaUsage.locale,
-      })
-      .from(mediaUsage),
-    db
-      .select({
-        assetId: releaseMedia.assetId,
-        itemId: releaseMedia.itemId,
-        locale: releaseMedia.locale,
-      })
-      .from(releaseMedia)
-      .innerJoin(
-        publication,
-        and(
-          eq(publication.releaseId, releaseMedia.releaseId),
-          eq(publication.locale, releaseMedia.locale),
-        ),
-      ),
-  ]);
+  const [assets, usage, live] = await db.transaction(
+    (tx) =>
+      Promise.all([
+        tx
+          .select({
+            id: mediaAsset.id,
+            label: mediaAsset.label,
+            classification: mediaAsset.classification,
+            state: mediaAsset.state,
+            width: mediaAsset.width,
+            height: mediaAsset.height,
+            bytes: mediaAsset.bytes,
+            mime: mediaAsset.mime,
+            rightsStatus: mediaAsset.rightsStatus,
+            redactionState: mediaAsset.redactionState,
+            provenance: mediaAsset.provenance,
+            createdAt: mediaAsset.createdAt,
+            deletionRequestedAt: mediaAsset.deletionRequestedAt,
+          })
+          .from(mediaAsset)
+          .orderBy(sql`${mediaAsset.createdAt} desc`),
+        tx
+          .select({
+            assetId: mediaUsage.assetId,
+            itemId: mediaUsage.itemId,
+            locale: mediaUsage.locale,
+          })
+          .from(mediaUsage),
+        tx
+          .select({
+            assetId: releaseMedia.assetId,
+            itemId: releaseMedia.itemId,
+            locale: releaseMedia.locale,
+          })
+          .from(releaseMedia)
+          .innerJoin(
+            publication,
+            and(
+              eq(publication.releaseId, releaseMedia.releaseId),
+              eq(publication.locale, releaseMedia.locale),
+            ),
+          ),
+      ]),
+    { isolationLevel: "repeatable read", accessMode: "read only" },
+  );
   return assets
     .filter((a) => a.state !== "deleted")
     .map((a) => ({

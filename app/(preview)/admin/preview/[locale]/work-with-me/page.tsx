@@ -20,5 +20,12 @@ export default async function EditorialStudioPreview({
   if (!isLocale(locale)) notFound();
   const bundle = await readBundle(database(), locale, "draft");
   const data = projectStudioBundle(locale, bundle, previewMediaUrl);
-  return <StudioExperience locale={locale} copy={data.copy} data={data} />;
+  return (
+    <StudioExperience
+      locale={locale}
+      copy={data.copy}
+      data={data}
+      routeScope="preview"
+    />
+  );
 }

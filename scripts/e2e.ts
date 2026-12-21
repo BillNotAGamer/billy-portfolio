@@ -19,6 +19,7 @@ import {
   dropTestSchema,
   removeTestFolder,
 } from "../lib/db/testing";
+import { resolveMaintenanceConnection } from "../lib/db/connection-config";
 
 const REPO = process.cwd();
 const COPY = path.resolve(REPO, "..", "_billy_phase05_e2e");
@@ -122,8 +123,9 @@ async function waitFor(url: string, seconds = 90) {
 }
 
 async function main() {
-  const url = process.env.SUPABASE_DATABASE_URL!;
-  const schema = process.env.E2E_SCHEMA ?? (await createTestSchema(url));
+  const { url: maintenanceUrl } = resolveMaintenanceConnection("test:e2e:cms");
+  const schema =
+    process.env.E2E_SCHEMA ?? (await createTestSchema(maintenanceUrl));
   const folder = `/billy-it/${schema}`;
   process.env.BILLY_DB_SCHEMA = schema;
   console.log(`e2e schema: ${schema}`);
@@ -131,12 +133,13 @@ async function main() {
   let status = 1;
   try {
     // Imported lazily: the schema name is read when the database modules load.
-    const { database, closeDatabase } = await import("../lib/db/client");
+    const { closeDatabase, closeMaintenanceDatabase, maintenanceDatabase } =
+      await import("../lib/db/client");
     const { importPortrait, importRepositoryContent } =
       await import("../lib/cms/import");
     const { provisionOwner } = await import("../lib/auth/provision");
     const { imagekit } = await import("../lib/media/imagekit");
-    const db = database();
+    const db = maintenanceDatabase({ requireDirectOrSession: "test:e2e:cms" });
     const system = { kind: "system" as const };
     // Random per run; a debugging session may preset its own disposable test credentials.
     const owner = {
@@ -165,6 +168,7 @@ async function main() {
         password: owner.password,
       });
     }
+    await closeMaintenanceDatabase();
     await closeDatabase();
 
     const env = {
@@ -207,7 +211,9 @@ async function main() {
     if (!keep) {
       console.log(
         `drop ${schema}:`,
-        await dropTestSchema(url, schema).catch((e) => `failed: ${e.message}`),
+        await dropTestSchema(maintenanceUrl, schema).catch(
+          (e) => `failed: ${e.message}`,
+        ),
       );
       console.log(
         "test folder:",

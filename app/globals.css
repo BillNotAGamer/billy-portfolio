@@ -1181,7 +1181,13 @@ h3 {
 .cross-section[data-lens="system"] .cross-plane--workflow,
 .cross-section[data-lens="system"] .cross-plane--records,
 .cross-section[data-lens="experience"] .cross-plane--interface,
-.cross-section[data-lens="evidence"] .cross-plane--trust {
+.cross-section[data-lens="evidence"] .cross-plane--trust,
+.cross-section[data-layer-count="3"][data-lens="evidence"]
+  .cross-plane--records,
+.cross-section[data-layer-count="2"][data-lens="evidence"]
+  .cross-plane--workflow,
+.cross-section[data-layer-count="1"][data-lens="evidence"]
+  .cross-plane--interface {
   border-color: #ff6a55;
   background: rgba(36, 79, 192, 0.34);
   transform: translateY(-0.8rem) skewY(-5deg) scale(1.035);
@@ -1192,9 +1198,56 @@ h3 {
   stroke-dashoffset: -30;
 }
 
-.cross-section[data-lens="evidence"] .cross-path--secondary {
+.cross-section[data-lens="evidence"] .cross-path--secondary,
+.cross-section[data-layer-count="3"][data-lens="evidence"] .cross-path--primary,
+.cross-section[data-layer-count="2"][data-lens="evidence"]
+  .cross-path--primary {
   stroke: #66a580;
   stroke-dashoffset: -55;
+}
+
+.cross-section__degraded {
+  padding: 2rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(18, 17, 14, 0.72);
+}
+
+.cross-section__degraded p:last-child {
+  margin: 0.75rem 0 0;
+  max-width: 44rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.cross-section__extra-layers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.cross-section__extra-layers li {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 1.2rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cross-section__extra-layers span,
+.cross-section__extra-layers small {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.cross-section__extra-layers strong {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 400;
 }
 
 .cross-section__annotation {
@@ -1244,6 +1297,10 @@ h3 {
   color: var(--vermilion);
   font-family: var(--font-serif);
   font-size: 1.4rem;
+}
+
+.cross-section__arguments article[data-active="false"] > span {
+  color: #ff6a55;
 }
 
 .cross-section__arguments h3 {

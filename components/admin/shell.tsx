@@ -2,8 +2,28 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+import { formatLocalTime, formatUtcTime } from "@/lib/admin/time";
 import { authClient } from "@/lib/auth/client";
+
+const noopSubscribe = () => () => {};
+
+/**
+ * Hydration-safe session expiration clock: server render and initial client hydration always emit
+ * the same deterministic UTC time, then upgrade cleanly to the browser's local time zone.
+ */
+export function SessionEndTime({ expiresAt }: { expiresAt: string }) {
+  const isClient = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
+  return (
+    <time dateTime={expiresAt}>
+      {isClient ? formatLocalTime(expiresAt) : formatUtcTime(expiresAt)}
+    </time>
+  );
+}
 
 const NAV = [
   { href: "/admin", label: "Dashboard", icon: "◈" },
@@ -75,11 +95,7 @@ export function AdminNav({
         <span>
           Signed in as <b>{ownerName}</b>
           <br />
-          Session ends by{" "}
-          {new Date(expiresAt).toLocaleTimeString([], {
-            hour: "2-digit",
-            minute: "2-digit",
-          })}
+          Session ends by <SessionEndTime expiresAt={expiresAt} />
         </span>
         <a href="/en" target="_blank" rel="noreferrer">
           Open the museum ↗

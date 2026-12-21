@@ -26,6 +26,7 @@ import {
   workSlug,
 } from "../db/schema";
 import { audit, type Actor } from "./audit";
+import { reportContentDiagnostic } from "./diagnostics";
 import {
   BAY_SLOTS,
   ITEM_KIND_OF,
@@ -1117,34 +1118,233 @@ export async function deleteUnpublishedWork(
 
 export type ItemStatus = "draft-only" | "published" | "changed" | "unpublished";
 
+export type DraftDataIssue = {
+  code:
+    | "missing_draft"
+    | "missing_en_draft"
+    | "missing_vi_draft"
+    | "malformed_draft";
+  summary: string;
+  invalidLocales: Locale[];
+};
+
+function safeUpdatedAt(
+  dates: Array<Date | string | null | undefined>,
+  fallback: Date,
+): Date {
+  const valid = dates
+    .map((value) =>
+      value instanceof Date ? value : value ? new Date(value) : null,
+    )
+    .filter((d): d is Date => !!d && !Number.isNaN(d.getTime()))
+    .sort((a, b) => a.getTime() - b.getTime());
+  return valid.at(-1) ?? fallback;
+}
+
+function safeTitleFromUnknown(value: unknown): string | null {
+  if (!value || typeof value !== "object") return null;
+  const text = (value as Record<string, unknown>).text;
+  if (!text || typeof text !== "object") return null;
+  const title = (text as Record<string, unknown>).title;
+  return typeof title === "string" && title.trim().length > 0
+    ? title.trim()
+    : null;
+}
+
+function safeOrderFromUnknown(value: unknown): number | null {
+  if (!value || typeof value !== "object") return null;
+  const shared = (value as Record<string, unknown>).shared;
+  if (!shared || typeof shared !== "object") return null;
+  const order = (shared as Record<string, unknown>).order;
+  return typeof order === "number" && Number.isFinite(order) ? order : null;
+}
+
+function singletonTitle(kind: PayloadKind, internalKey: string): string {
+  switch (kind) {
+    case "profile":
+      return "Light Court, Threshold & The Maker";
+    case "studio":
+      return "The Private Studio";
+    case "signature":
+      return "Grand Hall — Signature Collection";
+    case "gallery":
+      return "Gallery Wing";
+    default:
+      return internalKey;
+  }
+}
+
+export type ItemSummaryInput = {
+  item: {
+    id: string;
+    kind: string;
+    internalKey: string;
+    archivedAt: Date | null;
+    createdAt: Date;
+  };
+  drafts: Partial<
+    Record<
+      Locale,
+      {
+        version: number;
+        payload: unknown;
+        digest: string;
+        updatedAt: Date;
+      }
+    >
+  >;
+  pubs: Partial<
+    Record<
+      Locale,
+      {
+        releaseId: string | null;
+        digest: string | null;
+        changedAt: Date;
+        releaseNumber: number | null;
+      }
+    >
+  >;
+  slug: string | null;
+  draftSlots: { slot: string; target: string }[];
+};
+
+/**
+ * Safely projects one CMS item summary without throwing on malformed JSONB drafts or missing
+ * locale records. Invalid drafts are isolated with an explicit `dataIssue` diagnostic.
+ */
+export function projectItemSummary(input: ItemSummaryInput) {
+  const { item, drafts: d, pubs: p, slug, draftSlots } = input;
+  const kind = payloadKindOf(item);
+  const published = LOCALES.every((l) => p[l]?.releaseId);
+  const everPublished = LOCALES.some((l) => p[l]);
+  const changed =
+    published && LOCALES.some((l) => d[l]?.digest !== p[l]?.digest);
+  const status: ItemStatus = published
+    ? changed
+      ? "changed"
+      : "published"
+    : everPublished
+      ? "unpublished"
+      : "draft-only";
+
+  const enParsed = d.en ? parsePayload(kind, d.en.payload) : null;
+  const viParsed = d.vi ? parsePayload(kind, d.vi.payload) : null;
+
+  let dataIssue: DraftDataIssue | null = null;
+  if (!d.en && !d.vi) {
+    dataIssue = {
+      code: "missing_draft",
+      summary: "Both English and Vietnamese drafts are missing.",
+      invalidLocales: ["en", "vi"],
+    };
+  } else if (!d.en) {
+    dataIssue = {
+      code: "missing_en_draft",
+      summary: "English draft record is missing.",
+      invalidLocales: ["en"],
+    };
+  } else if (!d.vi) {
+    dataIssue = {
+      code: "missing_vi_draft",
+      summary: "Vietnamese draft record is missing.",
+      invalidLocales: ["vi"],
+    };
+  } else {
+    const invalidLocales: Locale[] = [];
+    if (enParsed && !enParsed.success) invalidLocales.push("en");
+    if (viParsed && !viParsed.success) invalidLocales.push("vi");
+    if (invalidLocales.length > 0) {
+      dataIssue = {
+        code: "malformed_draft",
+        summary: `Saved ${invalidLocales.map((l) => l.toUpperCase()).join(" / ")} draft data does not match the expected schema and requires recovery.`,
+        invalidLocales,
+      };
+    }
+  }
+
+  let title: string;
+  if (kind === "work") {
+    const enTitle =
+      enParsed?.success && enParsed.data.kind === "work"
+        ? enParsed.data.text.title
+        : safeTitleFromUnknown(d.en?.payload);
+    const viTitle =
+      viParsed?.success && viParsed.data.kind === "work"
+        ? viParsed.data.text.title
+        : safeTitleFromUnknown(d.vi?.payload);
+    title = enTitle || viTitle || slug || item.internalKey;
+  } else {
+    title = singletonTitle(kind, item.internalKey);
+  }
+
+  let order = 0;
+  if (kind === "work") {
+    order =
+      enParsed?.success && enParsed.data.kind === "work"
+        ? enParsed.data.shared.order
+        : viParsed?.success && viParsed.data.kind === "work"
+          ? viParsed.data.shared.order
+          : (safeOrderFromUnknown(d.en?.payload) ??
+            safeOrderFromUnknown(d.vi?.payload) ??
+            999);
+  }
+
+  return {
+    id: item.id,
+    kind,
+    internalKey: item.internalKey,
+    slug,
+    title,
+    archivedAt: item.archivedAt,
+    status,
+    dataIssue,
+    versions: { en: d.en?.version ?? 0, vi: d.vi?.version ?? 0 },
+    updatedAt: safeUpdatedAt(
+      [d.en?.updatedAt, d.vi?.updatedAt],
+      item.createdAt,
+    ),
+    publishedAt: p.en?.releaseId ? p.en.changedAt : null,
+    releaseNumber: p.en?.releaseNumber ?? null,
+    order,
+    draftSlots,
+  };
+}
+
 export async function listItems(db: Database) {
-  const [items, drafts, pubs, slugs, draftSlots] = await Promise.all([
-    db.select().from(contentItem).orderBy(contentItem.createdAt),
-    db
-      .select({
-        itemId: contentDraft.itemId,
-        locale: contentDraft.locale,
-        version: contentDraft.version,
-        payload: contentDraft.payload,
-        digest: contentDraft.payloadDigest,
-        updatedAt: contentDraft.updatedAt,
-      })
-      .from(contentDraft),
-    db
-      .select({
-        itemId: publication.itemId,
-        locale: publication.locale,
-        releaseId: publication.releaseId,
-        generation: publication.generation,
-        changedAt: publication.changedAt,
-        digest: contentRelease.payloadDigest,
-        releaseNumber: contentRelease.releaseNumber,
-      })
-      .from(publication)
-      .leftJoin(contentRelease, eq(contentRelease.id, publication.releaseId)),
-    db.select().from(workSlug).where(eq(workSlug.isCanonical, true)),
-    db.select().from(draftRelation),
-  ]);
+  const [items, drafts, pubs, slugs, draftSlots] = await db.transaction(
+    (tx) =>
+      Promise.all([
+        tx.select().from(contentItem).orderBy(contentItem.createdAt),
+        tx
+          .select({
+            itemId: contentDraft.itemId,
+            locale: contentDraft.locale,
+            version: contentDraft.version,
+            payload: contentDraft.payload,
+            digest: contentDraft.payloadDigest,
+            updatedAt: contentDraft.updatedAt,
+          })
+          .from(contentDraft),
+        tx
+          .select({
+            itemId: publication.itemId,
+            locale: publication.locale,
+            releaseId: publication.releaseId,
+            generation: publication.generation,
+            changedAt: publication.changedAt,
+            digest: contentRelease.payloadDigest,
+            releaseNumber: contentRelease.releaseNumber,
+          })
+          .from(publication)
+          .leftJoin(
+            contentRelease,
+            eq(contentRelease.id, publication.releaseId),
+          ),
+        tx.select().from(workSlug).where(eq(workSlug.isCanonical, true)),
+        tx.select().from(draftRelation),
+      ]),
+    { isolationLevel: "repeatable read", accessMode: "read only" },
+  );
   return items.map((item) => {
     const d = Object.fromEntries(
       drafts.filter((x) => x.itemId === item.id).map((x) => [x.locale, x]),
@@ -1152,116 +1352,195 @@ export async function listItems(db: Database) {
     const p = Object.fromEntries(
       pubs.filter((x) => x.itemId === item.id).map((x) => [x.locale, x]),
     ) as Partial<Record<Locale, (typeof pubs)[number]>>;
-    const published = LOCALES.every((l) => p[l]?.releaseId);
-    const everPublished = LOCALES.some((l) => p[l]);
-    const changed =
-      published && LOCALES.some((l) => d[l]?.digest !== p[l]?.digest);
-    const status: ItemStatus = published
-      ? changed
-        ? "changed"
-        : "published"
-      : everPublished
-        ? "unpublished"
-        : "draft-only";
-    const payload = d.en?.payload as AnyPayload | undefined;
-    const title =
-      payload?.kind === "work"
-        ? payload.text.title
-        : payload?.kind === "profile"
-          ? "Light Court, Threshold & The Maker"
-          : payload?.kind === "studio"
-            ? "The Private Studio"
-            : payload?.kind === "signature"
-              ? "Grand Hall — Signature Collection"
-              : payload?.kind === "gallery"
-                ? "Gallery Wing"
-                : item.internalKey;
-    return {
-      id: item.id,
-      kind: payloadKindOf(item),
-      internalKey: item.internalKey,
+    const summary = projectItemSummary({
+      item,
+      drafts: d,
+      pubs: p,
       slug: slugs.find((s) => s.itemId === item.id)?.slug ?? null,
-      title,
-      archivedAt: item.archivedAt,
-      status,
-      versions: { en: d.en?.version ?? 0, vi: d.vi?.version ?? 0 },
-      updatedAt:
-        [d.en?.updatedAt, d.vi?.updatedAt].filter(Boolean).sort().at(-1) ??
-        item.createdAt,
-      publishedAt: p.en?.releaseId ? p.en.changedAt : null,
-      releaseNumber: p.en?.releaseNumber ?? null,
-      order: payload?.kind === "work" ? payload.shared.order : 0,
       draftSlots: draftSlots
         .filter((s) => s.itemId === item.id)
         .map((s) => ({ slot: s.slotKey, target: s.targetId })),
-    };
+    });
+    if (summary.dataIssue) {
+      reportContentDiagnostic({
+        boundary: "cms.listItems",
+        code: summary.dataIssue.code,
+        itemId: item.id,
+        kind: summary.kind,
+      });
+    }
+    return summary;
   });
+}
+
+function slotFingerprint(slots: { slot: string; target: string }[]) {
+  return slots
+    .map((d) => `${d.slot}=${d.target}`)
+    .sort()
+    .join(",");
+}
+
+/**
+ * Returns the subset of published exhibition IDs whose draft placements differ from the currently
+ * published English release placements, in one batched query using already-loaded draft slots.
+ */
+export async function changedExhibitionSlotIds(
+  db: Database,
+  exhibitions: { id: string; draftSlots: { slot: string; target: string }[] }[],
+): Promise<Set<string>> {
+  if (!exhibitions.length) return new Set();
+  const liveRows = await db
+    .select({
+      itemId: publication.itemId,
+      slot: releaseRelation.slotKey,
+      target: releaseRelation.targetId,
+    })
+    .from(publication)
+    .innerJoin(
+      releaseRelation,
+      eq(releaseRelation.releaseId, publication.releaseId),
+    )
+    .where(
+      and(
+        inArray(
+          publication.itemId,
+          exhibitions.map((e) => e.id),
+        ),
+        eq(publication.locale, "en"),
+      ),
+    );
+  const liveByItem = new Map<string, { slot: string; target: string }[]>();
+  for (const row of liveRows) {
+    const list = liveByItem.get(row.itemId) ?? [];
+    list.push({ slot: row.slot, target: row.target });
+    liveByItem.set(row.itemId, list);
+  }
+  const changed = new Set<string>();
+  for (const exhibition of exhibitions) {
+    const draftSig = slotFingerprint(exhibition.draftSlots);
+    const liveSig = slotFingerprint(liveByItem.get(exhibition.id) ?? []);
+    if (draftSig !== liveSig) changed.add(exhibition.id);
+  }
+  return changed;
 }
 
 /** Whether the published exhibition's placements differ from the curator's draft. */
 export async function slotsChanged(db: Database, itemId: string) {
-  const [draft, live] = await Promise.all([
-    db.select().from(draftRelation).where(eq(draftRelation.itemId, itemId)),
-    db
-      .select({
-        slot: releaseRelation.slotKey,
-        target: releaseRelation.targetId,
-      })
-      .from(publication)
-      .innerJoin(
-        releaseRelation,
-        eq(releaseRelation.releaseId, publication.releaseId),
-      )
-      .where(and(eq(publication.itemId, itemId), eq(publication.locale, "en"))),
-  ]);
-  const a = draft
-    .map((d) => `${d.slotKey}=${d.targetId}`)
-    .sort()
-    .join(",");
-  const b = live
-    .map((d) => `${d.slot}=${d.target}`)
-    .sort()
-    .join(",");
-  return a !== b;
+  const [draft, live] = await db.transaction(
+    (tx) =>
+      Promise.all([
+        tx
+          .select({
+            slot: draftRelation.slotKey,
+            target: draftRelation.targetId,
+          })
+          .from(draftRelation)
+          .where(eq(draftRelation.itemId, itemId)),
+        tx
+          .select({
+            slot: releaseRelation.slotKey,
+            target: releaseRelation.targetId,
+          })
+          .from(publication)
+          .innerJoin(
+            releaseRelation,
+            eq(releaseRelation.releaseId, publication.releaseId),
+          )
+          .where(
+            and(eq(publication.itemId, itemId), eq(publication.locale, "en")),
+          ),
+      ]),
+    { isolationLevel: "repeatable read", accessMode: "read only" },
+  );
+  return slotFingerprint(draft) !== slotFingerprint(live);
 }
 
 export async function getEditable(db: Database, itemId: string) {
-  const [item, drafts, [slug], slots, releases, pubs] = await Promise.all([
-    loadItem(db, itemId),
-    db.select().from(contentDraft).where(eq(contentDraft.itemId, itemId)),
-    db
-      .select()
-      .from(workSlug)
-      .where(and(eq(workSlug.itemId, itemId), eq(workSlug.isCanonical, true))),
-    db.select().from(draftRelation).where(eq(draftRelation.itemId, itemId)),
-    db
-      .select({
-        id: contentRelease.id,
-        locale: contentRelease.locale,
-        number: contentRelease.releaseNumber,
-        publishedAt: contentRelease.publishedAt,
-        digest: contentRelease.payloadDigest,
-      })
-      .from(contentRelease)
-      .where(eq(contentRelease.itemId, itemId))
-      .orderBy(desc(contentRelease.publishedAt)),
-    db.select().from(publication).where(eq(publication.itemId, itemId)),
-  ]);
+  const [item, drafts, [slug], slots, releases, pubs] = await db.transaction(
+    (tx) =>
+      Promise.all([
+        loadItem(tx, itemId),
+        tx.select().from(contentDraft).where(eq(contentDraft.itemId, itemId)),
+        tx
+          .select()
+          .from(workSlug)
+          .where(
+            and(eq(workSlug.itemId, itemId), eq(workSlug.isCanonical, true)),
+          ),
+        tx.select().from(draftRelation).where(eq(draftRelation.itemId, itemId)),
+        tx
+          .select({
+            id: contentRelease.id,
+            locale: contentRelease.locale,
+            number: contentRelease.releaseNumber,
+            publishedAt: contentRelease.publishedAt,
+            digest: contentRelease.payloadDigest,
+          })
+          .from(contentRelease)
+          .where(eq(contentRelease.itemId, itemId))
+          .orderBy(desc(contentRelease.publishedAt)),
+        tx.select().from(publication).where(eq(publication.itemId, itemId)),
+      ]),
+    { isolationLevel: "repeatable read", accessMode: "read only" },
+  );
   const kind = payloadKindOf(item);
   const byLocale = Object.fromEntries(
     drafts.map((d) => [d.locale, d]),
-  ) as Record<Locale, typeof contentDraft.$inferSelect>;
-  return {
+  ) as Partial<Record<Locale, typeof contentDraft.$inferSelect>>;
+  const enDraft = byLocale.en;
+  const viDraft = byLocale.vi;
+  const enParsed = enDraft ? parsePayload(kind, enDraft.payload) : null;
+  const viParsed = viDraft ? parsePayload(kind, viDraft.payload) : null;
+
+  let dataIssue: DraftDataIssue | null = null;
+  if (!enDraft && !viDraft) {
+    dataIssue = {
+      code: "missing_draft",
+      summary: "Both English and Vietnamese drafts are missing.",
+      invalidLocales: ["en", "vi"],
+    };
+  } else if (!enDraft) {
+    dataIssue = {
+      code: "missing_en_draft",
+      summary: "English draft record is missing.",
+      invalidLocales: ["en"],
+    };
+  } else if (!viDraft) {
+    dataIssue = {
+      code: "missing_vi_draft",
+      summary: "Vietnamese draft record is missing.",
+      invalidLocales: ["vi"],
+    };
+  } else {
+    const invalidLocales: Locale[] = [];
+    if (enParsed && !enParsed.success) invalidLocales.push("en");
+    if (viParsed && !viParsed.success) invalidLocales.push("vi");
+    if (invalidLocales.length > 0) {
+      dataIssue = {
+        code: "malformed_draft",
+        summary: `Saved ${invalidLocales.map((l) => l.toUpperCase()).join(" / ")} draft data does not match the expected schema and requires recovery.`,
+        invalidLocales,
+      };
+    }
+  }
+  if (dataIssue) {
+    reportContentDiagnostic({
+      boundary: "cms.getEditable",
+      code: dataIssue.code,
+      itemId,
+      kind,
+    });
+  }
+  const base = {
     item,
     kind,
     slug: slug?.slug ?? null,
     everReleased: releases.length > 0,
-    payloads: {
-      en: byLocale.en.payload as AnyPayload,
-      vi: byLocale.vi.payload as AnyPayload,
+    versions: { en: enDraft?.version ?? 0, vi: viDraft?.version ?? 0 },
+    digests: {
+      en: enDraft?.payloadDigest ?? "",
+      vi: viDraft?.payloadDigest ?? "",
     },
-    versions: { en: byLocale.en.version, vi: byLocale.vi.version },
-    digests: { en: byLocale.en.payloadDigest, vi: byLocale.vi.payloadDigest },
     slots: Object.fromEntries(
       slots.map((s) => [s.slotKey, s.targetId]),
     ) as Record<string, string>,
@@ -1269,6 +1548,29 @@ export async function getEditable(db: Database, itemId: string) {
     publication: Object.fromEntries(pubs.map((p) => [p.locale, p])) as Partial<
       Record<Locale, typeof publication.$inferSelect>
     >,
+  };
+  if (dataIssue || !enParsed?.success || !viParsed?.success) {
+    const issue: DraftDataIssue = dataIssue ?? {
+      code: "malformed_draft",
+      summary:
+        "Saved draft data does not match the expected schema and requires recovery.",
+      invalidLocales: ["en", "vi"],
+    };
+    return {
+      ...base,
+      ok: false as const,
+      dataIssue: issue,
+      payloads: null,
+    };
+  }
+  return {
+    ...base,
+    ok: true as const,
+    dataIssue: null,
+    payloads: {
+      en: enParsed.data,
+      vi: viParsed.data,
+    },
   };
 }
 

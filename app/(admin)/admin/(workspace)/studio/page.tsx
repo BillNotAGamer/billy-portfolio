@@ -1,14 +1,11 @@
+import { DraftRecoveryCard } from "@/components/admin/draft-recovery-card";
+import { StatusBadge } from "@/components/admin/fields";
 import { StudioEditor, type StudioTab } from "@/components/admin/studio-editor";
 import { StudioInitButton } from "@/components/admin/studio-init-button";
 import type { StudioWorkOption } from "@/components/admin/studio-evidence-curator";
 import { publicContact } from "@/content/portfolio";
 import { requireOwnerPage } from "@/lib/auth/owner";
 import { adminItems, assetOptions } from "@/lib/cms/admin-data";
-import type {
-  ProfilePayload,
-  StudioPayload,
-  WorkPayload,
-} from "@/lib/cms/payloads";
 import { getEditable } from "@/lib/cms/service";
 import { database } from "@/lib/db/client";
 
@@ -80,11 +77,53 @@ export default async function PrivateStudioAdminPage({
     Promise.all(workSummaries.map((w) => getEditable(db, w.id))),
   ]);
 
+  if (
+    !studioDetail.ok ||
+    studioDetail.payloads.en.kind !== "studio" ||
+    studioDetail.payloads.vi.kind !== "studio"
+  ) {
+    return (
+      <>
+        <header className="a-head">
+          <div>
+            <p className="a-eyebrow">Private Studio</p>
+            <h1>Commercial Studio Content</h1>
+            <p className="a-lede">
+              <StatusBadge status="data-issue" /> Studio draft data requires
+              recovery before it can be edited.
+            </p>
+          </div>
+        </header>
+        <DraftRecoveryCard
+          itemId={studioDetail.item.id}
+          internalKey={studioDetail.item.internalKey}
+          dataIssue={
+            studioDetail.dataIssue ?? {
+              code: "malformed_draft",
+              summary: "Saved studio draft does not match expected schema.",
+              invalidLocales: ["en", "vi"],
+            }
+          }
+          everReleased={studioDetail.everReleased}
+          releaseCount={studioDetail.releases.length}
+          backHref="/admin"
+          backLabel="Back to dashboard"
+        />
+      </>
+    );
+  }
+
   const workOptions: StudioWorkOption[] = workSummaries
     .map((summary, idx) => {
       const detail = workDetails[idx];
-      const enPayload = detail?.payloads.en as WorkPayload | undefined;
-      const viPayload = detail?.payloads.vi as WorkPayload | undefined;
+      const enPayload =
+        detail?.ok && detail.payloads.en.kind === "work"
+          ? detail.payloads.en
+          : null;
+      const viPayload =
+        detail?.ok && detail.payloads.vi.kind === "work"
+          ? detail.payloads.vi
+          : null;
       return {
         id: summary.id,
         slug: summary.slug ?? "",
@@ -97,8 +136,10 @@ export default async function PrivateStudioAdminPage({
     })
     .sort((a, b) => a.titleEn.localeCompare(b.titleEn));
 
-  const profilePayload = profileDetail?.payloads.en as
-    ProfilePayload | undefined;
+  const profilePayload =
+    profileDetail?.ok && profileDetail.payloads.en.kind === "profile"
+      ? profileDetail.payloads.en
+      : null;
   const contact = profilePayload?.shared.contact ?? {
     email: publicContact.email,
     github: publicContact.github,
@@ -123,8 +164,8 @@ export default async function PrivateStudioAdminPage({
         key={`${studioDetail.versions.en}-${studioDetail.versions.vi}`}
         itemId={studioSummary.id}
         initial={{
-          en: studioDetail.payloads.en as StudioPayload,
-          vi: studioDetail.payloads.vi as StudioPayload,
+          en: studioDetail.payloads.en,
+          vi: studioDetail.payloads.vi,
         }}
         versions={studioDetail.versions}
         status={studioSummary.status}

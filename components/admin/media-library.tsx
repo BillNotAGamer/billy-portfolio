@@ -8,6 +8,7 @@ import {
   reviewMedia,
   updateMedia,
 } from "@/app/(admin)/admin/actions";
+import { formatUtcDateTime } from "@/lib/admin/time";
 import { previewMediaUrl } from "@/lib/cms/view";
 import { useAdmin } from "./admin-context";
 import { Field, StatusBadge } from "./fields";
@@ -197,10 +198,9 @@ export function MediaLibrary({ assets }: { assets: LibraryAsset[] }) {
             </dd>
             <dt>Uploaded</dt>
             <dd>
-              {new Date(asset.createdAt).toLocaleString("en-GB", {
-                dateStyle: "medium",
-                timeStyle: "short",
-              })}
+              <time dateTime={asset.createdAt}>
+                {formatUtcDateTime(asset.createdAt)}
+              </time>
             </dd>
           </dl>
           {asset.state !== "validated" ? (

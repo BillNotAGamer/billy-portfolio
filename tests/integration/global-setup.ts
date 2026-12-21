@@ -1,4 +1,4 @@
-import postgres from "postgres";
+import { createMaintenanceSql } from "../../lib/db/client";
 import { runtimeGrants } from "../../lib/db/runtime-role";
 import {
   createTestSchema,
@@ -29,7 +29,10 @@ export async function provisionTestFixture(
   try {
     if (options.runtimeRole) {
       role = `billy_it_rt_${name.slice("billy_it_".length)}`;
-      const sql = postgres(url, { max: 1, ssl: "require", onnotice: () => {} });
+      const sql = createMaintenanceSql(url, {
+        applicationName: "billy-it-role-setup",
+        requireDirectOrSession: "integration-role-setup",
+      });
       try {
         const [{ v }] = await sql<
           { v: string }[]
@@ -55,7 +58,10 @@ export async function provisionTestFixture(
   } catch (err) {
     const residual: string[] = [];
     if (role) {
-      const sql = postgres(url, { max: 1, ssl: "require", onnotice: () => {} });
+      const sql = createMaintenanceSql(url, {
+        applicationName: "billy-it-role-cleanup",
+        requireDirectOrSession: "integration-role-cleanup",
+      });
       try {
         await sql.unsafe(`DROP OWNED BY "${role}"`).catch(() => undefined);
         await sql.unsafe(`DROP ROLE IF EXISTS "${role}"`);
@@ -90,6 +96,7 @@ export async function provisionTestFixture(
  */
 export default async function setup() {
   const url = process.env.SUPABASE_DATABASE_URL;
+  const maintenanceUrl = process.env.SUPABASE_DIRECT_URL || url;
   const pgOnly = process.env.BILLY_IT_PG_ONLY === "1";
   const imageKitValid =
     pgOnly ||
@@ -99,6 +106,7 @@ export default async function setup() {
   if (
     process.env.BILLY_IT_NON_PRODUCTION !== "1" ||
     !url ||
+    !maintenanceUrl ||
     url !== process.env.BILLY_IT_DATABASE_URL ||
     !imageKitValid
   ) {
@@ -106,7 +114,7 @@ export default async function setup() {
       "Use npm run test:integration with dedicated non-production fixtures.",
     );
   }
-  const { schema: name, role } = await provisionTestFixture(url, {
+  const { schema: name, role } = await provisionTestFixture(maintenanceUrl, {
     runtimeRole: process.env.BILLY_IT_RUNTIME_ROLE === "1",
   });
   process.env.BILLY_DB_SCHEMA = name;
@@ -117,9 +125,12 @@ export default async function setup() {
     console.log(`runtime role for this run: ${role}`);
   }
   return async () => {
-    console.log(`drop ${name}:`, await dropTestSchema(url, name));
+    console.log(`drop ${name}:`, await dropTestSchema(maintenanceUrl, name));
     if (role) {
-      const sql = postgres(url, { max: 1, ssl: "require", onnotice: () => {} });
+      const sql = createMaintenanceSql(maintenanceUrl, {
+        applicationName: "billy-it-role-teardown",
+        requireDirectOrSession: "integration-role-teardown",
+      });
       try {
         // Its grants and policies went with the schema; nothing else was ever granted to it.
         await sql.unsafe(`DROP OWNED BY "${role}"`).catch(() => undefined);

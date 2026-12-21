@@ -564,8 +564,10 @@ export function StatusBadge({ status }: { status: string }) {
     rejected: "Rejected",
     revoked: "Withdrawn",
     candidate: "Uploading",
+    "data-issue": "Needs attention",
   };
-  return <span className={`a-badge ${status}`}>{text[status] ?? status}</span>;
+  const cls = status === "data-issue" ? "warn" : status;
+  return <span className={`a-badge ${cls}`}>{text[status] ?? status}</span>;
 }
 
 export function IssueList({

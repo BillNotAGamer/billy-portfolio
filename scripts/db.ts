@@ -16,8 +16,11 @@ import { sql } from "drizzle-orm";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import {
   closeDatabase,
+  closeMaintenanceDatabase,
   database,
   describeDatabaseError,
+  maintenanceDatabase,
+  resolveMaintenanceConnection,
 } from "../lib/db/client";
 import { spawnSync } from "node:child_process";
 import { rm } from "node:fs/promises";
@@ -34,7 +37,7 @@ import { runtimeRolePlan } from "../lib/db/runtime-role";
 
 type Row = Record<string, unknown>;
 const rows = async (query: ReturnType<typeof sql>) =>
-  (await database().execute(query)) as unknown as Row[];
+  (await maintenanceDatabase().execute(query)) as unknown as Row[];
 
 async function inspect() {
   const schema = dbSchemaName();
@@ -124,7 +127,7 @@ async function readCheck() {
 }
 
 async function rehearse(file?: string) {
-  const url = process.env.SUPABASE_DATABASE_URL!;
+  const { url } = resolveMaintenanceConnection("db:restore-rehearsal");
   let temp: string | null = null;
   if (!file) {
     // A fresh backup of the live schema (read-only), kept only for the rehearsal.
@@ -185,10 +188,8 @@ async function main() {
       throw new Error(
         "Give a path outside the repository, e.g. ../_billy_backups/billy-YYYYMMDD.json.gz",
       );
-    const backup = await createBackup(
-      process.env.SUPABASE_DATABASE_URL!,
-      dbSchemaName(),
-    );
+    const { url } = resolveMaintenanceConnection("db:backup");
+    const backup = await createBackup(url, dbSchemaName());
     const written = await writeBackup(file, backup);
     return void console.log(
       JSON.stringify({
@@ -205,6 +206,7 @@ async function main() {
   if (command === "inspect") return void (await inspect());
   if (command === "verify") return verify();
   if (command === "migrate") {
+    const db = maintenanceDatabase({ requireDirectOrSession: "db:migrate" });
     const state = await inspect();
     if (state.tables.length && !state.tables.includes("__drizzle_migrations")) {
       console.log(
@@ -213,7 +215,7 @@ async function main() {
       process.exitCode = 1;
       return;
     }
-    await migrate(database(), {
+    await migrate(db, {
       migrationsFolder: "drizzle",
       migrationsSchema: dbSchemaName(),
       migrationsTable: "__drizzle_migrations",
@@ -234,4 +236,7 @@ main()
     console.error("Failed:", describeDatabaseError(e));
     process.exitCode = 1;
   })
-  .finally(() => closeDatabase());
+  .finally(async () => {
+    await closeMaintenanceDatabase();
+    await closeDatabase();
+  });

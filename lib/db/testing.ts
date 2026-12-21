@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import postgres from "postgres";
+import { createMaintenanceSql } from "./client";
 import { TEST_SCHEMA } from "./name";
 
 /**
@@ -42,7 +42,10 @@ async function migrationSql(root: string, schema: string) {
 
 export async function createTestSchema(url: string, root = process.cwd()) {
   const name = newTestSchemaName();
-  const sql = postgres(url, { max: 1, ssl: "require", onnotice: () => {} });
+  const sql = createMaintenanceSql(url, {
+    applicationName: "billy-test-fixture",
+    requireDirectOrSession: "createTestSchema",
+  });
   try {
     const statements = await migrationSql(root, name);
     await sql.begin(async (tx) => {
@@ -60,7 +63,10 @@ export async function createTestSchema(url: string, root = process.cwd()) {
 export async function dropTestSchema(url: string, name: string) {
   if (!TEST_SCHEMA.test(name))
     throw new Error("Refusing to drop a schema that is not a test schema");
-  const sql = postgres(url, { max: 1, ssl: "require", onnotice: () => {} });
+  const sql = createMaintenanceSql(url, {
+    applicationName: "billy-test-fixture",
+    requireDirectOrSession: "dropTestSchema",
+  });
   try {
     const [row] =
       await sql`select obj_description(oid, 'pg_namespace') as comment from pg_namespace where nspname = ${name}`;

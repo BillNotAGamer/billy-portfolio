@@ -12,10 +12,32 @@ const https = (value: string) => {
   }
 };
 
+const pgUrl = z
+  .string()
+  .regex(/^postgres(ql)?:\/\/[^\s]+$/, "must be a postgres:// URL");
+
+const optionalPgUrl = z.preprocess(
+  (value) =>
+    typeof value === "string" && value.trim() === "" ? undefined : value,
+  pgUrl.optional(),
+);
+
+const optionalPoolMode = z.preprocess(
+  (value) =>
+    typeof value === "string" && value.trim() === ""
+      ? undefined
+      : typeof value === "string"
+        ? value.trim().toLowerCase()
+        : value,
+  z.enum(["transaction", "session", "direct"]).optional(),
+);
+
 const schema = z.object({
-  SUPABASE_DATABASE_URL: z
-    .string()
-    .regex(/^postgres(ql)?:\/\/[^\s]+$/, "must be a postgres:// URL"),
+  SUPABASE_DATABASE_URL: pgUrl,
+  /** Optional direct/session URI for maintenance operations (migrations, backups, restores). */
+  SUPABASE_DIRECT_URL: optionalPgUrl,
+  /** Optional explicit pooler mode override (auto-detected from URL when unset). */
+  BILLY_DB_POOL_MODE: optionalPoolMode,
   IMAGEKIT_PUBLIC_KEY: z.string().min(8),
   IMAGEKIT_PRIVATE_KEY: z.string().min(8),
   IMAGEKIT_URL_ENDPOINT: z.string().refine(https, "must be an https URL"),

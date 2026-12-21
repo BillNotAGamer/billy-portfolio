@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { gunzipSync, gzipSync } from "node:zlib";
-import postgres from "postgres";
+import type postgres from "postgres";
+import { createMaintenanceSql } from "./client";
 import { TEST_SCHEMA } from "./name";
 import { createTestSchema, dropTestSchema } from "./testing";
 
@@ -39,8 +40,11 @@ export type Backup = {
   tables: Table[];
 };
 
-const open = (url: string) =>
-  postgres(url, { max: 1, ssl: "require", onnotice: () => {} });
+const open = (url: string, operation?: string) =>
+  createMaintenanceSql(url, {
+    applicationName: "billy-backup",
+    requireDirectOrSession: operation,
+  });
 const q = (name: string) => {
   if (!/^[a-z_][a-z0-9_]{0,62}$/.test(name)) throw new Error("bad identifier");
   return `"${name}"`;
@@ -89,7 +93,7 @@ export async function createBackup(
   schema = "billy",
   o: { includeEphemeral?: boolean } = {},
 ): Promise<Backup> {
-  const sql = open(url);
+  const sql = open(url, "db:backup");
   try {
     return await sql.begin(
       "isolation level repeatable read read only",
@@ -158,7 +162,7 @@ export async function rehearseRestore(
 ) {
   const schema = await createTestSchema(url);
   if (!TEST_SCHEMA.test(schema)) throw new Error("not a disposable schema");
-  const sql = open(url);
+  const sql = open(url, "db:restore-rehearsal");
   const report: {
     schema: string;
     tables: { name: string; rows: number; match: boolean }[];

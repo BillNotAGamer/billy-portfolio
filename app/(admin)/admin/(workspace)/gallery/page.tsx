@@ -1,10 +1,12 @@
+import { DraftRecoveryCard } from "@/components/admin/draft-recovery-card";
+import { StatusBadge } from "@/components/admin/fields";
 import {
   GalleryCurator,
   type CuratorWork,
 } from "@/components/admin/gallery-curator";
 import { requireOwnerPage } from "@/lib/auth/owner";
 import { adminItems, assetOptions, workDrafts } from "@/lib/cms/admin-data";
-import { ILLUSTRATIONS, type GalleryPayload } from "@/lib/cms/payloads";
+import { ILLUSTRATIONS } from "@/lib/cms/payloads";
 import { getEditable } from "@/lib/cms/service";
 import { database } from "@/lib/db/client";
 
@@ -26,6 +28,41 @@ export default async function GalleryPage() {
     assetOptions(),
     workDrafts(),
   ]);
+  if (
+    !editable.ok ||
+    editable.payloads.en.kind !== "gallery" ||
+    editable.payloads.vi.kind !== "gallery"
+  ) {
+    return (
+      <>
+        <header className="a-head">
+          <div>
+            <p className="a-eyebrow">Gallery Curator</p>
+            <h1>The Gallery Wing</h1>
+            <p className="a-lede">
+              <StatusBadge status="data-issue" /> Gallery Wing draft data
+              requires recovery before it can be edited.
+            </p>
+          </div>
+        </header>
+        <DraftRecoveryCard
+          itemId={editable.item.id}
+          internalKey={editable.item.internalKey}
+          dataIssue={
+            editable.dataIssue ?? {
+              code: "malformed_draft",
+              summary: "Saved gallery draft does not match expected schema.",
+              invalidLocales: ["en", "vi"],
+            }
+          }
+          everReleased={editable.everReleased}
+          releaseCount={editable.releases.length}
+          backHref="/admin"
+          backLabel="Back to dashboard"
+        />
+      </>
+    );
+  }
   const works: CuratorWork[] = [];
   for (const w of items.filter((i) => i.kind === "work")) {
     const image = drafts.get(w.id)?.shared.image ?? null;
@@ -65,8 +102,8 @@ export default async function GalleryPage() {
         itemId={gallery.id}
         initialSlots={editable.slots}
         initialText={{
-          en: editable.payloads.en as GalleryPayload,
-          vi: editable.payloads.vi as GalleryPayload,
+          en: editable.payloads.en,
+          vi: editable.payloads.vi,
         }}
         versions={editable.versions}
         status={gallery.status}

@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { endSession } from "@/app/(admin)/admin/actions";
+import { formatUtcDateTime } from "@/lib/admin/time";
 import { authClient } from "@/lib/auth/client";
 import { useAdmin } from "./admin-context";
 import { TotpEnrollment } from "./totp-enrollment";
@@ -199,16 +200,14 @@ export function AccountSecurity({
               {sessions.map((s) => (
                 <tr key={s.id}>
                   <td>
-                    {new Date(s.createdAt).toLocaleString("en-GB", {
-                      dateStyle: "medium",
-                      timeStyle: "short",
-                    })}
+                    <time dateTime={s.createdAt}>
+                      {formatUtcDateTime(s.createdAt)}
+                    </time>
                   </td>
                   <td>
-                    {new Date(s.expiresAt).toLocaleString("en-GB", {
-                      dateStyle: "medium",
-                      timeStyle: "short",
-                    })}
+                    <time dateTime={s.expiresAt}>
+                      {formatUtcDateTime(s.expiresAt)}
+                    </time>
                   </td>
                   <td>
                     <small>{(s.userAgent ?? "Unknown").slice(0, 80)}</small>

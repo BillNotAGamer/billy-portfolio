@@ -12,6 +12,7 @@ import {
   releaseRelation,
   workSlug,
 } from "../db/schema";
+import { reportContentDiagnostic } from "./diagnostics";
 import {
   SINGLETONS,
   parsePayload,
@@ -218,14 +219,39 @@ export async function readBundle(
         if (row.kind === "work") {
           const parsed = parsePayload("work", row.payload);
           const slug = slugOf.get(row.id);
-          if (parsed.success && slug)
+          if (parsed.success && slug) {
             bundle.works.push({ id: row.id, slug, payload: parsed.data });
+          } else if (!parsed.success) {
+            reportContentDiagnostic({
+              boundary: "cms.readBundle",
+              code: `malformed_${mode}_work`,
+              itemId: row.id,
+              kind: "work",
+              locale,
+            });
+          }
         } else if (row.key === SINGLETONS.profile) {
           const parsed = parsePayload("profile", row.payload);
           if (parsed.success) bundle.profile = parsed.data;
+          else
+            reportContentDiagnostic({
+              boundary: "cms.readBundle",
+              code: `malformed_${mode}_profile`,
+              itemId: row.id,
+              kind: "profile",
+              locale,
+            });
         } else if (row.key === SINGLETONS.studio) {
           const parsed = parsePayload("studio", row.payload);
           if (parsed.success) bundle.studio = parsed.data;
+          else
+            reportContentDiagnostic({
+              boundary: "cms.readBundle",
+              code: `malformed_${mode}_studio`,
+              itemId: row.id,
+              kind: "studio",
+              locale,
+            });
         } else if (row.key === SINGLETONS.signature) {
           const parsed = parsePayload("signature", row.payload);
           if (parsed.success)
@@ -235,6 +261,14 @@ export async function readBundle(
                 slotsOf.get(mode === "published" ? row.releaseId! : row.id) ??
                 {},
             };
+          else
+            reportContentDiagnostic({
+              boundary: "cms.readBundle",
+              code: `malformed_${mode}_signature`,
+              itemId: row.id,
+              kind: "signature",
+              locale,
+            });
         } else if (row.key === SINGLETONS.gallery) {
           const parsed = parsePayload("gallery", row.payload);
           if (parsed.success)
@@ -244,6 +278,14 @@ export async function readBundle(
                 slotsOf.get(mode === "published" ? row.releaseId! : row.id) ??
                 {},
             };
+          else
+            reportContentDiagnostic({
+              boundary: "cms.readBundle",
+              code: `malformed_${mode}_gallery`,
+              itemId: row.id,
+              kind: "gallery",
+              locale,
+            });
         }
       }
       // A placed Work that is not itself visible in this snapshot is never shown.

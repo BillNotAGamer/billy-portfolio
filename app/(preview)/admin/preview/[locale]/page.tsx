@@ -40,7 +40,16 @@ export default async function MuseumPreview({
         layers: work.caseStudy.interaction.layers,
         disclaimer: work.caseStudy.interaction.disclaimer,
       };
+  const previewWorkIds = Object.fromEntries(
+    museum.works.map((work) => [work.slug, work.id]),
+  );
   return (
-    <Museum locale={locale} museum={forClient(museum)} anatomy={anatomy} />
+    <Museum
+      locale={locale}
+      museum={forClient(museum)}
+      anatomy={anatomy}
+      routeScope="preview"
+      previewWorkIds={previewWorkIds}
+    />
   );
 }
