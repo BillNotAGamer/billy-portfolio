@@ -1,7 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { createMaintenanceSql } from "./client";
 import { TEST_SCHEMA } from "./name";
 
 /**
@@ -40,8 +39,14 @@ async function migrationSql(root: string, schema: string) {
   return statements;
 }
 
-export async function createTestSchema(url: string, root = process.cwd()) {
-  const name = newTestSchemaName();
+export async function createTestSchema(
+  url: string,
+  root = process.cwd(),
+  name = newTestSchemaName(),
+) {
+  if (!TEST_SCHEMA.test(name))
+    throw new Error("Refusing to create a schema that is not a test schema");
+  const { createMaintenanceSql } = await import("./client");
   const sql = createMaintenanceSql(url, {
     applicationName: "billy-test-fixture",
     requireDirectOrSession: "createTestSchema",
@@ -63,6 +68,7 @@ export async function createTestSchema(url: string, root = process.cwd()) {
 export async function dropTestSchema(url: string, name: string) {
   if (!TEST_SCHEMA.test(name))
     throw new Error("Refusing to drop a schema that is not a test schema");
+  const { createMaintenanceSql } = await import("./client");
   const sql = createMaintenanceSql(url, {
     applicationName: "billy-test-fixture",
     requireDirectOrSession: "dropTestSchema",

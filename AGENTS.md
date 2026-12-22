@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Billy Museum repository rules
 
-Read `docs/ACTIVE_PROJECT_CONTEXT.md` first for the current owner direction and worktree boundaries. Historical reports are supporting evidence, not current implementation authorities.
+In an owner workspace, read the private `docs/ACTIVE_PROJECT_CONTEXT.md` first for the current owner direction and worktree boundaries. Ask the owner for the applicable decision if that material is needed and unavailable in the checkout.
 
 ## Mission and authority
 
@@ -65,5 +65,5 @@ Read `docs/ACTIVE_PROJECT_CONTEXT.md` first for the current owner direction and 
 - Scope is satisfied; architecture decisions and status labels are explicit; content and media boundaries are preserved.
 - Relevant type, unit, browser, accessibility, security, performance, and visual checks pass or are documented with owners and next actions.
 - No accidental route, localization, publication, accessibility, or Phase 1.4 regressions are introduced.
-- Complete `docs/museum-foundation/templates/AGENT_HANDOFF_TEMPLATE.md` for every task. Repository state and written evidence—not agent memory—must allow another agent to continue.
+- Use the private `docs/museum-foundation/templates/AGENT_HANDOFF_TEMPLATE.md` for handoffs when available. Deliver the handoff in the conversation when the owner requests no new report.
 - Escalate conflicts with approved requirements, security boundaries, creative references, or existing behavior. Do not resolve them by assumption.

@@ -1,4 +1,4 @@
-﻿# BILLY — The Museum of Built Worlds
+# BILLY — The Museum of Built Worlds
 
 A bilingual (English / Vietnamese) portfolio presented as a cinematic 3D museum. Visitors move
 through one continuous building — **The Light Court, The Threshold, the Grand Hall, the Gallery Wing
@@ -16,13 +16,10 @@ single-owner workspace.
 - **Security:** one owner, password + TOTP + recovery codes, 12-hour sessions with a 30-minute idle
   limit, fresh second factor for sensitive actions, append-only audit trail, no public data API.
 
-Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
 ## Requirements
 
 - Node.js 24 or later, npm.
-- A Supabase PostgreSQL project and an ImageKit account
-  ([environment](docs/operations/ENVIRONMENT.md)).
+- A Supabase PostgreSQL project and an ImageKit account. See [.env.example](.env.example) for configuration.
 
 ## Getting started
 
@@ -40,36 +37,26 @@ is at `/en` and `/vi`; the workspace at `/admin`.
 
 ## Scripts
 
-| Command                                                  | Purpose                                                                                                                        |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `npm run dev` / `build` / `start`                        | Development server, production build, production server                                                                        |
-| `npm test`                                               | Unit tests (Vitest)                                                                                                            |
-| `npm run typecheck` / `lint`                             | TypeScript and ESLint                                                                                                          |
-| `npm run test:integration`                               | Real database and ImageKit through a disposable schema and folder                                                              |
-| `npm run test:e2e:cms`                                   | Isolated production build, disposable database and test owner, Playwright (museum, workspace, Firefox/WebKit/phone emulations) |
-| `npm run db:migrate` / `db:inspect` / `db:verify`        | Migrations; read-only inspection; Data API isolation check                                                                     |
-| `npm run db:backup -- <file>` / `db:restore-rehearsal`   | Logical backup; restore rehearsal into a disposable schema                                                                     |
-| `npm run db:runtime-role`                                | Prints the least-privilege runtime role's SQL (nothing is executed)                                                            |
-| `npm run content:import` / `content:import-portrait`     | Initial content and portrait import (idempotent)                                                                               |
-| `npm run content:propose-brand [-- --apply]`             | Brand copy as the profile's draft (never publishes)                                                                            |
-| `npm run media:check` / `media:reconcile`                | ImageKit round-trip probe; orphan cleanup                                                                                      |
-| `npm run owner:setup` / `owner:status` / `owner:recover` | Owner account provisioning, status, recovery                                                                                   |
+| Command                                                             | Purpose                                                                                                                        |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `npm run dev` / `build` / `start`                                   | Development server, production build, production server                                                                        |
+| `npm test`                                                          | Unit tests (Vitest)                                                                                                            |
+| `npm run typecheck` / `lint`                                        | TypeScript and ESLint                                                                                                          |
+| `npm run test:integration`                                          | Real database and ImageKit through a disposable schema and folder                                                              |
+| `npm run test:e2e:cms`                                              | Isolated production build, disposable database and test owner, Playwright (museum, workspace, Firefox/WebKit/phone emulations) |
+| `npm run db:migrate` / `db:inspect` / `db:verify`                   | Migrations; read-only inspection; Data API isolation check                                                                     |
+| `npm run db:backup -- <file>` / `db:restore-rehearsal`              | Logical backup; restore rehearsal into a disposable schema                                                                     |
+| `npm run db:runtime-role`                                           | Prints the least-privilege runtime role's SQL (nothing is executed)                                                            |
+| `npm run content:import` / `content:import-portrait -- <file.webp>` | Initial content and portrait import (idempotent)                                                                               |
+| `npm run content:propose-brand [-- --apply]`                        | Brand copy as the profile's draft (never publishes)                                                                            |
+| `npm run media:check` / `media:reconcile`                           | ImageKit round-trip probe; orphan cleanup                                                                                      |
+| `npm run owner:setup` / `owner:status` / `owner:recover`            | Owner account provisioning, status, recovery                                                                                   |
 
 ## Documentation
 
-| Topic                              | Document                                                                                                   |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Architecture                       | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)                                                               |
-| Design authority and decisions     | [docs/design/museum-masterplan/](docs/design/museum-masterplan/)                                           |
-| Runtime and asset generation       | [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md)                                                           |
-| Environment                        | [docs/operations/ENVIRONMENT.md](docs/operations/ENVIRONMENT.md)                                           |
-| Owner account                      | [docs/operations/OWNER_ACCOUNT.md](docs/operations/OWNER_ACCOUNT.md)                                       |
-| Database and media                 | [docs/operations/DATABASE_AND_MEDIA.md](docs/operations/DATABASE_AND_MEDIA.md)                             |
-| Deployment (Netlify)               | [docs/operations/DEPLOYMENT_NETLIFY.md](docs/operations/DEPLOYMENT_NETLIFY.md)                             |
-| Backup and recovery                | [docs/operations/RECOVERY.md](docs/operations/RECOVERY.md)                                                 |
-| Domain and security specifications | [docs/museum-architecture/](docs/museum-architecture/), [docs/museum-foundation/](docs/museum-foundation/) |
-| Third-party assets and licences    | [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)                                                           |
-| Working on this repository         | [AGENTS.md](AGENTS.md), [docs/ACTIVE_PROJECT_CONTEXT.md](docs/ACTIVE_PROJECT_CONTEXT.md)                   |
+The architecture, design references, and operating runbooks live in the owner's private docs
+directory. See [AGENTS.md](AGENTS.md) for repository guidelines and
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for asset credits and licences.
 
 ## Status
 

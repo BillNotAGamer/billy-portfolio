@@ -2,7 +2,7 @@
  * End-to-end verification against a disposable database (npm run test:e2e:cms):
  *
  *  1. create a test schema (billy_it_<random>) with the repository's migrations;
- *  2. import the verified content, and the owner's portrait into an ImageKit test folder;
+ *  2. import the verified content and a synthetic portrait into an ImageKit test folder;
  *  3. provision a test owner with random credentials (never printed);
  *  4. build an isolated production copy (sibling folder; node_modules junction; no .env file in it);
  *  5. start it on http://localhost:3221 and run the Playwright suites;
@@ -17,9 +17,11 @@ import path from "node:path";
 import {
   createTestSchema,
   dropTestSchema,
+  newTestSchemaName,
   removeTestFolder,
 } from "../lib/db/testing";
 import { resolveMaintenanceConnection } from "../lib/db/connection-config";
+import { TEST_SCHEMA } from "../lib/db/name";
 
 const REPO = process.cwd();
 const COPY = path.resolve(REPO, "..", "_billy_phase05_e2e");
@@ -124,10 +126,13 @@ async function waitFor(url: string, seconds = 90) {
 
 async function main() {
   const { url: maintenanceUrl } = resolveMaintenanceConnection("test:e2e:cms");
-  const schema =
-    process.env.E2E_SCHEMA ?? (await createTestSchema(maintenanceUrl));
-  const folder = `/billy-it/${schema}`;
+  const schema = process.env.E2E_SCHEMA ?? newTestSchemaName();
+  if (!TEST_SCHEMA.test(schema))
+    throw new Error("CMS end-to-end tests require a disposable test schema");
   process.env.BILLY_DB_SCHEMA = schema;
+  if (!process.env.E2E_SCHEMA)
+    await createTestSchema(maintenanceUrl, REPO, schema);
+  const folder = `/billy-it/${schema}`;
   console.log(`e2e schema: ${schema}`);
   let server: ChildProcess | null = null;
   let status = 1;
@@ -152,10 +157,8 @@ async function main() {
     if (!process.env.E2E_SCHEMA) {
       await importRepositoryContent(db, system);
       await importPortrait(db, imagekit, system, {
-        file: path.resolve(
-          "docs/design/museum-masterplan/owner-assets/the-maker-portrait.webp",
-        ),
-        source: "End-to-end test copy of the owner's portrait",
+        file: path.resolve("tests/fixtures/maker-portrait.webp"),
+        source: "Synthetic portrait for end-to-end tests",
         folder,
       });
       // The disposable museum shows the Phase 06 brand copy, published (test schema only).

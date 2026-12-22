@@ -41,5 +41,5 @@ under `node_modules/` after `npm ci`.
 
 The architecture, the three signature works, the gallery prints, all project content and the code
 are original work for Billy. The Maker portrait is supplied and authorized by the owner (D43);
-its source is `docs/design/museum-masterplan/owner-assets/the-maker-portrait.webp`. The approved
-concept images in `docs/design/museum-masterplan/concepts/` are the owner's design references.
+its source is the owner-supplied WebP in the private project documentation. The approved concept
+images are the owner's private design references.

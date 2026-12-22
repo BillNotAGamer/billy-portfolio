@@ -139,6 +139,7 @@ test.describe("Gallery Walk and exhibit focus", () => {
     await enter(page);
     await stopAt(page, CORRIDOR);
     await hung(page);
+    await expect.poll(async () => (await scene(page)).p).toBe(CORRIDOR);
     const world = page.locator("[data-scene]");
     for (const [at, bay, side] of [
       [LEFT, "bay-01", -1],

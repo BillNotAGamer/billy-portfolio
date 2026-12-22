@@ -22,6 +22,11 @@ export default defineConfig({
   },
   projects: [
     {
+      name: "media-picker",
+      testMatch: ["media-picker.spec.ts"],
+      use: { ...devices["Desktop Chrome"], channel: "chrome" },
+    },
+    {
       name: "museum",
       testMatch: [
         "portfolio.spec.ts",
