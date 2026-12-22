@@ -289,9 +289,12 @@ test("reviews uploaded media before it can be published, and protects media in u
   await page.goto(projectUrl);
   await page.getByRole("tab", { name: "Representative image" }).click();
   await page.getByLabel("Library image", { exact: true }).check();
-  await page
-    .getByRole("option", { name: new RegExp(`E2E screenshot ${RUN}`) })
-    .click();
+  const uploaded = page.getByRole("option", {
+    name: new RegExp(`E2E screenshot ${RUN}`),
+  });
+  await expect(uploaded).toHaveAttribute("aria-selected", "false");
+  await uploaded.click();
+  await expect(uploaded).toHaveAttribute("aria-selected", "true");
   await fillPair(page, "Label", "Screenshot", "Ảnh chụp màn hình");
   await fillPair(page, "Title", "Test screen", "Màn hình kiểm thử");
   await fillPair(

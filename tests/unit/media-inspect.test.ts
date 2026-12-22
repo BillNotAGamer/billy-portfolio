@@ -20,9 +20,7 @@ describe("upload inspection by content", () => {
       height: 48,
     });
     const portrait = new Uint8Array(
-      readFileSync(
-        "docs/design/museum-masterplan/owner-assets/the-maker-portrait.webp",
-      ),
+      readFileSync("tests/fixtures/maker-portrait.webp"),
     );
     expect(inspectImage(portrait)).toMatchObject({
       mime: "image/webp",

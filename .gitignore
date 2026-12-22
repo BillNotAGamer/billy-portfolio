@@ -87,22 +87,6 @@ playwright/.cache/
 /assets-source/og/
 /assets-source/shadow-gallery/
 /components/museum/
-/docs/art-direction/
-/docs/astra/
-/docs/eclipse-r1/
-/docs/eclipse-r2/
-/docs/eclipse/
-/docs/freight-operations/
-/docs/handoffs/
-/docs/museum-architecture/phase-1d/
-/docs/museum-first/
-/docs/museum-foundation/references/
-/docs/phase-1-3/
-/docs/phase-1-4/
-/docs/references/
-/docs/reports/
-/docs/repository/
-/docs/shadow-gallery/
 /lib/museum/
 /public/museum/astra/
 /public/museum/camera/
@@ -116,13 +100,6 @@ playwright/.cache/
 /components/astra/freight.ts
 /components/astra/gallery.ts
 /content/archived-presentation-copy.json
-/docs/ENGINEERING_BASELINE.md
-/docs/design/museum-masterplan/PHASE_01_IMPLEMENTATION.md
-/docs/design/museum-masterplan/PHASE_02_IMPLEMENTATION.md
-/docs/design/museum-masterplan/PHASE_03_IMPLEMENTATION.md
-/docs/design/museum-masterplan/PHASE_04_IMPLEMENTATION.md
-/docs/design/museum-masterplan/PHASE_05_IMPLEMENTATION.md
-/docs/design/museum-masterplan/PHASE_06_IMPLEMENTATION.md
 /playwright.engineering.config.ts
 /playwright.phase-1-4.config.ts
 /tests/e2e/camera-engineering.spec.ts
@@ -148,3 +125,6 @@ playwright/.cache/
 /tests/unit/freight.test.ts
 /tests/unit/gallery-loader.test.ts
 # --- end D58 ---
+
+# Private project documentation
+/docs/

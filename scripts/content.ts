@@ -2,7 +2,7 @@
  * Content operations:
  *
  *   npm run content:import          import the verified repository content (idempotent; never overwrites)
- *   npm run content:import-portrait import the owner's portrait into ImageKit and publish it with the Maker
+ *   npm run content:import-portrait -- <file.webp>  import and publish the owner's portrait
  *   npm run media:reconcile         finish interrupted deletions; remove orphaned uploads of this app only
  *   npm run content:propose-brand   show the Phase 06 brand copy as changes to the museum profile;
  *                                   with -- --apply, save it as the profile's draft for the owner to
@@ -31,11 +31,9 @@ import {
 import { imagekit } from "../lib/media/imagekit";
 import { reconcileMedia } from "../lib/media/service";
 
-const PORTRAIT =
-  "docs/design/museum-masterplan/owner-assets/the-maker-portrait.webp";
-
 async function main() {
   const command = process.argv[2];
+  const portraitFile = process.argv[3];
   const validCommands = new Set([
     "import",
     "import-studio",
@@ -46,8 +44,13 @@ async function main() {
   ]);
   if (!command || !validCommands.has(command)) {
     console.log(
-      "Usage: content.ts import | import-studio [--draft-only] | import-portrait | reconcile | propose-brand [--apply] | propose-studio [--apply]",
+      "Usage: content.ts import | import-studio [--draft-only] | import-portrait <file.webp> | reconcile | propose-brand [--apply] | propose-studio [--apply]",
     );
+    process.exitCode = 2;
+    return;
+  }
+  if (command === "import-portrait" && !portraitFile) {
+    console.error("Usage: npm run content:import-portrait -- <file.webp>");
     process.exitCode = 2;
     return;
   }
@@ -66,8 +69,9 @@ async function main() {
   }
   if (command === "import-portrait") {
     const result = await importPortrait(db, imagekit, system, {
-      file: path.resolve(PORTRAIT),
-      source: `Owner-supplied and owner-authorised for The Maker (Phase 05 brief, 2026-12-03); repository file ${PORTRAIT}`,
+      file: path.resolve(portraitFile),
+      source:
+        "Owner-supplied and owner-authorised for The Maker (Phase 05 brief, 2026-12-03)",
     });
     console.log(
       result.skipped
@@ -119,7 +123,7 @@ async function main() {
     return;
   }
   console.log(
-    "Usage: content.ts import | import-studio [--draft-only] | import-portrait | reconcile | propose-brand [--apply] | propose-studio [--apply]",
+    "Usage: content.ts import | import-studio [--draft-only] | import-portrait <file.webp> | reconcile | propose-brand [--apply] | propose-studio [--apply]",
   );
   process.exitCode = 2;
 }
