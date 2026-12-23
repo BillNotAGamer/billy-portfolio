@@ -45,33 +45,12 @@ React and TypeScript connect the editorial pages and controls to three.js scenes
 
 Both language editions are served by the live museum. The product case study linked above documents the development of the museum, Studio, and publishing workspace across releases. The implementation described here is traceable to the [owner-accepted source revision](https://github.com/BillNotAGamer/billy-portfolio/commit/c9bbc41f93f74fdf02020b0443eee12a3d849b4c).
 
-## Project information
+## Design and engineering
 
 Billy Tran directs product requirements, technical decisions, and release acceptance. AI-assisted tools support research, implementation, testing, and iteration. The product-specific content, design, and implementation were developed for BILLY. See [third-party notices](THIRD_PARTY_NOTICES.md) for material, font, and software credits and licenses.
 
-### Run locally
+## Explore BILLY
 
-Use Node.js 24 or later with npm, a development Supabase PostgreSQL project, and an ImageKit account. Fill in `.env` locally using the [environment template](.env.example) and keep your values out of Git.
+[Visit the museum](https://billytran-portfolio.netlify.app/en) · [Read the BILLY case study](https://billytran-portfolio.netlify.app/en/work/billy-museum-of-built-worlds)
 
-```sh
-npm ci
-cp .env.example .env
-# Fill in .env with your development configuration before continuing.
-npm run db:migrate
-npm run content:import
-npm run owner:setup
-npm run dev
-```
-
-The initial content import seeds and publishes the repository records. Provision the owner account in the terminal. Use `http://localhost:3000` for the exact origin check. The museum is at `/en` and `/vi` and the local owner workspace is at `/admin`.
-
-### Checks and maintenance
-
-| Task                                                   | Commands                                                                                                 |
-| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| Build and serve                                        | `npm run build`, `npm run start`                                                                         |
-| Static and unit checks                                 | `npm run lint`, `npm run typecheck`, `npm test`                                                          |
-| Integration and browser checks with isolated test data | `npm run test:integration`, `npm run test:e2e:cms`                                                       |
-| Database inspection and recovery rehearsal             | `npm run db:inspect`, `npm run db:verify`, `npm run db:backup -- <file>`, `npm run db:restore-rehearsal` |
-
-The full script list also covers content proposals, media maintenance, and owner account recovery. [Package scripts](package.json).
+For local setup and maintenance, see the [development guide](DEVELOPMENT.md).
