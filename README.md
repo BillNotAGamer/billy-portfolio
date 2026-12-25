@@ -4,6 +4,10 @@ BILLY is a bilingual digital museum for Billy Tran’s software products. Visito
 
 [Visit the museum](https://billytran-portfolio.netlify.app/en) · [Read the BILLY case study](https://billytran-portfolio.netlify.app/en/work/billy-museum-of-built-worlds)
 
+![BILLY Museum exhibition composition showing the Light Court arrival scene, the Grand Hall Stratified Order exhibit, and the interactive 3D Private Studio](assets/readme/billy-museum-exhibition.webp)
+
+_Cleared case-study captures of BILLY’s WebGL 2 scenes rendered from baked Blender geometry: 01 The Light Court, 02 Grand Hall Exhibit A (The Stratified Order), and 03 The Private Studio._
+
 ## The archive behind the exhibition
 
 A project listing gives each work a place. A professional archive also needs to show what the product was built to solve, how it works, and what evidence visitors can inspect. BILLY gives the same collection several depths of presentation, from an exhibit encountered on the tour to a case study a reader can open and share. The owner can update the published collection without a code release.
@@ -17,7 +21,7 @@ A project listing gives each work a place. A professional archive also needs to 
 
 ![Bronze doorway in a limestone wall opening onto the BILLY Studio](public/studio/artwork/studio-entrance-1280w.webp)
 
-_BILLY Studio entrance, architectural artwork._
+_BILLY Studio entrance, architectural artwork (conceptual entrance visual, distinct from the owner CMS interface below)._
 
 ## Engineering the tour and the publishing workflow
 
@@ -32,6 +36,10 @@ The Gallery Wing has a fixed floor plan, while the owner needs to change the fea
 ### Publish both languages with the same release boundary
 
 The owner needs to revise public copy, placements, and media together while visitors continue to read the current edition. The content management system (CMS) separates working drafts from immutable releases. It validates the English and Vietnamese drafts and their media references, then updates both publication pointers in one database transaction. A successful publish invalidates public content caches. Both Studio modes reuse the same public-content mapping, so a Studio edit goes through the same drafting, preview, and publishing workflow as the rest of the museum.
+
+![BILLY Commercial Studio Content CMS workspace showing side-by-side English and Vietnamese draft fields](assets/readme/billy-curator-workspace.webp)
+
+_Cleared case-study capture of the owner CMS draft/preview view illustrating bilingual English and Vietnamese content authoring under a single release boundary. No live credentials or private administration URLs are shown._
 
 ## How the application is organized
 
